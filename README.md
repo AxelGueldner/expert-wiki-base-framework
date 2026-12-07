@@ -10,6 +10,7 @@ Eigenständiges, über Projekte hinweg wiederverwendbares Repo mit einem Standar
 ## Inhalt
 
 * [komponenten/](komponenten/komponenten.md) — Baseline-Modulspezifikationen. Siehe dort für die aktuelle Übersicht und den Reifegrad jeder Komponente.
+* [standards/](standards/token-naming-standard.md) — übergreifende, normative Standards, die nicht an eine einzelne Komponente gebunden sind (derzeit: Design-Token-Namensstandard des Easy-Designsystems).
 
 ## Konvention: Status je Entscheidungspunkt
 
