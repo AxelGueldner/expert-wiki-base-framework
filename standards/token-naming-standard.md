@@ -8,7 +8,7 @@ timestamp: 2026-12-04T00:00:00Z
 
 > **BaseFramework-Standard** — dies ist die gepflegte Quelle des Namensstandards für das **Easy-Designsystem**. Projekte binden ihn über das BaseFramework-Submodule ein und kopieren ihn nicht. Konkrete Zahlenwerte (Basiswerte, Breakpoints, Hex-Codes) und die Historie eines einzelnen Projekts gehören in das jeweilige Projekt-Wiki, nicht hierher.
 
-> **Statusmarkierungen** — sofern nicht ausdrücklich anders markiert, ist **jede Aussage in Teil 1 und Teil 2 `[verbindlich]`**. Explizit markiert sind nur die Abweichungen: `[offen]` (bewusst nicht entschieden, von Projekt oder Umsetzungsebene zu füllen und dort zu dokumentieren) und `[optional]` (mögliche Erweiterung, kein Konfliktfall). Bedeutung und Regeln siehe [README](../README.md#konvention-status-je-entscheidungspunkt).
+> **Statusmarkierungen** — sofern nicht ausdrücklich anders markiert, ist **jede Aussage in Teil 1 und Teil 2 `[verbindlich]`**. Explizit markiert sind nur die Abweichungen: `[offen]` (bewusst nicht entschieden, von Projekt oder Umsetzungsebene zu füllen und dort zu dokumentieren) und `[optional]` (mögliche Erweiterung, kein Konfliktfall). Bedeutung und Regeln siehe [Statusmarkierungen](statusmarkierungen.md).
 
 ---
 

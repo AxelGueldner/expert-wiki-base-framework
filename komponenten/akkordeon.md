@@ -8,7 +8,7 @@ timestamp: 2026-11-09T00:00:00Z
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/akkordeon.md` überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe [Design Wiki AGENTS.md](../../design-wiki/AGENTS.md#override-kette-marke--projektweit--base-framework)). In einzelnen Projekten können bereits projektspezifische Overrides existieren, die als Bestandsaufnahme eines schon konkret gebauten Moduls entstanden sind, nicht als Blaupause für einen Neubau — vor Wiederverwendung dort prüfen, ob die hier beschriebene abstrakte Variante nicht die bessere Grundlage ist.
 
-> **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [README](../README.md#konvention-status-je-entscheidungspunkt).
+> **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
 ## Aufbau / Funktion
 
@@ -41,7 +41,7 @@ Zweck: lange Inhalte vorab verdichten, Nutzer entscheidet selbst, welche Abschni
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt — natives Disclosure-Element oder selbstgebautes Widget — entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [README](../README.md#konvention-status-je-entscheidungspunkt)).
+Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt — natives Disclosure-Element oder selbstgebautes Widget — entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)).
 
 - **[verbindlich]** Der Header ist in der Tab-Reihenfolge erreichbar und per Tastatur bedienbar.
 - **[verbindlich]** Der auf-/zugeklappte Zustand jedes Panels ist für assistive Technologien erkennbar und bleibt synchron zum sichtbaren `State`.

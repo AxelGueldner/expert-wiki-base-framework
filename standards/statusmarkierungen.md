@@ -1,0 +1,33 @@
+---
+type: Standard
+title: Statusmarkierungen für normative Aussagen
+description: Konvention, mit der Entscheidungspunkte in Spezifikationen als verbindlich, offen oder optional ausgezeichnet werden — Grundlage dafür, was Umsetzungsebene und externe Guidance von sich aus tun dürfen.
+tags: [konvention, spezifikation, governance, baseframework]
+timestamp: 2026-12-07T00:00:00Z
+---
+
+> **Systemweiter Standard** — gilt für **jede** Spezifikation, ob BaseFramework-Baseline oder projektspezifisch (`design-wiki/komponenten/`, `design-wiki/<marke>/komponenten/`). Projekte binden ihn über das BaseFramework-Submodule ein und kopieren ihn nicht.
+
+## Die drei Status
+
+Jede normative Aussage trägt einen Status. Er steuert, wie die Umsetzungsebene (Techstack-Skills) und externe Guidance damit umgehen dürfen:
+
+| Status | Bedeutung |
+|---|---|
+| `[verbindlich]` | Festgelegt. Umsetzungsebene und externe Guidance dürfen davon nicht abweichen; bei Widerspruch wird gemeldet, nicht stillschweigend aufgelöst. |
+| `[offen]` | Bewusst nicht entschieden. Umsetzungsebene oder externe Guidance dürfen einen Default setzen, müssen ihn aber sichtbar machen (Eintrag im `log.md` des Projekts). |
+| `[optional]` | Mögliche Erweiterung, nicht Teil der Festlegung. Darf ergänzt oder weggelassen werden — kein Konfliktfall. |
+
+Eine Spezifikation darf statt Einzelauszeichnung auch einen **Default** setzen („sofern nicht anders markiert, ist jede Aussage `[verbindlich]`") und nur die Abweichungen markieren. Das hält lange Dokumente lesbar; der [Token-Namensstandard](token-naming-standard.md) verfährt so.
+
+## Geltung über das BaseFramework hinaus
+
+Die Konvention gilt nicht nur für Baseline-Spezifikationen. Eine Komponente, die in der Konzeptphase neu entsteht und **keine BaseFramework-Entsprechung hat**, wird genauso markiert. Sonst hätte die Umsetzungsebene bei genau diesen Komponenten keine Grundlage zu erkennen, was festliegt und was sie selbst entscheiden darf — und der Konfliktmechanismus griffe ausgerechnet dort nicht, wo am meisten neu entschieden wird.
+
+## Projektspezifische Overrides bleiben unberührt
+
+Die Override-Kette gilt weiter: Ein Projekt darf auch eine `[verbindlich]`-Aussage einer Baseline ersetzen. Der Status regelt ausschließlich, was die *Umsetzungsebene und externe Quellen* von sich aus tun dürfen — nicht, was ein Projekt bewusst entscheidet.
+
+## Achsenregel
+
+Eine Spezifikation beschreibt ausschließlich, *was* ein Modul ist: Aufbau, Funktion, Interaktionsmodell, Datenbedarf. Wie es in einem konkreten Techstack gebaut wird (Markup, Komponentenschnitt, Dateibenennung, Libraries), gehört in die Techstack-Skills. Eine konkrete Markup- oder ARIA-Vorgabe in einer Spezifikation ist derselbe Fehler wie ein Markenname in einer Baseline: eine konkrete Instanz, die in die allgemeine Ebene durchsickert. Umgekehrt trifft die Umsetzungsebene keine Aussagen über Interaktionsmodell oder Datenbedarf — dafür ist die Spezifikation zuständig.
