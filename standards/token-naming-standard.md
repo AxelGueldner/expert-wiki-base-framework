@@ -34,17 +34,31 @@ Für die Dokumentation einer Token-Familie gilt entsprechend: **Base-Tabellen br
 Ein Tokenname ist ein `/`-getrennter Pfad in fester Reihenfolge:
 
 ```
-<domain>/<family-or-variant>/[<sub-element>/]<property>
+<domain>/<family-or-variant>/[<sub-element>/…]<property>[/<achse>]
 ```
 
-- **domain** — grobe Kategorie: `color`, `size`, `fontstyle`, `gap`, `dimension`, `typo` …
-- **family-or-variant** — Komponente, Kontext oder Stufe: `cta/primary`, `teaser/900`, `article/title`
-- **sub-element** (optional) — Teil-Element innerhalb der Familie: `title`, `roofline`, `icon`
+- **domain** — grobe Kategorie: `color`, `size`, `fontstyle` …
+- **family-or-variant** — Komponente, Kontext oder Stufe: `cta/primary`, `teaser/900`, `v-grid`
+- **sub-element** (optional, **mehrstufig zulässig**) — Teil-Element innerhalb der Familie: `title`, `roofline`, `copy/default/listitem`
 - **property** — was genau beschrieben wird, **immer aus dem Glossar der jeweiligen Familie (Teil 2)**, nie frei erfunden
+- **achse** (optional) — Seiten-/Achsenangabe, die *das Property* einschränkt. Steht immer **hinter** dem Property: `padding/left`, `padding/vertical`.
+
+**Zulässige Achsenangaben** — abgeleitet aus CSS, bewusst als geschlossene Liste (wie die Properties selbst, §1.3):
+
+| Angabe | CSS-Entsprechung |
+|---|---|
+| `top`, `right`, `bottom`, `left` | physische Seiten (`padding-left` …) |
+| `inline`, `block` | logische Achsen (`padding-inline`, `padding-block`) |
+| `inline-start`, `inline-end`, `block-start`, `block-end` | logische Seiten |
+| `horizontal`, `vertical` | eingebürgerte Kurzform für `inline` bzw. `block` |
+
+`horizontal`/`vertical` sind streng genommen keine CSS-Schlüsselwörter — CSS kennt dafür `inline`/`block`. Sie bleiben zulässig, weil sie verbreitet und unmissverständlich sind; in neuen Tokens sind `inline`/`block` vorzuziehen.
+
+Ist die Achse nicht Einschränkung, sondern **Teil dessen, worüber geredet wird**, gehört sie nicht hinter das Property, sondern in den Familiennamen — so bei `v-grid`/`h-grid` (siehe §2.2). Faustregel: Gäbe es dasselbe Property auch ohne die Angabe, ist es eine Achse; sonst ist es Teil der Familie.
 
 ## 1.2a Collection-Präfix im Variablennamen
 
-In Figma trägt jede Variable den Collection-Namen als Top-Level-Gruppe im eigenen Namen (z.B. `color/base/light/primary/default`, `size/map/gap/v-grid/module`). Grund: Figma zeigt den Collection-Namen beim Zuweisen einer Variablen nicht an — ohne Präfix im Namen ist die Zuordnung dort nicht erkennbar.
+In Figma trägt jede Variable den Collection-Namen als Top-Level-Gruppe im eigenen Namen (z.B. `color/base/light/primary/default`, `size/map/v-grid/section/gap`). Grund: Figma zeigt den Collection-Namen beim Zuweisen einer Variablen nicht an — ohne Präfix im Namen ist die Zuordnung dort nicht erkennbar.
 
 **In der Wiki-Dokumentation wird dieser Präfix in Tabellen weggelassen**, um Redundanz zu vermeiden: Jede Tabelle steht unter einer Überschrift, die die Collection bereits benennt (z.B. „Farben — `color/base`"); der Tabellenname gilt implizit als Präfix jeder Zeile. Beispiel: Der Eintrag `light/primary/default` unter dieser Überschrift meint den vollständigen Figma-Namen `color/base/light/primary/default`. Die Konvention gilt einheitlich für alle Collections.
 
@@ -168,10 +182,22 @@ Zustandsfarben stehen **außerhalb** der 60/30/10-Verteilung — sie sind funkti
 | `letterspacing` | Laufweite | — |
 | `dimension` | Primitiver Abstands-/Größenwert nach Faktor-Logik | `typo` |
 | `typo` | Primitiver Schriftgrößenwert nach Faktor-Logik (gleiches Muster wie `dimension`) | `dimension` |
-| `v-grid` | Vertikaler Grid-Abstand (zwischen Modulen/Sektionen/Elementen übereinander) | `h-grid` |
-| `h-grid` | Horizontaler Grid-Abstand (Spaltenraster) | `v-grid` |
+| `width` | Breite eines Elements (CSS-Entsprechung `width`) | `gap`, `padding` |
+| `v-grid` | **Familienname** (kein Property): vertikales Raster — Abstände übereinander | `h-grid` |
+| `h-grid` | **Familienname** (kein Property): horizontales Raster — Spalten | `v-grid` |
 
 `[optional]` `margin` wird nur verwendet, wo ein Außenabstand tatsächlich gebraucht wird — `padding`/`gap` decken die Mehrzahl der Fälle ab.
+
+### Grid-Tokens
+
+`v-grid` und `h-grid` sind **Familiennamen**, keine Properties. Das letzte Segment ist wie überall ein reguläres Glossar-Property:
+
+| Zweck | Form | Beispiel |
+|---|---|---|
+| Vertikales Raster (Abstände übereinander) | `size/map/v-grid/<stufe>/<property>` | `size/map/v-grid/section/gap` |
+| Horizontales Raster (Spalten) | `size/map/h-grid/<stufe>/<property>` | `size/map/h-grid/full/width` |
+
+Die Stufe (`section`, `element`, `module`, `full`, `half`, `quarter` …) ist Sub-Element. Dadurch lassen sich zu einer Rasterstufe später weitere Properties ergänzen (`padding`, `margin`), ohne den Namen umzubauen — was mit `v-grid` als Property nicht möglich war, weil der Pfad dort mit der Stufe endete.
 
 - `[offen]` Wie `sd`/`ld` im Frontend interpoliert werden (fluide Zwischenwerte vs. harte Breakpoints), entscheidet und dokumentiert die Umsetzungsebene des jeweiligen Techstacks.
 
