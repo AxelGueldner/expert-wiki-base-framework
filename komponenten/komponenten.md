@@ -7,3 +7,5 @@ Status-Spalte: wie weit die Baseline-Spezifikation selbst ausgereift ist (nicht 
 | Komponente | Status |
 |---|---|
 | [Akkordeon](akkordeon.md) | Baseline definiert (09.11.2026); in einem Beispielprojekt erfolgreich gegen einen konkreten Figma-Build validiert (10.11.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
+| [Checkbox](checkbox.md) | Baseline definiert (09.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (09.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
+| [Radiobutton](radiobutton.md) | Baseline definiert (09.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (09.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
