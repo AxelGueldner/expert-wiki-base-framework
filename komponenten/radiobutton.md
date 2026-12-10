@@ -32,8 +32,6 @@ Zweck: Entscheidung für genau eine von mehreren, gleichzeitig sichtbaren Option
 |---|---|---|---|
 | `State` | VARIANT | `[verbindlich]` | `Unselected` / `Selected` |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — jeder Wert in Kombination mit jedem `State` darstellbar. |
-| `Interaction` = `Hover` | VARIANT-Wert | `[optional]` | Eigener Hover-Zustand (entfällt auf Touch-Geräten). |
-| `Interaction` = `Pressed` | VARIANT-Wert | `[optional]` | Eigener Gedrückt-Zustand. |
 | `Disabled` | BOOLEAN | `[optional]` | Einzelne Option nicht wählbar, aber sichtbar. Vor dem Einsatz Hinweis unter Barrierefreiheit beachten. |
 | `Label` | TEXT | `[verbindlich]` | Sichtbarer Optionstext, ein- oder mehrzeilig. |
 | `Help text` | TEXT | `[optional]` | Hilfetext unter dem Label. |
@@ -45,15 +43,14 @@ Zweck: Entscheidung für genau eine von mehreren, gleichzeitig sichtbaren Option
 | `Legend` | TEXT | `[verbindlich]` | Gruppenbezeichnung. |
 | `Required` | BOOLEAN | `[optional]` | Eine Auswahl ist erforderlich. Kennzeichnung der Pflicht ist sichtbar und nicht nur farblich (siehe Barrierefreiheit). |
 | `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand der Gruppe (z.B. Pflichtauswahl fehlt). Fehler betreffen immer die Gruppe, nie eine einzelne Option. |
-| `Orientation` | VARIANT | `[optional]` | `Vertical` (Default) / `Horizontal`. Horizontal nur bei wenigen, kurzen Labels — auf kleinen Viewports bricht die Gruppe auf `Vertical` um. |
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Klick/Tap auf den Auswahlpunkt **oder auf das Label** wählt diese Option; die bisher gewählte Option derselben Gruppe wird automatisch abgewählt.
 - **[verbindlich]** Ein erneuter Klick auf die bereits gewählte Option ändert nichts — eine Auswahl lässt sich nicht per Klick zurücknehmen. Muss „keine Angabe" möglich sein, ist das eine eigene, sichtbare Option.
-- **[verbindlich]** Per Tastatur ist die Gruppe **ein** Halt in der Tab-Reihenfolge: Der Fokus landet auf der gewählten Option, oder — falls keine gewählt ist — auf der ersten. Pfeiltasten bewegen den Fokus innerhalb der Gruppe und wählen die fokussierte Option dabei aus; nach der letzten Option geht es zur ersten weiter. Die Leertaste wählt die fokussierte Option, falls sie noch nicht gewählt ist.
+- **[verbindlich]** Per Tastatur ist die Gruppe **ein** Halt in der Tab-Reihenfolge: Der Fokus landet auf der gewählten Option, oder — falls keine gewählt ist — auf der ersten. Pfeiltasten bewegen den Fokus innerhalb der Gruppe und wählen die fokussierte Option dabei aus; nach der letzten Option geht es zur ersten weiter. Die Leertaste wählt die fokussierte Option, falls sie noch nicht gewählt ist (WCAG 2.1.1).
 - **[verbindlich]** Falls `Disabled` eingesetzt wird: Deaktivierte Optionen werden bei der Pfeiltasten-Navigation übersprungen.
-- **[verbindlich]** Das Wählen löst **keinen Kontextwechsel** aus (kein Absenden, kein Seitenwechsel, kein Fokussprung). Da schon die Pfeiltasten-Navigation auswählt, gilt das hier besonders: Folgen einer Auswahl werden nicht ausgelöst, während jemand mit Pfeiltasten durch die Gruppe geht. Sofortige Folgen im selben Bereich (z.B. eingeblendete Folgefelder) sind zulässig, wenn sie vorher erkennbar sind.
+- **[verbindlich]** Das Wählen löst **keinen Kontextwechsel** aus (kein Absenden, kein Seitenwechsel, kein Fokussprung). Da schon die Pfeiltasten-Navigation auswählt, gilt das hier besonders: Folgen einer Auswahl werden nicht ausgelöst, während jemand mit Pfeiltasten durch die Gruppe geht. Sofortige Folgen im selben Bereich (z.B. eingeblendete Folgefelder) sind zulässig, wenn sie vorher erkennbar sind (WCAG 3.2.2).
 - **[verbindlich]** Der Zustandswechsel ist sofort sichtbar; der Auswahlpunkt wechselt synchron zum `State`.
 - **[offen]** Vorauswahl beim Laden (eine Option vorausgewählt vs. keine) — Anwendungsfall-Entscheid. *Hinweis:* Eine Vorauswahl erspart einen Schritt, kann aber zu unbemerkt falschen Angaben führen — bei Angaben mit Folgen für die Person besser keine Vorauswahl.
 - **[verbindlich]** Falls Pflicht und Fehlerzustand eingesetzt werden: Ist die Ursache eines Fehlers behoben (in der Pflichtgruppe eine Option gewählt), verschwinden Fehlerzustand und Fehlermeldung.
@@ -66,10 +63,10 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 - **[verbindlich]** Jedes Label ist programmatisch mit seiner Option verknüpft und bildet ihren zugänglichen Namen; der sichtbare Labeltext ist darin enthalten (WCAG 2.5.3).
 - **[verbindlich]** Die Optionen sind für assistive Technologien als zusammengehörige Gruppe erkennbar, mit der Gruppenbezeichnung als Name; Position und Anzahl („2 von 4") sind ermittelbar (WCAG 1.3.1).
-- **[verbindlich]** Der Zustand (`Unselected` / `Selected`) jeder Option ist für assistive Technologien erkennbar und bleibt synchron zum sichtbaren `State`.
+- **[verbindlich]** Der Zustand (`Unselected` / `Selected`) jeder Option ist für assistive Technologien erkennbar und bleibt synchron zum sichtbaren `State` (WCAG 4.1.2).
 - **[verbindlich]** Falls eingesetzt, ist der Fehlerzustand (`Invalid`) der Gruppe für assistive Technologien erkennbar und bleibt synchron zum sichtbaren Fehlerzustand (WCAG 3.3.1).
 - **[verbindlich]** Falls eingesetzt: Erscheint eine Fehlermeldung, wird sie assistiven Technologien mitgeteilt, ohne dass der Fokus dafür verschoben wird (WCAG 4.1.3).
-- **[verbindlich]** Falls eingesetzt, sind Hilfetext und Fehlermeldung programmatisch mit der Option bzw. Gruppe verknüpft und werden beim Fokus vorgelesen.
+- **[verbindlich]** Falls eingesetzt, sind Hilfetext und Fehlermeldung programmatisch mit der Option bzw. Gruppe verknüpft und werden beim Fokus vorgelesen (WCAG 1.3.1).
 - **[verbindlich]** Falls eingesetzt, werden Fehler und Pflicht **in Text** benannt, nie nur über Farbe (WCAG 1.4.1, 3.3.1, 3.3.2). Die Fehlermeldung sagt, was zu tun ist (WCAG 3.3.3).
 - **[verbindlich]** Die bedienbare Fläche je Option (Auswahlpunkt und Label zusammen) misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8); der sichtbare Auswahlpunkt darf kleiner sein.
 - **[offen]** AAA: bedienbare Fläche mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
@@ -78,6 +75,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
 - **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Steuerelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt das Label vollständig lesbar und umbricht neben dem Auswahlpunkt, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
+- **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
 - **[offen]** Falls `Disabled` eingesetzt wird: Ob deaktivierte Optionen ausgeblendet oder erklärt werden (warum nicht wählbar), entscheidet das Projekt. Hintergrund: Deaktivierte Optionen sind von der Kontrastanforderung ausgenommen und für viele Nutzer schwer erkennbar.
 
 ## Datenbedarf
@@ -100,7 +98,6 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - Rahmen Auswahlpunkt `Unselected` / `Selected`
 - Auswahlmarkierung (innerer Punkt)
 - Textfarbe Label, Hilfetext, Gruppenbezeichnung
-- Hover-Darstellung (falls eingesetzt; Rahmen und/oder Fläche)
 - Fokus-Indikator
 - Fehlerzustand (falls eingesetzt): Rahmen und Fehlertext — Zustandsfarbe nach Token-Namensstandard §2.1 („Funktions- und Zustandsfarben", `color/map/state/…`)
 - Disabled (falls eingesetzt): Fläche, Rahmen, Text
