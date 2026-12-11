@@ -10,7 +10,7 @@ timestamp: 2026-12-09T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung zur [Checkbox](checkbox.md):** Radiobuttons einer Gruppe schließen sich **gegenseitig aus** — genau eine Option ist gewählt. Dürfen mehrere oder keine Optionen gewählt sein, ist die Checkbox das richtige Modul. Bei sehr vielen Optionen (Richtwert: mehr als sieben) ist eine Auswahlliste zu prüfen — nicht Teil dieser Baseline.
+> **Abgrenzung zur [Checkbox](checkbox.md):** Radiobuttons einer Gruppe schließen sich **gegenseitig aus** — genau eine Option ist gewählt. Dürfen mehrere oder keine Optionen gewählt sein, ist die Checkbox das richtige Modul. Radiobuttons eignen sich für zwei bis fünf Optionen; ab sechs Optionen ist das [Select](select.md) vorzuziehen (Richtwert).
 
 ## Aufbau / Funktion
 
@@ -73,6 +73,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Kontraste: Rahmen des Auswahlpunkts und Auswahlmarkierung mindestens 3:1 gegen die angrenzende Fläche (WCAG 1.4.11); Label, Hilfetext und Fehlermeldung mindestens 4,5:1 (WCAG 1.4.3). Der gewählte Zustand ist nicht allein an einer Farbänderung erkennbar, sondern an der Form (gefüllter innerer Punkt).
 - **[offen]** AAA: Label, Hilfetext und Fehlermeldung mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
+- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Steuerelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt das Label vollständig lesbar und umbricht neben dem Auswahlpunkt, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).

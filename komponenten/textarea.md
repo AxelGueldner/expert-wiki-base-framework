@@ -16,7 +16,7 @@ timestamp: 2026-12-09T00:00:00Z
 
 **[verbindlich]** Ein Textfeld mehrzeilig besteht aus einem **Label** und einem **Feld** mit mehreren sichtbaren Zeilen. Das Label bleibt sichtbar, auch während und nach der Eingabe.
 
-**[optional]** Ein **Platzhalter**, ein **Hilfetext**, ein **Zeichenzähler** bei begrenzter Länge und ein **Fehlerzustand** mit Fehlermeldung als Text.
+**[optional]** Ein **Platzhalter**, ein **Hilfetext** über dem Feld, ein **Zeichenzähler** bei begrenzter Länge und ein **Fehlerzustand** mit Fehlermeldung als Text.
 
 Zweck: Erfassung eines längeren, frei formulierten Texts.
 
@@ -31,7 +31,7 @@ Zweck: Erfassung eines längeren, frei formulierten Texts.
 | `Read-only` | BOOLEAN | `[optional]` | Text sichtbar, aber nicht änderbar; bleibt fokussierbar. |
 | `Label` | TEXT | `[verbindlich]` | Sichtbare Bezeichnung. |
 | `Placeholder` | TEXT | `[optional]` | Text im leeren Feld. |
-| `Help text` | TEXT | `[optional]` | Hilfetext unter dem Feld. |
+| `Help text` | TEXT | `[optional]` | Hilfetext zwischen Label und Feld — über dem Feld, damit Vorschläge der Autovervollständigung und die Bildschirmtastatur ihn nicht verdecken. |
 | `Counter` | BOOLEAN | `[optional]` | Zeichenzähler. |
 
 ## Interaktionsmodell
@@ -54,6 +54,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 - **[verbindlich]** Kontraste: Feldrahmen mindestens 3:1 (WCAG 1.4.11); Texte mindestens 4,5:1 (WCAG 1.4.3).
 - **[offen]** AAA: Texte mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
+- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA: Fokus-Indikator mindestens 2 CSS-Pixel, umschließend, mindestens 3:1 (WCAG 2.4.13).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleibt alles vollständig lesbar (WCAG 1.4.4, 1.4.10, 1.4.12).
 

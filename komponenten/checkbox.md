@@ -73,6 +73,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Kontraste: Kästchenrahmen und Zustandszeichen mindestens 3:1 gegen die angrenzende Fläche (WCAG 1.4.11); Label, Hilfetext und Fehlermeldung mindestens 4,5:1 (WCAG 1.4.3). Der gewählte Zustand ist nicht allein an einer Farbänderung erkennbar, sondern an der Form des Zustandszeichens.
 - **[offen]** AAA: Label, Hilfetext und Fehlermeldung mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
+- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Steuerelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt das Label vollständig lesbar und umbricht neben dem Kästchen, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).

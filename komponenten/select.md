@@ -1,8 +1,8 @@
 ---
 type: Modulspezifikation
 title: Select
-description: Formularelement zur Auswahl einer oder mehrerer Optionen aus einer aufklappbaren Liste — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
-tags: [komponente, select, multiselect, dropdown, formular, interaktion, baseframework]
+description: Formularelement zur Auswahl einer Option aus einer aufklappbaren Liste — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
+tags: [komponente, select, dropdown, formular, interaktion, baseframework]
 timestamp: 2026-12-09T00:00:00Z
 ---
 
@@ -10,22 +10,20 @@ timestamp: 2026-12-09T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Für wenige Optionen sind [Radiobutton](radiobutton.md) bzw. [Checkbox](checkbox.md)-Gruppe vorzuziehen; das Select eignet sich für viele Optionen oder bekannte Listen (z.B. Land, Anrede). Ein Feld mit Texteingabe und Vorschlagsliste ist nicht Teil dieser Baseline.
+> **Abgrenzung:** Das Select dient der Auswahl **einer** Option. Für wenige Optionen (Richtwert: bis fünf) ist der [Radiobutton](radiobutton.md) vorzuziehen; Mehrfachauswahl ist immer eine [Checkbox](checkbox.md)-Gruppe. Das Select eignet sich für viele Optionen oder bekannte Listen (z.B. Land, Anrede). Ein Feld mit Texteingabe und Vorschlagsliste ist nicht Teil dieser Baseline.
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Ein Select besteht aus einem **Label**, einem **Feld** (zeigt die gewählte Option bzw. Optionen und ein Symbol zum Aufklappen) und einer **Optionsliste**, die sich beim Aktivieren öffnet. Das Label bleibt sichtbar.
+**[verbindlich]** Ein Select besteht aus einem **Label**, einem **Feld** (zeigt die gewählte Option und ein Symbol zum Aufklappen) und einer **Optionsliste**, die sich beim Aktivieren öffnet. Das Label bleibt sichtbar.
 
-**[optional]** Ein **Platzhalter** (z.B. „Bitte wählen"), ein **Hilfetext** unter dem Feld und ein **Fehlerzustand** mit Fehlermeldung als Text bei Pflicht-Selects.
+**[optional]** Ein **Platzhalter** (z.B. „Bitte wählen"), ein **Hilfetext** über dem Feld und ein **Fehlerzustand** mit Fehlermeldung als Text bei Pflicht-Selects.
 
-Zweck: Auswahl einer Option (`Single`) oder mehrerer Optionen (`Multi`) platzsparend in einem Feld.
+Zweck: Auswahl einer Option platzsparend in einem Feld.
 
 ### Select-Property
 
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
-| `Mode` | VARIANT | `[verbindlich]` | `Single` — genau eine Option, die Wahl schließt die Liste. |
-| `Mode` = `Multi` | VARIANT-Wert | `[optional]` | Mehrere Optionen, die Liste bleibt offen. |
 | `State` | VARIANT | `[verbindlich]` | `Closed` / `Open` |
 | `Value` | VARIANT | `[verbindlich]` | `Empty` / `Filled` |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` |
@@ -33,19 +31,19 @@ Zweck: Auswahl einer Option (`Single`) oder mehrerer Optionen (`Multi`) platzspa
 | `Required` | BOOLEAN | `[optional]` | Pflichtauswahl, sichtbar und nicht nur farblich gekennzeichnet (siehe Barrierefreiheit). |
 | `Label` | TEXT | `[verbindlich]` | Sichtbare Bezeichnung. |
 | `Placeholder` | TEXT | `[optional]` | Text, solange nichts gewählt ist. |
-| `Help text` | TEXT | `[optional]` | Hilfetext unter dem Feld. |
+| `Help text` | TEXT | `[optional]` | Hilfetext zwischen Label und Feld — über dem Feld, damit Vorschläge der Autovervollständigung und die Bildschirmtastatur ihn nicht verdecken. |
 
-**Pro Option:** `Selected` und `Highlighted` (BOOLEAN, `[verbindlich]`), `Label` (TEXT, `[verbindlich]`). Bei `Multi` zeigt ein Zeichen (z.B. Haken), ob eine Option gewählt ist.
+**Pro Option:** `Selected` und `Highlighted` (BOOLEAN, `[verbindlich]`), `Label` (TEXT, `[verbindlich]`).
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Klick/Tap auf das Feld öffnet und schließt die Liste; Klick auf das Label setzt den Fokus auf das Feld.
-- **[verbindlich]** `Single`: Die Wahl übernimmt die Option, schließt die Liste und lässt den Fokus auf dem Feld. Escape bzw. Klick außerhalb schließt ohne Änderung.
-- **[verbindlich]** Falls `Multi` eingesetzt wird: Jede Option wird einzeln an- und abgeschaltet; Escape bzw. Klick außerhalb schließt die Liste, die Auswahl bleibt. Das geschlossene Feld zeigt, was gewählt ist.
-- **[verbindlich]** Alles ist per Tastatur bedienbar, ohne Tastaturfalle, in logischer Reihenfolge (WCAG 2.1.1, 2.1.2, 2.4.3): Öffnen mit Enter, Leertaste oder Pfeil nach unten; Pfeiltasten (bei `Multi` auch Tab) bewegen durch die Optionen; Enter (`Single`) bzw. Leertaste (`Multi`) wählt.
+- **[verbindlich]** Die Wahl übernimmt die Option, schließt die Liste und lässt den Fokus auf dem Feld. Escape bzw. Klick außerhalb schließt ohne Änderung.
+- **[verbindlich]** Alles ist per Tastatur bedienbar, ohne Tastaturfalle, in logischer Reihenfolge (WCAG 2.1.1, 2.1.2, 2.4.3): Öffnen mit Enter, Leertaste oder Pfeil nach unten; Pfeiltasten bewegen durch die Optionen; Enter wählt.
 - **[verbindlich]** Die Änderung des Werts löst keinen Kontextwechsel aus (kein Absenden, kein Seitenwechsel) (WCAG 3.2.2).
-- **[offen]** Vorauswahl beim Laden (Platzhalter vs. vorbelegte Option) — Anwendungsfall-Entscheid.
-- **[offen]** Optionsliste markenspezifisch gestaltet oder Systemliste des Browsers — Projekt-Entscheid (für `Multi` gibt es keine aufklappbare Systemliste).
+- **[verbindlich]** Bei Pflicht-Selects ist beim Laden keine Option vorausgewählt; das Feld zeigt den Platzhalter, bis gewählt wird — so wird keine Angabe unbemerkt übernommen.
+- **[offen]** Vorauswahl bei optionalen Selects (Platzhalter vs. vorbelegte Option) — Anwendungsfall-Entscheid.
+- **[offen]** Optionsliste markenspezifisch gestaltet oder Systemliste des Browsers — Projekt-Entscheid.
 
 ### Barrierefreiheit
 
@@ -61,6 +59,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 - **[verbindlich]** Kontraste: Feldrahmen und Aufklapp-Symbol mindestens 3:1 (WCAG 1.4.11); Texte mindestens 4,5:1 (WCAG 1.4.3).
 - **[offen]** AAA: Texte mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
+- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA: Fokus-Indikator mindestens 2 CSS-Pixel, umschließend, mindestens 3:1 (WCAG 2.4.13).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleiben Label, Werte und Optionen vollständig lesbar (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
@@ -77,4 +76,4 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 
 **Abstands- und Größenrollen:** Innenabstand Feld und Option, Abstand Label–Feld, maximale Listenhöhe, Rahmenstärke.
 
-**Icon:** Aufklapp-Symbol; bei `Multi` Zeichen für gewählte Optionen — als Icon-Datei der Marke. Gemeinsame Feld-, Label- und Fehlerrollen mit [Eingabefeld](eingabefeld.md) und [Textfeld mehrzeilig](textarea.md) bevorzugen.
+**Icon:** Aufklapp-Symbol — als Icon-Datei der Marke. Gemeinsame Feld-, Label- und Fehlerrollen mit [Eingabefeld](eingabefeld.md) und [Textfeld mehrzeilig](textarea.md) bevorzugen.

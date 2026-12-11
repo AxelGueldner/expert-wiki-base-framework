@@ -31,7 +31,7 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 | `Style` | VARIANT | `[offen]` | Darstellung der Marke (z.B. Linien, Gitter, Zebra) — Anzahl und Namen legt das Projekt fest. |
 | `Caption` | TEXT | `[optional]` | Tabellentitel über der Tabelle. |
 | `Row headers` | BOOLEAN | `[optional]` | Erste Spalte als Zeilenüberschriften. |
-| `Stacked` | BOOLEAN | `[optional]` | Gestapelte Darstellung auf schmalen Bildschirmen (siehe Interaktionsmodell). |
+| `Stacked` | BOOLEAN | `[optional]` | Gestapelte Darstellung, wenn der Platz für die Tabelle nicht reicht (siehe Interaktionsmodell). |
 
 **Pro Zelle:** `Text` (TEXT, `[verbindlich]`). Spaltenüberschriften und Zeilenüberschriften sind optisch von den Zellen unterscheidbar (z.B. fett).
 
@@ -40,8 +40,9 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 - **[verbindlich]** Ist die Tabelle breiter als der verfügbare Platz, scrollt sie horizontal innerhalb ihres eigenen Bereichs; die Seite selbst scrollt nicht seitlich (WCAG 1.4.10 — Datentabellen sind von der Reflow-Pflicht ausgenommen, der übrige Inhalt nicht).
 - **[verbindlich]** Falls die Tabelle scrollt: Nur die Tabelle scrollt seitlich, der Tabellentitel bleibt stehen.
 - **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich ist per Tastatur erreichbar und scrollbar (WCAG 2.1.1).
+- **[optional]** Falls die Tabelle scrollt: Spalten- und Zeilenüberschriften bleiben beim Scrollen sichtbar.
 - **[optional]** Ein sichtbarer Hinweis, dass die Tabelle seitlich weitergeht (z.B. Scrollbalken, angeschnittene letzte Spalte).
-- **[optional]** Gestapelte Darstellung auf schmalen Bildschirmen: Jede Zeile erscheint als Block, jede Zelle mit ihrer Spaltenüberschrift.
+- **[optional]** Gestapelte Darstellung, wenn der Platz für die Tabelle nicht reicht — abhängig von der Breite der Tabelle selbst, nicht des Bildschirms (sie kann auch in einer schmalen Spalte stehen): Jede Zeile erscheint als Block, jede Zelle mit ihrer Spaltenüberschrift.
 - **[verbindlich]** Falls die gestapelte Darstellung eingesetzt wird: Die Zuordnung der Überschriften zu den Zellen bleibt für assistive Technologien erhalten (WCAG 1.3.1).
 
 ### Barrierefreiheit
@@ -51,7 +52,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Die Tabelle ist für assistive Technologien als Tabelle erkennbar; Spalten- und, falls eingesetzt, Zeilenüberschriften sind als Überschriften ausgezeichnet und den Zellen zugeordnet (WCAG 1.3.1). Eine Überschrift ohne Text gibt es nicht — Screenreader würden sonst eine leere Überschrift vorlesen.
 - **[verbindlich]** Falls eingesetzt, ist der Tabellentitel programmatisch mit der Tabelle verknüpft und bildet ihren zugänglichen Namen (WCAG 1.3.1).
 - **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich hat einen zugänglichen Namen (z.B. den Tabellentitel) (WCAG 4.1.2).
-- **[verbindlich]** Falls die Tabelle scrollt: Der Fokus-Indikator auf dem scrollbaren Bereich ist sichtbar (WCAG 2.4.7).
+- **[verbindlich]** Falls die Tabelle scrollt: Der Fokus-Indikator auf dem scrollbaren Bereich ist sichtbar (WCAG 2.4.7) und hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA, falls die Tabelle scrollt: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Bereich und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
 - **[verbindlich]** Kontraste: Text mindestens 4,5:1 gegen seine Fläche — auch auf Zebrastreifen und farbiger Kopfzeile (WCAG 1.4.3).
 - **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
