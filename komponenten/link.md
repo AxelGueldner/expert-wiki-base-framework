@@ -38,13 +38,13 @@ Zweck: Weniger hervorgehobene Handlungsaufforderung oder Navigation als der [But
 | `Type` = `Fake` | VARIANT-Wert | `[optional]` | Nur Optik in einer klickbaren Fläche, kein eigenes Bedienelement. |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — `Fake` nur `Default` (nicht einzeln fokussierbar). |
 | `Text` | TEXT | `[verbindlich]` | Sichtbarer Text, benennt Aktion oder Ziel. |
-| `Icon` | BOOLEAN | `[optional]` | Icon zum Text, höchstens eines. |
-| `Icon position` | VARIANT | `[optional]` | `Start` / `End` — das Icon steht entweder vor oder hinter dem Text, nie an beiden Stellen. |
+| `Icon` | VARIANT | `[optional]` | `None` / `Start` / `End` — kein Icon, Icon vor dem Text oder Icon hinter dem Text; nie an beiden Stellen. |
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Falls `Button` eingesetzt wird: Klick/Tap, Enter oder Leertaste löst die Aktion aus (WCAG 2.1.1).
 - **[verbindlich]** `Link`: Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1).
+- **[offen]** Neues Fenster oder fremde Seite — Empfehlung: Das wird vorher angekündigt, sichtbar (z.B. mit einem Symbol) und für Screenreader, weil der Wechsel sonst überrascht.
 - **[verbindlich]** Mit Maus oder Finger löst die Aktion erst beim Loslassen aus; wer vor dem Loslassen von der Fläche wegzieht, bricht ab (WCAG 2.5.2).
 - **[verbindlich]** `Button` und `Link` sind einzeln in der Tab-Reihenfolge, in logischer Reihenfolge (WCAG 2.4.3).
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er hat kein eigenes Verhalten und ist nicht einzeln fokussierbar; Klick/Tap wirkt wie ein Klick auf die umgebende Fläche.

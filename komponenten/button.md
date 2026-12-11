@@ -39,14 +39,14 @@ Zweck: Hervorgehobene Handlungsaufforderung (Call to Action) oder Navigation, di
 | `Inverted` | BOOLEAN | `[optional]` | Tauscht die verwendeten Farben: Fläche und Textfarbe werden miteinander vertauscht (z.B. für dunkle oder farbige Hintergründe). Nur für Stile mit Fläche; ein Stil ohne Fläche (z.B. Ghost) hat keine invertierte Darstellung. |
 | `Disabled` | BOOLEAN | `[optional]` | Nicht bedienbar, aber sichtbar. Vor dem Einsatz Hinweis unter Barrierefreiheit beachten. |
 | `Text` | TEXT | `[verbindlich]` | Sichtbarer Text, benennt Aktion oder Ziel. |
-| `Icon` | BOOLEAN | `[optional]` | Icon zum Text, höchstens eines. |
-| `Icon position` | VARIANT | `[optional]` | `Start` / `End` — das Icon steht entweder vor oder hinter dem Text, nie an beiden Stellen. |
+| `Icon` | VARIANT | `[optional]` | `None` / `Start` / `End` — kein Icon, Icon vor dem Text oder Icon hinter dem Text; nie an beiden Stellen. |
 
 ## Interaktionsmodell
 
 - **[verbindlich]** `Button`: Klick/Tap, Enter oder Leertaste löst die Aktion aus (WCAG 2.1.1).
 - **[verbindlich]** Mit Maus oder Finger löst die Aktion erst beim Loslassen aus; wer vor dem Loslassen von der Fläche wegzieht, bricht ab (WCAG 2.5.2).
 - **[verbindlich]** Falls `Link` eingesetzt wird: Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1).
+- **[offen]** Falls `Link` eingesetzt wird: Neues Fenster oder fremde Seite — wie beim [Link](link.md).
 - **[verbindlich]** `Button` und `Link` sind einzeln in der Tab-Reihenfolge, in logischer Reihenfolge (WCAG 2.4.3).
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er hat kein eigenes Verhalten und ist nicht einzeln fokussierbar; Klick/Tap wirkt wie ein Klick auf die umgebende Fläche.
 - **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
