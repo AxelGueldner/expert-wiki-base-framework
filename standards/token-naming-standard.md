@@ -214,6 +214,8 @@ Die Stufe (`section`, `element`, `module`, `full`, `half`, `quarter` …) ist Su
 
 **Komponenten-/Kontext-Familien ohne eigenes Glossar-Property** (gelten übergreifend): `article`, `teaser`, `button`, `cta`.
 
+Welche Rollen die Familie `article` standardmäßig enthält (`title/h1` … `title/h6`, `copy/default`, `copy/sm` …), legt [Typografie-Rollen](typografie.md) fest. Abstände zwischen Textteilen liegen in derselben Familie: `size/map/article/copy/gap` (zwischen Absätzen und Listen) und `size/map/article/section/gap` (vor einer Zwischenüberschrift) — siehe [Textblock](../komponenten/textblock.md).
+
 ---
 
 # Teil 3 — Standard erweitern

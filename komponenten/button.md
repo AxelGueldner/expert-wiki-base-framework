@@ -45,6 +45,7 @@ Zweck: Hervorgehobene Handlungsaufforderung (Call to Action) oder Navigation, di
 ## Interaktionsmodell
 
 - **[verbindlich]** `Button`: Klick/Tap, Enter oder Leertaste löst die Aktion aus (WCAG 2.1.1).
+- **[verbindlich]** Mit Maus oder Finger löst die Aktion erst beim Loslassen aus; wer vor dem Loslassen von der Fläche wegzieht, bricht ab (WCAG 2.5.2).
 - **[verbindlich]** Falls `Link` eingesetzt wird: Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1).
 - **[verbindlich]** `Button` und `Link` sind einzeln in der Tab-Reihenfolge, in logischer Reihenfolge (WCAG 2.4.3).
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er hat kein eigenes Verhalten und ist nicht einzeln fokussierbar; Klick/Tap wirkt wie ein Klick auf die umgebende Fläche.
@@ -65,9 +66,10 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
 - **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Button und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
+- **[verbindlich]** Erhält der Button den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt der Text vollständig lesbar und umbricht, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
-- **[offen]** Falls `Disabled` eingesetzt wird: Ob deaktivierte Buttons ausgeblendet oder erklärt werden (warum nicht bedienbar), entscheidet das Projekt. Hintergrund: Deaktivierte Elemente sind von der Kontrastanforderung ausgenommen und für viele Nutzer schwer erkennbar.
+- **[offen]** Falls `Disabled` eingesetzt wird: Umgang mit dem deaktivierten Zustand — Empfehlung: den Grund als Text in der Nähe nennen oder das Element weglassen, weil deaktivierte Elemente von der Kontrastpflicht ausgenommen und für viele schwer erkennbar sind.
 
 ## Datenbedarf
 

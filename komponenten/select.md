@@ -16,7 +16,9 @@ timestamp: 2026-12-09T00:00:00Z
 
 **[verbindlich]** Ein Select besteht aus einem **Label**, einem **Feld** (zeigt die gewählte Option und ein Symbol zum Aufklappen) und einer **Optionsliste**, die sich beim Aktivieren öffnet. Das Label bleibt sichtbar.
 
-**[optional]** Ein **Platzhalter** (z.B. „Bitte wählen"), ein **Hilfetext** über dem Feld und ein **Fehlerzustand** mit Fehlermeldung als Text bei Pflicht-Selects.
+**[optional]** Ein **Platzhalter** (z.B. „Bitte wählen"), ein **Hilfetext** und ein **Fehlerzustand** mit Fehlermeldung als Text bei Pflicht-Selects.
+
+**[offen]** Position des Hilfetexts — Empfehlung: zwischen Label und Feld, weil die geöffnete Optionsliste den Bereich unter dem Feld verdeckt.
 
 Zweck: Auswahl einer Option platzsparend in einem Feld.
 
@@ -31,26 +33,29 @@ Zweck: Auswahl einer Option platzsparend in einem Feld.
 | `Required` | BOOLEAN | `[optional]` | Pflichtauswahl, sichtbar und nicht nur farblich gekennzeichnet (siehe Barrierefreiheit). |
 | `Label` | TEXT | `[verbindlich]` | Sichtbare Bezeichnung. |
 | `Placeholder` | TEXT | `[optional]` | Text, solange nichts gewählt ist. |
-| `Help text` | TEXT | `[optional]` | Hilfetext zwischen Label und Feld — über dem Feld, damit Vorschläge der Autovervollständigung und die Bildschirmtastatur ihn nicht verdecken. |
+| `Help text` | TEXT | `[optional]` | Hilfetext zum Feld (Position siehe Aufbau). |
 
-**Pro Option:** `Selected` und `Highlighted` (BOOLEAN, `[verbindlich]`), `Label` (TEXT, `[verbindlich]`).
+**Pro Option** (nur bei markenspezifisch gestalteter Optionsliste): `Selected` und `Highlighted` (BOOLEAN, `[verbindlich]`), `Label` (TEXT, `[verbindlich]`).
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Klick/Tap auf das Feld öffnet und schließt die Liste; Klick auf das Label setzt den Fokus auf das Feld.
 - **[verbindlich]** Die Wahl übernimmt die Option, schließt die Liste und lässt den Fokus auf dem Feld. Escape bzw. Klick außerhalb schließt ohne Änderung.
-- **[verbindlich]** Alles ist per Tastatur bedienbar, ohne Tastaturfalle, in logischer Reihenfolge (WCAG 2.1.1, 2.1.2, 2.4.3): Öffnen mit Enter, Leertaste oder Pfeil nach unten; Pfeiltasten bewegen durch die Optionen; Enter wählt.
+- **[verbindlich]** Alles ist per Tastatur bedienbar, ohne Tastaturfalle, in logischer Reihenfolge (WCAG 2.1.1, 2.1.2, 2.4.3): Öffnen, Bewegen durch die Optionen und Wählen folgen der Konvention des jeweiligen Systems.
 - **[verbindlich]** Die Änderung des Werts löst keinen Kontextwechsel aus (kein Absenden, kein Seitenwechsel) (WCAG 3.2.2).
 - **[verbindlich]** Bei Pflicht-Selects ist beim Laden keine Option vorausgewählt; das Feld zeigt den Platzhalter, bis gewählt wird — so wird keine Angabe unbemerkt übernommen.
+- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Geprüft wird beim Verlassen des Felds und beim Absenden; ist die Ursache behoben, verschwinden Fehlerzustand und Meldung.
 - **[offen]** Vorauswahl bei optionalen Selects (Platzhalter vs. vorbelegte Option) — Anwendungsfall-Entscheid.
-- **[offen]** Optionsliste markenspezifisch gestaltet oder Systemliste des Browsers — Projekt-Entscheid.
+- **[offen]** Optionsliste markenspezifisch gestaltet oder Systemliste des Browsers — Empfehlung: Systemliste, eigene Gestaltung nur, wo der Browser sie unterstützt, weil ein nachgebautes Listenfeld Tastatur, Screenreader und Mobilgeräte schlechter unterstützt.
 
 ### Barrierefreiheit
 
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
 - **[verbindlich]** Das Label ist programmatisch mit dem Feld verknüpft und bildet seinen zugänglichen Namen (WCAG 1.3.1, 2.5.3). Der Platzhalter ersetzt das Label nicht.
-- **[verbindlich]** Für assistive Technologien sind erkennbar: Auswahl-Element, Liste offen/geschlossen, Einfach- oder Mehrfachauswahl, gewählte und hervorgehobene Option (WCAG 4.1.2).
+- **[verbindlich]** Das Label beschreibt, was zu wählen ist (WCAG 2.4.6).
+- **[verbindlich]** Fragt das Select eine Angabe zur Person ab (z.B. Land, Anrede), ist der Zweck programmatisch bestimmbar, damit automatisch ausgefüllt werden kann (WCAG 1.3.5).
+- **[verbindlich]** Für assistive Technologien sind erkennbar: Auswahl-Element, Liste offen/geschlossen, gewählte und hervorgehobene Option (WCAG 4.1.2).
 - **[verbindlich]** Gewählte und hervorgehobene Option sind nicht allein an Farbe erkennbar (WCAG 1.4.1).
 - **[verbindlich]** Falls eingesetzt: Fehler und Pflicht werden in Text benannt, sind für assistive Technologien erkennbar und mit dem Feld verknüpft; die Meldung sagt, was zu tun ist (WCAG 1.4.1, 3.3.1, 3.3.2, 3.3.3, 4.1.3).
 - **[verbindlich]** Falls eingesetzt: Der Hilfetext ist programmatisch mit dem Feld verknüpft und wird beim Fokus vorgelesen (WCAG 1.3.1).
@@ -60,7 +65,8 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 - **[offen]** AAA: Texte mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
 - **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA: Fokus-Indikator mindestens 2 CSS-Pixel, umschließend, mindestens 3:1 (WCAG 2.4.13).
+- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Feld und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
+- **[verbindlich]** Erhält das Feld den Fokus, ist es nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleiben Label, Werte und Optionen vollständig lesbar (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
 

@@ -20,6 +20,19 @@ Jede normative Aussage trägt einen Status. Er steuert, wie die Umsetzungsebene 
 
 Eine Spezifikation darf statt Einzelauszeichnung auch einen **Default** setzen („sofern nicht anders markiert, ist jede Aussage `[verbindlich]`") und nur die Abweichungen markieren. Das hält lange Dokumente lesbar; der [Token-Namensstandard](token-naming-standard.md) verfährt so.
 
+## Welcher Status für welche Regel
+
+Für jede Regel in einer Modulspezifikation gilt dieselbe Prüfung, in dieser Reihenfolge:
+
+1. **WCAG 2.2 AA verlangt sie** → `[verbindlich]`, mit Kriteriennummer.
+2. **Ohne sie funktioniert das Modul nicht oder ist nicht einheitlich** (z.B. Select = Einfachauswahl) → `[verbindlich]`.
+3. **Sie ist eine Empfehlung ohne Pflicht** (z.B. aus Modern Web Guidance):
+   - betrifft sie **Gestaltung oder Layout** (sichtbar, Entscheidung der Marke) → `[offen]` mit „Empfehlung: … weil …";
+   - betrifft sie **Verhalten** (unsichtbar oder ohne gestalterische Wirkung) → `[verbindlich]` mit kurzer Begründung.
+4. **WCAG AAA verlangt sie** → `[offen]` mit „AAA:" und Kriteriennummer.
+
+Grund für Punkt 3: Gestaltung entscheidet der Designer der Marke; bei Verhalten soll die Umsetzungsebene nicht still einen schlechteren Weg wählen. Ein Projekt kann jede `[verbindlich]`-Aussage trotzdem per Override ersetzen (siehe unten).
+
 ## Geltung über das BaseFramework hinaus
 
 Die Konvention gilt nicht nur für Baseline-Spezifikationen. Eine Komponente, die in der Konzeptphase neu entsteht und **keine BaseFramework-Entsprechung hat**, wird genauso markiert. Sonst hätte die Umsetzungsebene bei genau diesen Komponenten keine Grundlage zu erkennen, was festliegt und was sie selbst entscheiden darf — und der Konfliktmechanismus griffe ausgerechnet dort nicht, wo am meisten neu entschieden wird.

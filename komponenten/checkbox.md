@@ -18,6 +18,8 @@ timestamp: 2026-12-09T00:00:00Z
 
 **[optional]** Zusätzlich je Checkbox: ein **Hilfetext** unter dem Label (Erläuterung, z.B. Link zu Bedingungen).
 
+**[offen]** Falls eine Gruppe einen Fehlerzustand hat: Position der Fehlermeldung — Empfehlung: unter der Gruppenbezeichnung, weil sie dort vor den Optionen wahrgenommen wird.
+
 **[verbindlich]** Mehrere zusammengehörige Checkboxen bilden eine **Gruppe** mit einer sichtbaren **Gruppenbezeichnung** (Frage oder Überschrift der Auswahl). Eine einzelne, für sich stehende Checkbox (z.B. Einwilligung) braucht keine Gruppe.
 
 **[optional]** Einzel-Checkbox und Gruppe können als **Pflicht** markiert sein und zeigen dann im Fehlerfall einen **Fehlerzustand** mit Fehlermeldung als Text. Nicht jede Checkbox ist Pflicht — eine Filter-Checkbox etwa hat keinen Fehlerfall.
@@ -42,7 +44,7 @@ Zweck: Auswahl einer oder mehrerer Optionen aus einer überschaubaren Liste, ode
 |---|---|---|---|
 | `Legend` | TEXT | `[verbindlich]` | Gruppenbezeichnung. |
 | `Required` | BOOLEAN | `[optional]` | Mindestens eine Auswahl erforderlich. Kennzeichnung der Pflicht ist sichtbar und nicht nur farblich (siehe Barrierefreiheit). |
-| `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand der ganzen Gruppe, Fehlermeldung am Gruppenende bzw. unter der Gruppenbezeichnung. |
+| `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand der ganzen Gruppe mit Fehlermeldung (Position siehe Aufbau). |
 
 ## Interaktionsmodell
 
@@ -55,13 +57,14 @@ Zweck: Auswahl einer oder mehrerer Optionen aus einer überschaubaren Liste, ode
 - **[verbindlich]** Falls Pflicht und Fehlerzustand eingesetzt werden: Ist die Ursache eines Fehlers behoben (Pflicht-Checkbox gewählt bzw. in der Pflichtgruppe mindestens eine Option gewählt), verschwinden Fehlerzustand und Fehlermeldung.
 - **[offen]** Vorbelegung beim Laden (gewählt/nicht gewählt) — Anwendungsfall-Entscheid. *Hinweis:* Einwilligungen (Datenschutz, Newsletter) dürfen aus rechtlichen Gründen in der Regel nicht vorbelegt sein.
 - **[optional]** Der Zustandswechsel ist animiert.
-- **[verbindlich]** Falls animiert: Die Animation entfällt bei der Systemeinstellung „Bewegung reduzieren".
+- **[offen]** AAA: Falls animiert, entfällt die Animation bei der Systemeinstellung „Bewegung reduzieren" (WCAG 2.3.3).
 
 ### Barrierefreiheit
 
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt — natives Formularelement oder selbstgebautes Widget — entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
 - **[verbindlich]** Das Label ist programmatisch mit der Checkbox verknüpft und bildet ihren zugänglichen Namen; der sichtbare Labeltext ist darin enthalten (WCAG 2.5.3).
+- **[verbindlich]** Das Label beschreibt die Option; eine Gruppenbezeichnung beschreibt, worum es in der Gruppe geht (WCAG 2.4.6).
 - **[verbindlich]** Der Zustand (`Unchecked` / `Checked`) ist für assistive Technologien erkennbar und bleibt synchron zum sichtbaren `State` (WCAG 4.1.2).
 - **[verbindlich]** Falls eingesetzt, ist der Fehlerzustand (`Invalid`) für assistive Technologien erkennbar und bleibt synchron zum sichtbaren Fehlerzustand (WCAG 3.3.1).
 - **[verbindlich]** Falls eingesetzt: Erscheint eine Fehlermeldung, wird sie assistiven Technologien mitgeteilt, ohne dass der Fokus dafür verschoben wird (WCAG 4.1.3).
@@ -75,9 +78,10 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
 - **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Steuerelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
+- **[verbindlich]** Erhält eine Checkbox den Fokus, ist sie nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt das Label vollständig lesbar und umbricht neben dem Kästchen, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
-- **[offen]** Falls `Disabled` eingesetzt wird: Ob deaktivierte Optionen ausgeblendet oder erklärt werden (warum nicht wählbar), entscheidet das Projekt. Hintergrund: Deaktivierte Elemente sind von der Kontrastanforderung ausgenommen und für viele Nutzer schwer erkennbar.
+- **[offen]** Falls `Disabled` eingesetzt wird: Umgang mit dem deaktivierten Zustand — Empfehlung: den Grund als Text in der Nähe nennen oder das Element weglassen, weil deaktivierte Elemente von der Kontrastpflicht ausgenommen und für viele schwer erkennbar sind.
 
 ## Datenbedarf
 

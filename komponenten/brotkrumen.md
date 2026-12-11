@@ -16,11 +16,9 @@ timestamp: 2026-12-10T00:00:00Z
 
 **[verbindlich]** Die Brotkrumen zeigen den Weg von der **Startseite** bis zur **aktuellen Seite** in dieser Reihenfolge. Zwischen zwei Einträgen steht ein **Trennzeichen**. Jeder Eintrag ist ein Link.
 
-**[verbindlich]** Die **aktuelle Seite** steht am Ende und ist als aktuelle Seite erkennbar — nicht allein über die Farbe (z.B. zusätzlich ohne Unterstreichung oder in anderer Schriftstärke).
+**[verbindlich]** Die **aktuelle Seite** steht am Ende und ist als aktuelle Seite erkennbar — nicht allein über die Farbe (z.B. zusätzlich ohne Unterstreichung oder in anderer Schriftstärke) (WCAG 1.4.1).
 
 **[verbindlich]** Auch die aktuelle Seite ist ein Link (auf sich selbst) — so sind alle Einträge gleich aufgebaut. Sie ist für assistive Technologien als aktuelle Seite ausgezeichnet (siehe Barrierefreiheit).
-
-**[offen]** Trennzeichen — als Icon (z.B. Pfeil, Chevron) oder als Zeichen (z.B. „/") — und Darstellung — Projekt-Entscheid.
 
 Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen Weg zurück zu übergeordneten Seiten bieten.
 
@@ -41,6 +39,7 @@ Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen
 ## Interaktionsmodell
 
 - **[verbindlich]** Bei Platzmangel brechen die Brotkrumen in mehrere Zeilen um. Weder die Seite noch die Brotkrumen scrollen seitlich; alle Einträge bleiben ohne Scrollen sichtbar (WCAG 1.4.10).
+- **[verbindlich]** Jeder Eintrag ist per Tab erreichbar, in der Reihenfolge des Wegs; Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1, 2.4.3).
 
 ### Barrierefreiheit
 
@@ -53,6 +52,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Der Fokus-Indikator auf einem Link ist sichtbar (WCAG 2.4.7).
 - **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Link und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
+- **[verbindlich]** Erhält ein Link den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Kontraste: Text der Links und der aktuellen Seite mindestens 4,5:1 gegen seine Fläche (WCAG 1.4.3).
 - **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Links und aktuelle Seite unterscheiden sich nicht allein über die Farbe (WCAG 1.4.1).

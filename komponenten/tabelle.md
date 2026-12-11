@@ -14,7 +14,9 @@ timestamp: 2026-12-10T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Eine Tabelle besteht aus einer **Kopfzeile** mit Spaltenüberschriften und **Zeilen** mit Zellen. Jede Spalte hat eine Überschrift mit Text — auch die erste Spalte, wenn sie Zeilenüberschriften enthält (z.B. „Eigenschaft" über der Spalte mit den Eigenschaften). Die Zelle oben links bleibt also nicht leer.
+**[verbindlich]** Eine Tabelle besteht aus einer **Kopfzeile** mit Spaltenüberschriften und **Zeilen** mit Zellen. Jede Datenspalte hat eine Überschrift mit Text.
+
+**[offen]** Überschrift der ersten Spalte bei Zeilenüberschriften — Empfehlung: mit Text (z.B. „Eigenschaft" über der Spalte mit den Eigenschaften), die Zelle oben links bleibt nicht leer, weil die erste Spalte sonst keine Überschrift hat. Bleibt sie leer, ist sie keine Überschrift (siehe Barrierefreiheit).
 
 **[optional]** Ein **Tabellentitel** über der Tabelle, der benennt, was die Tabelle zeigt.
 
@@ -33,16 +35,18 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 | `Row headers` | BOOLEAN | `[optional]` | Erste Spalte als Zeilenüberschriften. |
 | `Stacked` | BOOLEAN | `[optional]` | Gestapelte Darstellung, wenn der Platz für die Tabelle nicht reicht (siehe Interaktionsmodell). |
 
-**Pro Zelle:** `Text` (TEXT, `[verbindlich]`). Spaltenüberschriften und Zeilenüberschriften sind optisch von den Zellen unterscheidbar (z.B. fett).
+**Pro Zelle:** `Text` (TEXT, `[verbindlich]`).
+
+**[offen]** Optik der Spalten- und Zeilenüberschriften — Empfehlung: von den Zellen unterscheidbar (z.B. fett, eigene Fläche), weil man Überschrift und Wert sonst schwer auseinanderhält.
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Ist die Tabelle breiter als der verfügbare Platz, scrollt sie horizontal innerhalb ihres eigenen Bereichs; die Seite selbst scrollt nicht seitlich (WCAG 1.4.10 — Datentabellen sind von der Reflow-Pflicht ausgenommen, der übrige Inhalt nicht).
-- **[verbindlich]** Falls die Tabelle scrollt: Nur die Tabelle scrollt seitlich, der Tabellentitel bleibt stehen.
+- **[verbindlich]** Falls die Tabelle scrollt: Nur die Tabelle scrollt seitlich, der Tabellentitel bleibt stehen — so bleibt erkennbar, was die Tabelle zeigt.
 - **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich ist per Tastatur erreichbar und scrollbar (WCAG 2.1.1).
 - **[optional]** Falls die Tabelle scrollt: Spalten- und Zeilenüberschriften bleiben beim Scrollen sichtbar.
-- **[optional]** Ein sichtbarer Hinweis, dass die Tabelle seitlich weitergeht (z.B. Scrollbalken, angeschnittene letzte Spalte).
-- **[optional]** Gestapelte Darstellung, wenn der Platz für die Tabelle nicht reicht — abhängig von der Breite der Tabelle selbst, nicht des Bildschirms (sie kann auch in einer schmalen Spalte stehen): Jede Zeile erscheint als Block, jede Zelle mit ihrer Spaltenüberschrift.
+- **[offen]** Falls die Tabelle scrollt: Hinweis, dass sie seitlich weitergeht — Empfehlung: sichtbar (z.B. Scrollbalken, angeschnittene letzte Spalte), weil sonst nicht erkennbar ist, dass es weitere Spalten gibt.
+- **[optional]** Gestapelte Darstellung, wenn der Platz für die Tabelle nicht reicht: Jede Zeile erscheint als Block, jede Zelle mit ihrer Spaltenüberschrift. Empfehlung: abhängig von der Breite der Tabelle selbst, nicht des Bildschirms (sie kann auch in einer schmalen Spalte stehen).
 - **[verbindlich]** Falls die gestapelte Darstellung eingesetzt wird: Die Zuordnung der Überschriften zu den Zellen bleibt für assistive Technologien erhalten (WCAG 1.3.1).
 
 ### Barrierefreiheit
@@ -54,6 +58,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich hat einen zugänglichen Namen (z.B. den Tabellentitel) (WCAG 4.1.2).
 - **[verbindlich]** Falls die Tabelle scrollt: Der Fokus-Indikator auf dem scrollbaren Bereich ist sichtbar (WCAG 2.4.7) und hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
 - **[offen]** AAA, falls die Tabelle scrollt: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Bereich und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
+- **[verbindlich]** Falls die Tabelle scrollt: Erhält der scrollbare Bereich den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Kontraste: Text mindestens 4,5:1 gegen seine Fläche — auch auf Zebrastreifen und farbiger Kopfzeile (WCAG 1.4.3).
 - **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Die Bedeutung einer Zelle ergibt sich aus Text bzw. Überschriften, nicht allein aus Farbe (WCAG 1.4.1).
