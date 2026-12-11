@@ -1,7 +1,7 @@
 ---
 type: Modulspezifikation
 title: Teaser
-description: Einzelne Karte, die auf ein Ziel verweist — Überschrift, optional Bild, Dachzeile, Text und Metaangaben; die ganze Karte führt zum Ziel. Markenneutrale BaseFramework-Baseline, Grundlage für Teaser-Listen und Slider.
+description: Einzelne Karte, die auf ein Ziel verweist — Überschrift, optional Bild, Dachzeile, Text und Metaangaben; die ganze Karte führt zum Ziel. Markenneutrale BaseFramework-Baseline, Grundlage für Listen, Raster und den Slider.
 tags: [komponente, teaser, karte, link, bild, barrierefreiheit, baseframework]
 timestamp: 2026-12-11T00:00:00Z
 ---
@@ -10,7 +10,7 @@ timestamp: 2026-12-11T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt **einen** Teaser. Mehrere Teaser nebeneinander (Liste, Raster) und im Slider sind eigene Module und verwenden diesen Teaser. Großer Teaser mit Text auf dem Bild (z.B. Hero, Bühne) ist ein eigenes Modul. Inhaltstyp-spezifische Angaben (z.B. Tourdaten, Bewertung, Öffnungsstatus, Preis) sind Projekt-Erweiterungen über die Metaangaben. Das Bild folgt der Spezifikation [Bild](bild.md), der „Mehr erfahren"-Button dem [Button](button.md) in der Variante `Fake`.
+> **Abgrenzung:** Das Modul beschreibt **einen** Teaser. Mehrere Teaser nebeneinander (Liste, Raster) sind kein eigenes Modul, sondern diese Teaser im Raster der Seite; im [Slider](slider.md) blättert ein eigenes Modul durch diese Teaser. Großer Teaser mit Text auf dem Bild (z.B. Hero, Bühne) ist ein eigenes Modul. Inhaltstyp-spezifische Angaben (z.B. Tourdaten, Bewertung, Öffnungsstatus, Preis) sind Projekt-Erweiterungen über die Metaangaben. Das Bild folgt der Spezifikation [Bild](bild.md), der „Mehr erfahren"-Button dem [Button](button.md) in der Variante `Fake`.
 
 ## Aufbau / Funktion
 
@@ -35,7 +35,9 @@ timestamp: 2026-12-11T00:00:00Z
 
 **[verbindlich]** Falls ein Platzhalter gezeigt wird: Er ist als Gestaltung gekennzeichnet und wird von assistiven Technologien nicht vorgelesen, weil er keine Information trägt (WCAG 1.1.1).
 
-**[offen]** Kürzen des Texts bei Platzmangel — Empfehlung: höchstens den Text kürzen (mit Auslassungszeichen), nie die Überschrift, weil die Überschrift das Ziel benennt.
+**[offen]** Kürzen auf eine feste Zeilenzahl — Text und Überschrift dürfen gekürzt werden. Empfehlung: die Überschrift möglichst nicht kürzen, weil sie das Ziel benennt; wenn doch, nicht unter zwei bis drei Zeilen.
+
+**[verbindlich]** Falls gekürzt wird: Die Kürzung ist sichtbar (z.B. durch „…"); assistive Technologien lesen trotzdem den vollständigen Titel und Text vor — gekürzt wird nur die Anzeige, nicht der Inhalt (WCAG 1.3.1, 2.4.4); der vollständige Inhalt ist am Ziel erreichbar (WCAG 1.4.10).
 
 **[optional]** Fläche, Rahmen oder Schatten um den Teaser; abgerundete Ecken.
 
@@ -67,7 +69,6 @@ Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie h�
 - **[verbindlich]** Der Button (`Fake`) hat kein eigenes Verhalten; ein Klick darauf wirkt wie ein Klick auf den Teaser (siehe [Button](button.md)).
 - **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede ist ein eigenes Bedienelement nach [Button](button.md) bzw. [Link](link.md) mit eigenem Tab-Halt; ein Klick darauf löst nur diese Aktion aus, nicht das Hauptziel.
 - **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
-- **[offen]** Rückmeldung bei Hover und Fokus (z.B. Unterstreichung der Überschrift, leichter Zoom des Bilds, Schatten) — Empfehlung: die Rückmeldung zeigt sich am ganzen Teaser, weil die ganze Fläche klickbar ist; Bewegungen bleiben bei „Bewegung reduzieren" aus.
 
 ### Barrierefreiheit
 
@@ -78,7 +79,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[offen]** Teaser als abgeschlossener Inhalt — Empfehlung: Der Teaser ist für assistive Technologien als in sich abgeschlossener Inhalt erkennbar, weil Screenreader-Nutzer so von Teaser zu Teaser springen können.
 - **[offen]** Bild im Teaser — Empfehlung: als Gestaltung kennzeichnen, wenn es nur illustriert, was die Überschrift sagt, weil der Alternativtext sonst die Überschrift wiederholt; zeigt es mehr, gilt der Alternativtext nach [Bild](bild.md).
 - **[verbindlich]** Dachzeile, Metaangaben und Hinweise sind als Text vorhanden und nicht allein an Farbe oder einem Symbol erkennbar (WCAG 1.1.1, 1.4.1).
-- **[verbindlich]** Die Überschrift wird bei Platzmangel umbrochen, nicht abgeschnitten. Wird der Text gekürzt, ist der vollständige Inhalt am Ziel erreichbar (WCAG 1.4.4, 1.4.10).
+- **[verbindlich]** Überschrift und Text werden bei Platzmangel umbrochen, nicht mitten im Wort oder ohne Kennzeichnung abgeschnitten; für das Kürzen auf eine feste Zeilenzahl siehe Aufbau / Funktion (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Kontraste: alle Texte mindestens 4,5:1 gegen ihre Fläche — auch Hinweise auf dem Bild (WCAG 1.4.3).
 - **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar und zeigt, dass der ganze Teaser das Ziel ist (WCAG 2.4.7).
@@ -97,6 +98,6 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 **Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): entweder die allgemeinen Rollen (Dachzeile `title/roofline`, Überschrift `title/h…`, Text `copy/default` oder `copy/sm`, Metaangaben und Hinweis `copy/sm`) oder eigene Rollen der Modul-Familie `teaser/…` (z.B. `teaser/roofline`, `teaser/title`, `teaser/text`, `teaser/sm`), wenn der Teaser anders aussehen soll als der Fließtext.
 
-**Farbrollen** (aus `color/map` der Marke): Fläche, optional Rahmen, Überschrift, Text, Metaangaben, Hinweis (Text und Fläche), Fokus-Indikator, Hover-Rückmeldung, optional Platzhalterfläche für fehlende Bilder.
+**Farbrollen** (aus `color/map` der Marke): Fläche, optional Rahmen, Überschrift, Text, Metaangaben, Hinweis (Text und Fläche), Fokus-Indikator, optional Platzhalterfläche für fehlende Bilder.
 
 **Abstands- und Größenrollen:** Innenabstand, Abstand Bild–Text, Abstände zwischen Dachzeile, Überschrift, Text, Metaangaben und Button, optional Eckenradius.
