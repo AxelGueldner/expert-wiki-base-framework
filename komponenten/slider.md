@@ -1,26 +1,30 @@
 ---
 type: Modulspezifikation
 title: Slider
-description: Waagerecht blätterbare Reihe gleichartiger Elemente (z.B. Teaser) mit Vor/Zurück-Steuerung und optionaler Positionsanzeige. Markenneutrale BaseFramework-Baseline.
+description: Waagerecht blätterbare Reihe gleichartiger Elemente (z.B. Teaser) mit Vor/Zurück-Steuerung und Positionsanzeige. Markenneutrale BaseFramework-Baseline.
 tags: [komponente, slider, karussell, teaser, barrierefreiheit, baseframework]
-timestamp: 2026-12-11T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/slider.md` bzw. `design-wiki/komponenten/slider.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt die **Reihe und ihr Blättern**. Die Elemente darin folgen ihrem eigenen Modul, z.B. [Teaser](teaser.md). Bildergalerie (große Bilder mit Vorschaubildern), Lightbox (vergrößerte Ansicht über der Seite) und Hero/Bühne sind eigene Module; sie können den Slider und das [Bild](bild.md) verwenden, so wie der Slider den Teaser und der Teaser das Bild verwendet. Die Vor/Zurück-Steuerung folgt dem [Button](button.md), der Link „Alle anzeigen" dem [Link](link.md).
+> **Abgrenzung:** Das Modul beschreibt die **Reihe und ihr Blättern**. Die Elemente darin folgen ihrem eigenen Modul, z.B. [Teaser](teaser.md). [Mediengalerie](mediengalerie.md) (mehrere Bilder und Videos zu einem Thema), [Lightbox](lightbox.md) (vergrößerte Ansicht über der Seite) und Hero/Bühne sind eigene Module; sie können den Slider und das [Bild](bild.md) verwenden, so wie der Slider den Teaser und der Teaser das Bild verwendet. Die Vor/Zurück-Steuerung folgt dem [Button](button.md), der Link „Alle anzeigen" dem [Link](link.md).
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Ein Slider zeigt eine **endliche Reihe gleichartiger Elemente** nebeneinander, von denen nicht alle gleichzeitig Platz haben, und hat eine **Vor/Zurück-Steuerung**.
+**[verbindlich]** Ein Slider zeigt eine **endliche Reihe gleichartiger Elemente** nebeneinander, von denen nicht alle gleichzeitig Platz haben, und hat eine **Vor/Zurück-Steuerung** und eine **Positionsanzeige** (Punkte oder Zähler, z.B. „2 von 6").
 
 **[optional]** Zusätzlich:
 - eine **Überschrift** und ein kurzer Text über oder neben der Reihe,
-- ein Link **„Alle anzeigen"** zur vollständigen Übersicht,
-- eine **Positionsanzeige** (Punkte oder Zähler, z.B. „2 von 6"),
-- **automatisches Weiterblättern** — siehe Interaktionsmodell.
+- ein Link **„Alle anzeigen"** zur vollständigen Übersicht.
+
+Automatisches Weiterblättern ist nicht Teil der Basis (siehe Falls-Regel im Interaktionsmodell).
+
+**[verbindlich]** Bilder und Videos in den Elementen behalten im Slider ihre **KI-Kennzeichnung** nach [Bild](bild.md) bzw. [Video](video.md), falls sie eine brauchen — auch angeschnittene Elemente; sie lässt sich im Slider nicht abschalten (EU AI Act, Art. 50). Die **Urheberangabe** erscheint, wenn das Medium eine hat und der Slider sie zeigt. Beide sind per Tastatur erreichbar und werden beim Blättern nicht verdeckt (WCAG 2.1.1, 2.4.11).
+
+**[offen]** Urheberangabe im Modul anzeigen — Empfehlung: anzeigen, weil Bildlizenzen oft die Nennung verlangen; die Entscheidung gilt für das ganze Modul (siehe [Bild](bild.md)).
 
 **[verbindlich]** Passen alle Elemente auf einmal in den Platz, entfallen Steuerung und Positionsanzeige, weil es nichts zu blättern gibt.
 
@@ -36,7 +40,7 @@ timestamp: 2026-12-11T00:00:00Z
 
 **[offen]** Höhe der Elemente — Empfehlung: Alle Elemente einer Reihe sind gleich hoch, das höchste gibt die Höhe vor; ein Button am Ende steht in allen Elementen auf derselben Linie, weil die Reihe sonst unruhig wirkt. Eine feste Höhe gibt es nicht, weil vergrößerter Text sonst abgeschnitten würde (WCAG 1.4.4).
 
-**[offen]** Ende der Reihe — Empfehlung: Ab drei Elementen blättert der Slider vom letzten Element wieder zum ersten und umgekehrt, weil die Steuerung dann nie deaktiviert wird und kein Fokus verloren geht; die Elemente werden dafür nicht verdoppelt. Alternativ endet die Reihe und die Steuerung zeigt am Ende, dass es nicht weitergeht.
+**[offen]** Ende der Reihe — Empfehlung: Die Reihe endet und die Steuerung zeigt am Ende, dass es nicht weitergeht (wie in allen drei Beispielprojekten und in der [Lightbox](lightbox.md)), weil Nutzer so merken, dass sie alle Elemente gesehen haben. Alternativ blättert der Slider ab drei Elementen vom letzten wieder zum ersten; die Elemente werden dafür nicht verdoppelt.
 
 **[offen]** Art der Positionsanzeige — Empfehlung: Punkte nur bei wenigen Elementen (etwa bis 6), sonst ein Zähler, weil Punkte bei vielen Elementen zu klein und zu breit werden und jeder Punkt ein eigener Halt in der Tab-Reihenfolge ist.
 
@@ -50,9 +54,8 @@ Zweck: mehrere gleichartige Inhalte auf wenig Platz anbieten, ohne die Seite zu 
 |---|---|---|---|
 | `Heading` | BOOLEAN | `[optional]` | Überschrift (und Text) anzeigen. |
 | `Show all` | BOOLEAN | `[optional]` | Link „Alle anzeigen" anzeigen. |
-| `Position` | VARIANT | `[offen]` | Keine / Punkte / Zähler — welche Werte es gibt, legt das Projekt fest. |
-| `Peek` | BOOLEAN | `[offen]` | Nächstes Element angeschnitten zeigen. |
-| `Autoplay` | BOOLEAN | `[optional]` | Automatisches Weiterblättern; zeigt das Bedienelement zum Anhalten. |
+| `Position` | VARIANT | `[verbindlich]` | Punkte / Zähler — welche Art, legt das Projekt fest (`[offen]`); Empfehlung: Punkte bis etwa sechs Elemente, sonst Zähler. |
+| `Peek` | BOOLEAN | `[offen]` | Nächstes Element angeschnitten zeigen — Empfehlung: an, weil man so sieht, dass es weitergeht. |
 
 Die Elemente sind keine Property: Sie sind Instanzen ihres eigenen Moduls (z.B. Teaser), der Designer tauscht oder ergänzt sie direkt in der Reihe.
 
@@ -61,13 +64,12 @@ Die Elemente sind keine Property: Sie sind Instanzen ihres eigenen Moduls (z.B. 
 - **[verbindlich]** Geblättert wird mit der Vor/Zurück-Steuerung (Klick/Tap, Enter, Leertaste) und mit Wischen bzw. waagerechtem Scrollen (WCAG 2.1.1).
 - **[verbindlich]** Wischen und Ziehen sind nie der einzige Weg: Alles geht auch mit einfachem Klick/Tap auf die Steuerung; sie bleibt deshalb auch auf kleinen Bildschirmen sichtbar (WCAG 2.5.1, 2.5.7).
 - **[verbindlich]** Die Elemente bleiben einzeln erreichbar wie außerhalb des Sliders (z.B. ein Teaser = ein Tab-Halt). Erhält ein Element außerhalb des sichtbaren Bereichs den Fokus, blättert der Slider so weit, dass es sichtbar ist (WCAG 2.4.7, 2.4.11).
-- **[offen]** Nicht sichtbare Elemente — Empfehlung: Sie bleiben für Tastatur und assistive Technologien erreichbar statt ausgeblendet, weil Screenreader-Nutzer sonst nur die gerade sichtbaren Elemente finden.
+- **[verbindlich]** Nicht sichtbare Elemente bleiben für Tastatur und assistive Technologien erreichbar, statt ausgeblendet zu werden, weil Screenreader-Nutzer sonst nur die gerade sichtbaren Elemente finden.
 - **[offen]** Reihenfolge der Steuerung — Empfehlung: Vor/Zurück steht in der Tab-Reihenfolge vor den Elementen, weil Tastatur-Nutzer so blättern können, ohne erst durch alle Elemente zu springen.
 - **[verbindlich]** Falls die Reihe endet: Wird ein Bedienelement deaktiviert, während es den Fokus hat, wandert der Fokus auf das andere Bedienelement (WCAG 2.4.3).
 - **[verbindlich]** Falls eine Positionsanzeige mit Punkten eingesetzt wird und die Punkte anklickbar sind: Jeder Punkt springt zu seinem Element und ist ein eigenes Bedienelement nach [Button](button.md).
 - **[verbindlich]** Falls automatisch weitergeblättert wird: Es gibt ein sichtbares Bedienelement zum Anhalten und wieder Starten, und das Blättern hält an, solange Fokus oder Mauszeiger im Slider sind (WCAG 2.2.2).
-- **[offen]** Automatisches Weiterblättern — Empfehlung: bei Teaser-Slidern nicht einsetzen, weil Nutzer beim Lesen unterbrochen werden.
-- **[offen]** Bewegung — Empfehlung: Bei „Bewegung reduzieren" springt der Slider ohne Animation zum Ziel und blättert nicht automatisch.
+- **[offen]** Bewegung — Empfehlung: Bei „Bewegung reduzieren" springt der Slider ohne Animation zum Ziel.
 
 ### Barrierefreiheit
 
@@ -77,7 +79,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Jedes Element ist mit seiner Position in der Reihe erkennbar (z.B. „2 von 6") (WCAG 1.3.1).
 - **[verbindlich]** Die Bedienelemente der Steuerung haben einen Namen, der Richtung und Inhalt nennt (z.B. „Nächste Teaser", „Vorherige Teaser") — nicht nur ein Pfeil-Symbol (WCAG 1.1.1, 2.4.6, 4.1.2).
 - **[verbindlich]** Nach dem Blättern wird die neue Position angesagt, ohne die Nutzer zu unterbrechen (WCAG 4.1.3).
-- **[verbindlich]** Falls eine Positionsanzeige eingesetzt wird: Das aktive Element ist nicht allein an der Farbe erkennbar (z.B. zusätzlich Größe oder Form) (WCAG 1.4.1); ein Zähler ist als Text vorhanden.
+- **[verbindlich]** Bei der Positionsanzeige ist das aktive Element ist nicht allein an der Farbe erkennbar (z.B. zusätzlich Größe oder Form) (WCAG 1.4.1); ein Zähler ist als Text vorhanden.
 - **[verbindlich]** Jedes Bedienelement (Vor/Zurück, Punkte, Anhalten) misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[offen]** AAA: Bedienelemente mindestens 44 × 44 CSS-Pixel (WCAG 2.5.5).
 - **[verbindlich]** Was ein Bedienelement erkennbar macht, hat mindestens 3:1 Kontrast gegen die angrenzenden Farben — z.B. der Pfeil, bei der Positionsanzeige die Punkte. Eine Fläche hinter dem Pfeil braucht das nicht, wenn der Pfeil das Bedienelement allein erkennbar macht (WCAG 1.4.11).
@@ -89,7 +91,9 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 **[verbindlich]** Diese Baseline benennt **Rollen**, keine konkreten Werte — die tatsächlichen Werte kommen aus der `design-rules.md` der jeweiligen Marke bzw. werden beim konkreten Bau des Moduls neu festgelegt.
 
-**Pro Slider:** Name — Pflicht, auch ohne sichtbare Überschrift: Ist eine Überschrift da, ist sie der Name; sonst wird ein eigener Name gepflegt (z.B. „Veranstaltungen"); Elemente; optional Überschrift und Text, Ziel des Links „Alle anzeigen". Übersetzbare Texte: Namen der Bedienelemente, Positionsangabe („2 von 6"), Ansage nach dem Blättern.
+**Pro Slider:** Name — Pflicht, auch ohne sichtbare Überschrift: Ist eine Überschrift da, ist sie der Name; sonst wird ein eigener Name gepflegt (z.B. „Veranstaltungen"); Elemente; optional Überschrift und Text, Ziel des Links „Alle anzeigen".
+
+**Übersetzbare Texte:** Namen der Bedienelemente, Positionsangabe („2 von 6"), Ansage nach dem Blättern.
 
 **Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): Überschrift `title/h…`, Text `copy/default`, Zähler `copy/sm`.
 

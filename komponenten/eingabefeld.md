@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Eingabefeld
 description: Einzeiliges Formularfeld zur freien Texteingabe — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, eingabefeld, input, textfeld, formular, interaktion, baseframework]
-timestamp: 2026-12-09T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/eingabefeld.md` bzw. `design-wiki/komponenten/eingabefeld.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -30,7 +30,6 @@ Zweck: Erfassung einer kurzen, frei formulierten Angabe.
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` |
 | `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand. |
 | `Required` | BOOLEAN | `[optional]` | Pflichtfeld, sichtbar und nicht nur farblich gekennzeichnet (siehe Barrierefreiheit). |
-| `Read-only` | BOOLEAN | `[optional]` | Wert sichtbar, aber nicht änderbar; bleibt fokussierbar. |
 | `Label` | TEXT | `[verbindlich]` | Sichtbare Bezeichnung. |
 | `Placeholder` | TEXT | `[optional]` | Text im leeren Feld. |
 | `Help text` | TEXT | `[optional]` | Hilfetext zum Feld (Position siehe Aufbau). |
@@ -41,8 +40,9 @@ Zweck: Erfassung einer kurzen, frei formulierten Angabe.
 - **[verbindlich]** Die Eingabe löst keinen Kontextwechsel aus (kein Absenden, kein Seitenwechsel, kein Sprung ins nächste Feld) (WCAG 3.2.2).
 - **[verbindlich]** Längerer Text bleibt vollständig erreichbar und wird nicht abgeschnitten gespeichert.
 - **[verbindlich]** Das Feld erwartet die passende Eingabeart (z.B. E-Mail, Telefon), damit Mobilgeräte die passende Tastatur zeigen.
-- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Ist die Ursache behoben, verschwindet er; die Eingabe bleibt erhalten.
-- **[verbindlich]** Falls geprüft wird: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden — nicht bei jedem Tastendruck, damit keine Fehlermeldung während des Tippens erscheint. Eine angezeigte Fehlermeldung verschwindet, sobald die Eingabe gültig ist.
+- **[offen]** Falls ein Fehlerzustand eingesetzt wird: Wann er verschwindet — Empfehlung: sobald die Ursache behoben ist, nicht erst beim erneuten Absenden, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
+- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Die Eingabe bleibt erhalten, weil Nutzer sie sonst neu eingeben müssen.
+- **[offen]** Zeitpunkt der Prüfung — Empfehlung: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden, nicht bei jedem Tastendruck, weil Fehler so früh auffallen, ohne während des Tippens zu stören.
 
 ### Barrierefreiheit
 
@@ -53,7 +53,6 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 - **[verbindlich]** Fragt das Feld eine Angabe zur Person ab (z.B. Name, E-Mail, Adresse), ist der Zweck programmatisch bestimmbar, damit automatisch ausgefüllt werden kann (WCAG 1.3.5).
 - **[verbindlich]** Falls eingesetzt: Fehler und Pflicht werden in Text benannt, sind für assistive Technologien erkennbar und mit dem Feld verknüpft; die Meldung sagt, was zu tun ist, bei Formatfehlern mit Beispiel (WCAG 1.4.1, 3.3.1, 3.3.2, 3.3.3, 4.1.3).
 - **[verbindlich]** Falls eingesetzt: Der Hilfetext ist programmatisch mit dem Feld verknüpft und wird beim Fokus vorgelesen (WCAG 1.3.1).
-- **[verbindlich]** Falls `Read-only` eingesetzt wird: Der Zustand ist für assistive Technologien erkennbar und nicht allein über die Farbe vom bearbeitbaren Feld unterscheidbar; die Kontraste gelten auch hier (WCAG 4.1.2, 1.4.1, 1.4.3).
 - **[verbindlich]** Bedienbare Fläche mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[offen]** AAA: mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
 - **[verbindlich]** Kontraste: Feldrahmen mindestens 3:1 (WCAG 1.4.11); Label, Eingabe, Platzhalter, Hilfetext und Fehlermeldung mindestens 4,5:1 (WCAG 1.4.3).
@@ -70,7 +69,9 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 
 **Pro Eingabefeld:** Label, Eingabeart bzw. Zweck, optional Platzhalter, Hilfetext, Fehlermeldung.
 
-**Farbrollen** (aus `color/map` der Marke): Fläche und Rahmen Feld, Text Eingabe und Platzhalter, Label, Hilfetext, Fokus-Indikator, Fehlerzustand (`color/map/state/…`), Read-only (falls eingesetzt).
+**Farbrollen** (aus `color/map` der Marke): Fläche und Rahmen Feld, Text Eingabe und Platzhalter, Label, Hilfetext, Fokus-Indikator, Fehlerzustand (`color/map/state/…`) (falls eingesetzt).
+
+**Übersetzbare Texte:** Pflicht-Kennzeichnung (z.B. „Pflichtfeld"), Fehlermeldungen, Platzhalter.
 
 **Typografie-Rollen:** Label, Eingabe und Platzhalter, Hilfetext und Fehlermeldung.
 

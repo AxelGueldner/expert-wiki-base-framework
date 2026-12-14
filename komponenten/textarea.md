@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Textfeld mehrzeilig
 description: Mehrzeiliges Formularfeld zur freien Texteingabe (Textarea) — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, textarea, textfeld, mehrzeilig, formular, interaktion, baseframework]
-timestamp: 2026-12-09T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/textarea.md` bzw. `design-wiki/komponenten/textarea.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -16,7 +16,7 @@ timestamp: 2026-12-09T00:00:00Z
 
 **[verbindlich]** Ein Textfeld mehrzeilig besteht aus einem **Label** und einem **Feld** mit mehreren sichtbaren Zeilen. Das Label bleibt sichtbar, auch während und nach der Eingabe.
 
-**[optional]** Ein **Platzhalter**, ein **Hilfetext**, ein **Zeichenzähler** bei begrenzter Länge und ein **Fehlerzustand** mit Fehlermeldung als Text.
+**[optional]** Ein **Platzhalter**, ein **Hilfetext** und ein **Fehlerzustand** mit Fehlermeldung als Text.
 
 **[offen]** Position des Hilfetexts — Empfehlung: zwischen Label und Feld, weil Vorschläge der Autovervollständigung und die Bildschirmtastatur den Bereich unter dem Feld verdecken.
 
@@ -30,23 +30,22 @@ Zweck: Erfassung eines längeren, frei formulierten Texts.
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` |
 | `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand. |
 | `Required` | BOOLEAN | `[optional]` | Pflichtfeld, sichtbar und nicht nur farblich gekennzeichnet (siehe Barrierefreiheit). |
-| `Read-only` | BOOLEAN | `[optional]` | Text sichtbar, aber nicht änderbar; bleibt fokussierbar. |
 | `Label` | TEXT | `[verbindlich]` | Sichtbare Bezeichnung. |
 | `Placeholder` | TEXT | `[optional]` | Text im leeren Feld. |
 | `Help text` | TEXT | `[optional]` | Hilfetext zum Feld (Position siehe Aufbau). |
-| `Counter` | BOOLEAN | `[optional]` | Zeichenzähler. |
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Klick/Tap auf Feld oder Label setzt den Fokus ins Feld. Tab erreicht und verlässt das Feld; Tippen, Löschen, Markieren und Einfügen funktionieren wie im System üblich (WCAG 2.1.1, 2.1.2).
 - **[verbindlich]** Enter erzeugt einen Zeilenumbruch und sendet nicht ab; die Eingabe löst keinen Kontextwechsel aus (WCAG 3.2.2).
 - **[verbindlich]** Der Text bricht innerhalb der Feldbreite um. Langer Text bleibt vollständig erreichbar (Scrollen im Feld oder Mitwachsen) und wird nicht abgeschnitten.
-- **[verbindlich]** Falls eine maximale Länge gilt: Sie ist vorher erkennbar (z.B. Zeichenzähler oder Hilfetext).
+- **[verbindlich]** Falls eine maximale Länge gilt: Sie ist vorher erkennbar (z.B. im Hilfetext).
 - **[verbindlich]** Die Höhe ist durch Ziehen veränderbar oder wächst mit dem Inhalt; eine feste Höhe ohne eine dieser Möglichkeiten gibt es nicht — so bleibt längerer Text überblickbar.
-- **[offen]** Ob ziehbar oder mitwachsend — Projekt-Entscheid.
+- **[offen]** Ob ziehbar oder mitwachsend — Empfehlung: vertikal ziehbar, weil alle drei Beispielprojekte es so umsetzen und es ohne Script funktioniert.
 - **[verbindlich]** Ist die Höhe ziehbar, ist Ziehen nie der einzige Weg zum ganzen Text — Scrollen im Feld bleibt möglich (WCAG 2.5.7).
-- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Ist die Ursache behoben, verschwindet er; die Eingabe bleibt erhalten.
-- **[verbindlich]** Falls geprüft wird: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden — nicht bei jedem Tastendruck, damit keine Fehlermeldung während des Tippens erscheint.
+- **[offen]** Falls ein Fehlerzustand eingesetzt wird: Wann er verschwindet — Empfehlung: sobald die Ursache behoben ist, nicht erst beim erneuten Absenden, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
+- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Die Eingabe bleibt erhalten, weil Nutzer sie sonst neu eingeben müssen.
+- **[offen]** Zeitpunkt der Prüfung — Empfehlung: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden, nicht bei jedem Tastendruck, weil Fehler so früh auffallen, ohne während des Tippens zu stören.
 
 ### Barrierefreiheit
 
@@ -56,8 +55,6 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 - **[verbindlich]** Das Label beschreibt, was einzugeben ist (WCAG 2.4.6).
 - **[verbindlich]** Falls eingesetzt: Fehler und Pflicht werden in Text benannt, sind für assistive Technologien erkennbar und mit dem Feld verknüpft; die Meldung sagt, was zu tun ist (WCAG 1.4.1, 3.3.1, 3.3.2, 3.3.3, 4.1.3).
 - **[verbindlich]** Falls eingesetzt: Der Hilfetext ist programmatisch mit dem Feld verknüpft und wird beim Fokus vorgelesen (WCAG 1.3.1).
-- **[verbindlich]** Falls `Read-only` eingesetzt wird: Der Zustand ist für assistive Technologien erkennbar und nicht allein über die Farbe vom bearbeitbaren Feld unterscheidbar; die Kontraste gelten auch hier (WCAG 4.1.2, 1.4.1, 1.4.3).
-- **[verbindlich]** Falls ein Zeichenzähler eingesetzt wird: Der Stand ist für assistive Technologien erreichbar, ohne dass jedes Zeichen eine Ansage auslöst (WCAG 4.1.3).
 - **[verbindlich]** Bedienbare Fläche mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[offen]** AAA: mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
 - **[verbindlich]** Kontraste: Feldrahmen mindestens 3:1 (WCAG 1.4.11); Texte mindestens 4,5:1 (WCAG 1.4.3).
@@ -74,9 +71,11 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 
 **Pro Textfeld:** Label, optional Platzhalter, Hilfetext, maximale Länge, Fehlermeldung.
 
-**Farbrollen** (aus `color/map` der Marke): Fläche und Rahmen Feld, Text Eingabe und Platzhalter, Label, Hilfetext und Zähler, Fokus-Indikator, Fehlerzustand (`color/map/state/…`), Read-only (falls eingesetzt).
+**Farbrollen** (aus `color/map` der Marke): Fläche und Rahmen Feld, Text Eingabe und Platzhalter, Label, Hilfetext, Fokus-Indikator, Fehlerzustand (`color/map/state/…`).
 
-**Typografie-Rollen:** Label, Eingabe und Platzhalter, Hilfetext, Zähler und Fehlermeldung.
+**Übersetzbare Texte:** Pflicht-Kennzeichnung (z.B. „Pflichtfeld"), Fehlermeldungen, Platzhalter.
+
+**Typografie-Rollen:** Label, Eingabe und Platzhalter, Hilfetext und Fehlermeldung.
 
 **Abstands- und Größenrollen:** Starthöhe und Innenabstand Feld, Abstand Label–Feld–Hilfetext, Rahmenstärke.
 

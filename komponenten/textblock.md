@@ -1,9 +1,9 @@
 ---
 type: Modulspezifikation
 title: Textblock
-description: Redaktioneller Text mit optionaler Überschrift (Dachzeile, Überschrift, Subline), Einleitung, Fließtext, Listen, Zitat und Links im Text — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
+description: Redaktioneller Text mit optionaler Überschrift (Überschrift, Subline), Fließtext, Listen und Links im Text — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, textblock, fließtext, überschrift, liste, typografie, baseframework]
-timestamp: 2026-12-11T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/textblock.md` bzw. `design-wiki/komponenten/textblock.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -16,15 +16,14 @@ timestamp: 2026-12-11T00:00:00Z
 
 **[verbindlich]** Ein Textblock enthält **Fließtext** (`copy/default`) mit mindestens einem Absatz.
 
-**[optional]** Davor eine **Überschrift** — dazu optional eine **Dachzeile** darüber (`title/roofline`) und eine **Subline** darunter (`title/subline`).
+**[optional]** Davor eine **Überschrift** — dazu optional eine **Subline** darunter (`title/subline`).
 
-**[optional]** Eine **Einleitung** in großem Text (`copy/lg`) zwischen Überschrift und Fließtext.
 
-**[optional]** Im Fließtext: **Listen** (Aufzählung und nummeriert, auch verschachtelt), ein **Zitat** (`copy/quote`) mit optionaler Quellenangabe, **Hervorhebungen** und **Links**.
+**[optional]** Im Fließtext: **Listen** (Aufzählung und nummeriert, auch verschachtelt), **Hervorhebungen** und **Links**.
 
 **[optional]** Unter dem Text ein oder mehrere [Links](link.md) bzw. [Buttons](button.md).
 
-**[verbindlich]** Die **Stufe der Überschrift in der Gliederung** wird pro Einsatz festgelegt und folgt der Seite, nicht der Optik. Die optische Rolle (`title/h1` … `title/h6`) ist eine eigene Angabe (siehe [Typografie-Rollen](../standards/typografie.md), Optik und Gliederung).
+**[verbindlich]** Die **Stufe der Überschrift in der Gliederung** wird pro Einsatz festgelegt und folgt der Seite, nicht der Optik. Falls `Heading style` eingesetzt wird, ist die optische Rolle (`title/h1` … `title/h6`) eine eigene Angabe (siehe [Typografie-Rollen](../standards/typografie.md), Optik und Gliederung).
 
 **[verbindlich]** Absätze sind voneinander erkennbar getrennt — durch Abstand, nicht durch Leerzeilen im Inhalt. Der Abstand hängt davon ab, was folgt:
 - zwischen Absätzen und Listen sowie von einer Überschrift zum folgenden Text: `size/map/article/copy/gap`,
@@ -34,11 +33,10 @@ Weitere Abstufungen (z.B. vor `h2` größer als vor `h3`, eigener Abstand nach d
 
 **[verbindlich]** Hervorhebungen nutzen die Modes von `fontstyle/map` (`highlight`), keinen eigenen Textstil.
 
-**[offen]** Abstände zwischen Dachzeile, Überschrift, Subline, Einleitung und Fließtext — Empfehlung: die Überschrift steht näher am folgenden Text als am vorherigen Inhalt, weil sie so sichtbar zu ihrem Abschnitt gehört.
+**[offen]** Abstände zwischen Überschrift, Subline und Fließtext — Empfehlung: die Überschrift steht näher am folgenden Text als am vorherigen Inhalt, weil sie so sichtbar zu ihrem Abschnitt gehört.
 
 **[offen]** Aufzählungszeichen und Nummern der Listen (Form, Farbe, Einzug) — Empfehlung: sichtbare Zeichen, Folgezeilen eines Listenpunkts bündig mit dessen Text, weil die Listenpunkte so getrennt erkennbar bleiben.
 
-**[offen]** Kennzeichnung des Zitats (z.B. Linie, Einzug, Anführungszeichen) — Projekt-Entscheid.
 
 **[offen]** Breite des Textblocks — Empfehlung: der Fließtext steht so schmal, dass eine Zeile höchstens etwa 80 Zeichen hat, auch wenn der Textblock breiter im Raster steht, weil längere Zeilen den Sprung zur nächsten Zeile erschweren.
 
@@ -52,12 +50,10 @@ Zweck: redaktionellen Inhalt lesbar und gegliedert zeigen — vom kurzen Absatz 
 
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
-| `Roofline` | BOOLEAN | `[optional]` | Dachzeile über der Überschrift anzeigen. |
 | `Heading` | BOOLEAN | `[optional]` | Überschrift anzeigen. |
-| `Heading style` | VARIANT | `[verbindlich]` | Optische Rolle der Überschrift, `title/h1` … `title/h6` — nicht die Stufe in der Gliederung. |
+| `Heading style` | VARIANT | `[optional]` | Optische Rolle der Überschrift, `title/h1` … `title/h6`, getrennt von der Stufe in der Gliederung — sonst folgt die Optik der Stufe. |
 | `Subline` | BOOLEAN | `[optional]` | Subline unter der Überschrift anzeigen. |
-| `Lead` | BOOLEAN | `[optional]` | Einleitung in großem Text anzeigen. |
-| `Text` | TEXT | `[verbindlich]` | Fließtext; Listen, Zitat, Hervorhebungen und Links sind Teil des Inhalts. |
+| `Text` | TEXT | `[verbindlich]` | Fließtext; Listen, Hervorhebungen und Links sind Teil des Inhalts. |
 | `Links` | BOOLEAN | `[optional]` | Link bzw. Button unter dem Text anzeigen. |
 
 Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie legt die Redaktion bzw. die Umsetzung pro Einsatz fest.
@@ -72,10 +68,10 @@ Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie le
 
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest. Allgemeine Regeln für Text (Kontrast, Vergrößerung, Text-Abstände, Sprache) stehen in den [Typografie-Rollen](../standards/typografie.md) und gelten hier ebenso.
 
-- **[verbindlich]** Überschrift, Absätze, Listen und Zitat sind für assistive Technologien als solche erkennbar, nicht nur optisch (WCAG 1.3.1).
+- **[verbindlich]** Überschrift, Absätze und Listen sind für assistive Technologien als solche erkennbar, nicht nur optisch (WCAG 1.3.1).
 - **[verbindlich]** Überschriften beschreiben den folgenden Inhalt (WCAG 2.4.6).
-- **[verbindlich]** Dachzeile und Subline gehören zur Überschrift und sind keine eigene Stufe in der Gliederung (WCAG 1.3.1).
-- **[verbindlich]** Die Reihenfolge beim Vorlesen entspricht der sichtbaren Reihenfolge: Dachzeile, Überschrift, Subline, Einleitung, Fließtext (WCAG 1.3.2).
+- **[verbindlich]** Die Subline gehört zur Überschrift und sind keine eigene Stufe in der Gliederung (WCAG 1.3.1).
+- **[verbindlich]** Die Reihenfolge beim Vorlesen entspricht der sichtbaren Reihenfolge: Überschrift, Subline, Fließtext (WCAG 1.3.2).
 - **[verbindlich]** Hervorhebungen mit inhaltlicher Bedeutung sind auch für assistive Technologien als Betonung erkennbar (WCAG 1.3.1).
 - **[verbindlich]** Links im Fließtext unterscheiden sich nicht allein über die Farbe vom umgebenden Text (WCAG 1.4.1).
 - **[verbindlich]** Der Zweck jedes Links ist aus dem Linktext oder seinem Satz erkennbar — kein „hier" ohne Zusammenhang (WCAG 2.4.4).
@@ -96,10 +92,12 @@ Links mitten im Fließtext sind von der Mindest-Zielgröße ausgenommen (WCAG 2.
 
 **[verbindlich]** Diese Baseline benennt **Rollen**, keine konkreten Werte — die tatsächlichen Werte kommen aus der `design-rules.md` der jeweiligen Marke bzw. werden beim konkreten Bau des Moduls neu festgelegt.
 
-**Inhalt:** Fließtext; optional Dachzeile, Überschrift samt Stufe in der Gliederung, Subline, Einleitung, Ziel und Text der Links unter dem Text, Quelle des Zitats.
+**Inhalt:** Fließtext; optional Überschrift samt Stufe in der Gliederung, Subline, Ziel und Text der Links unter dem Text.
 
-**Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): `title/roofline`, `title/h1` … `title/h6`, `title/subline`, `copy/lg`, `copy/default`, `copy/default/listitem`, `copy/quote`, `copy/sm` (Quelle des Zitats); Schnitt über `fontstyle/map` (`default`, `highlight`).
+**Übersetzbare Texte:** keine festen Texte — Überschrift, Text und Links sind Inhalte; Hinweise für Links nach [Link](link.md).
 
-**Farbrollen** (aus `color/map` der Marke): Text, Überschrift, Dachzeile, Subline, Link im Text, Aufzählungszeichen, Kennzeichnung des Zitats, Fokus-Indikator, optional Fläche.
+**Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): `title/h1` … `title/h6`, `title/subline`, `copy/default`, `copy/default/listitem`; Schnitt über `fontstyle/map` (`default`, `highlight`).
 
-**Abstands- und Größenrollen:** `size/map/article/copy/gap` (Absätze, Listen, nach Überschriften), `size/map/article/section/gap` (vor Zwischenüberschriften), Abstand zwischen Listenpunkten (`size/map/article/copy/<rolle>/listitem/gap`); Abstände innerhalb des Kopfs (Dachzeile, Überschrift, Subline); Einzug der Listen und des Zitats; maximale Breite des Fließtexts; optional Innenabstand der Fläche.
+**Farbrollen** (aus `color/map` der Marke): Text, Überschrift, Subline, Link im Text, Aufzählungszeichen, Fokus-Indikator, optional Fläche.
+
+**Abstands- und Größenrollen:** `size/map/article/copy/gap` (Absätze, Listen, nach Überschriften), `size/map/article/section/gap` (vor Zwischenüberschriften), Abstand zwischen Listenpunkten (`size/map/article/copy/<rolle>/listitem/gap`); Abstände innerhalb des Kopfs (Überschrift, Subline); Einzug der Listen; maximale Breite des Fließtexts; optional Innenabstand der Fläche.

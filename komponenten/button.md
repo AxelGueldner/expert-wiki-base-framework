@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Button
 description: Bedienelement, das eine Aktion auslöst oder zu einem Ziel führt, in einheitlicher Button-Optik — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, button, cta, link, interaktion, baseframework]
-timestamp: 2026-12-10T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/button.md` bzw. `design-wiki/komponenten/button.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -14,13 +14,13 @@ timestamp: 2026-12-10T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Ein Button besteht aus einer **Fläche bzw. einem Rahmen** und einem **Text**, der die Aktion oder das Ziel benennt. Der Text ist Pflicht — ein Button ohne sichtbaren Text gibt es in dieser Baseline nicht.
+**[verbindlich]** Ein Button besteht aus einer **Fläche bzw. einem Rahmen** und einem **Text**, der die Aktion oder das Ziel benennt. Der Text ist Pflicht — einen Button ohne sichtbaren Text gibt es in dieser Baseline nicht.
 
 **[optional]** Zusätzlich ein **Icon**, entweder vor oder hinter dem Text.
 
 Es gibt drei Varianten, die sich im Verhalten unterscheiden, nicht in der Optik:
 - **[verbindlich]** **`Button`** löst eine Aktion auf der Seite aus (z.B. Absenden, Öffnen, Filtern).
-- **[optional]** **`Link`** führt zu einem Ziel (andere Seite, Abschnitt, Datei).
+- **[verbindlich]** **`Link`** führt zu einem Ziel (andere Seite, Abschnitt, Datei).
 - **[optional]** **`Fake`** ist nur die Optik eines Buttons innerhalb einer größeren klickbaren Fläche (z.B. „Mehr erfahren" in einem Teaser) und kein eigenes Bedienelement.
 
 **[verbindlich]** Die Variante richtet sich nach der Funktion: Aktion → `Button`, Ziel → `Link` (ohne `Link`-Variante führt der [Link](link.md) zum Ziel). Jeder Stil ist mit jeder Variante kombinierbar.
@@ -32,21 +32,22 @@ Zweck: Hervorgehobene Handlungsaufforderung (Call to Action) oder Navigation, di
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Type` | VARIANT | `[verbindlich]` | `Button` — löst eine Aktion aus. |
-| `Type` = `Link` | VARIANT-Wert | `[optional]` | Führt zu einem Ziel. |
+| `Type` = `Link` | VARIANT-Wert | `[verbindlich]` | Führt zu einem Ziel. |
 | `Type` = `Fake` | VARIANT-Wert | `[optional]` | Nur Optik in einer klickbaren Fläche, kein eigenes Bedienelement. |
-| `Style` | VARIANT | `[offen]` | Stilstufen der Marke (z.B. gefüllt, nur Rahmen) — Anzahl und Namen legt das Projekt fest. |
+| `Style` | VARIANT | `[offen]` | Stilstufen der Marke (z.B. gefüllt, nur Rahmen) — Anzahl und Namen legt das Projekt fest; Empfehlung: höchstens drei Stufen, weil sich mehr Stufen kaum unterscheiden lassen. |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — jeder Wert in Kombination mit jedem `Style` darstellbar. |
-| `Inverted` | BOOLEAN | `[optional]` | Tauscht die verwendeten Farben: Fläche und Textfarbe werden miteinander vertauscht (z.B. für dunkle oder farbige Hintergründe). Nur für Stile mit Fläche; ein Stil ohne Fläche (z.B. Ghost) hat keine invertierte Darstellung. |
-| `Disabled` | BOOLEAN | `[optional]` | Nicht bedienbar, aber sichtbar. Vor dem Einsatz Hinweis unter Barrierefreiheit beachten. |
+| `Disabled` | BOOLEAN | `[verbindlich]` | Nicht bedienbar, aber sichtbar. Vor dem Einsatz Hinweis unter Barrierefreiheit beachten. |
 | `Text` | TEXT | `[verbindlich]` | Sichtbarer Text, benennt Aktion oder Ziel. |
 | `Icon` | VARIANT | `[optional]` | `None` / `Start` / `End` — kein Icon, Icon vor dem Text oder Icon hinter dem Text; nie an beiden Stellen. |
 
 ## Interaktionsmodell
 
+- **[offen]** Hover-Darstellung (Maus darüber) — Empfehlung: wie `Focus`, weil alle drei Beispielprojekte Hover und Fokus gleich zeigen und so kein zusätzlicher Zustand gestaltet werden muss.
 - **[verbindlich]** `Button`: Klick/Tap, Enter oder Leertaste löst die Aktion aus (WCAG 2.1.1).
+- **[verbindlich]** Falls der Button eine kostenpflichtige Bestellung auslöst: Seine Beschriftung sagt eindeutig, dass damit eine Zahlungspflicht entsteht (z.B. „zahlungspflichtig bestellen") — nicht nur „Weiter" oder „Absenden" (EU-Verbraucherrechte-Richtlinie 2011/83/EU, Art. 8 Abs. 2).
 - **[verbindlich]** Mit Maus oder Finger löst die Aktion erst beim Loslassen aus; wer vor dem Loslassen von der Fläche wegzieht, bricht ab (WCAG 2.5.2).
 - **[verbindlich]** Falls `Link` eingesetzt wird: Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1).
-- **[offen]** Falls `Link` eingesetzt wird: Neues Fenster oder fremde Seite — wie beim [Link](link.md).
+- **[offen]** Falls `Link` eingesetzt wird: Neues Fenster oder fremde Seite — Empfehlung wie beim [Link](link.md): vorher ankündigen, sichtbar und für Screenreader.
 - **[verbindlich]** `Button` und `Link` sind einzeln in der Tab-Reihenfolge, in logischer Reihenfolge (WCAG 2.4.3).
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er hat kein eigenes Verhalten und ist nicht einzeln fokussierbar; Klick/Tap wirkt wie ein Klick auf die umgebende Fläche.
 - **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
@@ -61,7 +62,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er ist für assistive Technologien kein eigenes Bedienelement. Die umgebende klickbare Fläche hat einen zugänglichen Namen, der ihr Ziel benennt (WCAG 2.4.4, 4.1.2).
 - **[verbindlich]** Die bedienbare Fläche misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[offen]** AAA: bedienbare Fläche mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
-- **[verbindlich]** Kontraste: Text mindestens 4,5:1 gegen die Fläche (WCAG 1.4.3); Fläche bzw. Rahmen mindestens 3:1 gegen den Hintergrund, falls nur sie den Button erkennbar machen (WCAG 1.4.11). Gilt in jedem `Style`, jedem Zustand und, falls eingesetzt, bei `Inverted`.
+- **[verbindlich]** Kontraste: Text mindestens 4,5:1 gegen die Fläche (WCAG 1.4.3); Fläche bzw. Rahmen mindestens 3:1 gegen den Hintergrund, falls nur sie den Button erkennbar machen (WCAG 1.4.11). Gilt in jedem `Style` und jedem Zustand.
 - **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
 - **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
@@ -77,7 +78,9 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 **Pro Button:** Text, `Type`, Ziel (nur `Link`), optional Icon, optional zusätzlicher Kontext für den zugänglichen Namen.
 
-**Farbrollen** (aus `color/map` der Marke) je `Style`: Fläche, Rahmen, Text und Icon (`Inverted` tauscht Fläche und Textfarbe, braucht also keine eigenen Rollen); Fokus-Indikator; Disabled (falls eingesetzt).
+**Farbrollen** (aus `color/map` der Marke) je `Style`: Fläche, Rahmen, Text und Icon; Fokus-Indikator; Disabled.
+
+**Übersetzbare Texte:** Hinweis „öffnet in neuem Fenster" bzw. „externe Seite" (nur `Link`), zusätzlicher Kontext für den zugänglichen Namen (z.B. „Mehr erfahren: …").
 
 **Typografie-Rollen:** Text des Buttons.
 

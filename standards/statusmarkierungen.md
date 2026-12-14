@@ -25,13 +25,14 @@ Eine Spezifikation darf statt Einzelauszeichnung auch einen **Default** setzen (
 Für jede Regel in einer Modulspezifikation gilt dieselbe Prüfung, in dieser Reihenfolge:
 
 1. **WCAG 2.2 AA verlangt sie** → `[verbindlich]`, mit Kriteriennummer.
-2. **Ohne sie funktioniert das Modul nicht oder ist nicht einheitlich** (z.B. Select = Einfachauswahl) → `[verbindlich]`.
-3. **Sie ist eine Empfehlung ohne Pflicht** (z.B. aus Modern Web Guidance):
+2. **EU-Recht verlangt sie** (z.B. EU AI Act, European Accessibility Act, DSGVO, Verbraucherrecht) → `[verbindlich]`, mit Rechtsgrundlage; greift sie nur in bestimmten Fällen, als Falls-Regel — ob der Fall vorliegt, entscheidet das Projekt (Recht), nicht die Baseline.
+3. **Ohne sie funktioniert das Modul nicht oder ist nicht einheitlich** (z.B. Select = Einfachauswahl) → `[verbindlich]`.
+4. **Sie ist eine Empfehlung ohne Pflicht** (z.B. aus Modern Web Guidance):
    - betrifft sie **Gestaltung oder Layout** (sichtbar, Entscheidung der Marke) → `[offen]` mit „Empfehlung: … weil …";
    - betrifft sie **Verhalten** (unsichtbar oder ohne gestalterische Wirkung) → `[verbindlich]` mit kurzer Begründung.
-4. **WCAG AAA verlangt sie** → `[offen]` mit „AAA:" und Kriteriennummer.
+5. **WCAG AAA verlangt sie** → `[offen]` mit „AAA:" und Kriteriennummer.
 
-Grund für Punkt 3: Gestaltung entscheidet der Designer der Marke; bei Verhalten soll die Umsetzungsebene nicht still einen schlechteren Weg wählen. Ein Projekt kann jede `[verbindlich]`-Aussage trotzdem per Override ersetzen (siehe unten).
+Grund für Punkt 4: Gestaltung entscheidet der Designer der Marke; bei Verhalten soll die Umsetzungsebene nicht still einen schlechteren Weg wählen. Ein Projekt kann jede `[verbindlich]`-Aussage trotzdem per Override ersetzen (siehe unten).
 
 ## Geltung über das BaseFramework hinaus
 

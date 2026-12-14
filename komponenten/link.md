@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Link
 description: Bedienelement in Link-Optik (Text mit optionalem Icon, ohne Fläche), das eine Aktion auslöst oder zu einem Ziel führt — auch „LinkButton" genannt; markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, link, linkbutton, interaktion, baseframework]
-timestamp: 2026-12-10T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/link.md` bzw. `design-wiki/komponenten/link.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -14,18 +14,18 @@ timestamp: 2026-12-10T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Ein Link besteht aus einem **Text**, der die Aktion oder das Ziel benennt — ohne Fläche und ohne Rahmen. Der Text ist Pflicht — ein Link ohne sichtbaren Text gibt es in dieser Baseline nicht.
+**[verbindlich]** Ein Link besteht aus einem **Text**, der die Aktion oder das Ziel benennt — ohne Fläche und ohne Rahmen. Der Text ist Pflicht — einen Link ohne sichtbaren Text gibt es in dieser Baseline nicht.
 
 **[optional]** Zusätzlich ein **Icon**, entweder vor oder hinter dem Text.
 
 Es gibt drei Varianten, die sich im Verhalten unterscheiden, nicht in der Optik:
-- **[optional]** **`Button`** löst eine Aktion auf der Seite aus (z.B. Öffnen, Filter zurücksetzen).
+- **[verbindlich]** **`Button`** löst eine Aktion auf der Seite aus (z.B. Öffnen, Filter zurücksetzen).
 - **[verbindlich]** **`Link`** führt zu einem Ziel (andere Seite, Abschnitt, Datei).
 - **[optional]** **`Fake`** ist nur die Optik eines Links innerhalb einer größeren klickbaren Fläche (z.B. „Mehr erfahren" in einem Teaser) und kein eigenes Bedienelement.
 
 **[verbindlich]** Die Variante richtet sich nach der Funktion: Aktion → `Button`, Ziel → `Link` (ohne `Button`-Variante löst der [Button](button.md) die Aktion aus).
 
-**[offen]** Woran der Link als bedienbar erkennbar ist (z.B. Icon, Farbe zusammen mit Schriftstärke, Unterstreichung) — Projekt-Entscheid.
+**[offen]** Woran der Link als bedienbar erkennbar ist (z.B. Icon, Farbe zusammen mit Schriftstärke, Unterstreichung) — Empfehlung: Unterstreichung oder Icon, weil Farbe allein für viele nicht erkennbar ist.
 
 Zweck: Weniger hervorgehobene Handlungsaufforderung oder Navigation als der [Button](button.md), z.B. als zweite Aktion neben einem Button oder als „Alle anzeigen" unter einer Liste.
 
@@ -34,7 +34,7 @@ Zweck: Weniger hervorgehobene Handlungsaufforderung oder Navigation als der [But
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Type` | VARIANT | `[verbindlich]` | `Link` — führt zu einem Ziel. |
-| `Type` = `Button` | VARIANT-Wert | `[optional]` | Löst eine Aktion aus. |
+| `Type` = `Button` | VARIANT-Wert | `[verbindlich]` | Löst eine Aktion aus. |
 | `Type` = `Fake` | VARIANT-Wert | `[optional]` | Nur Optik in einer klickbaren Fläche, kein eigenes Bedienelement. |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — `Fake` nur `Default` (nicht einzeln fokussierbar). |
 | `Text` | TEXT | `[verbindlich]` | Sichtbarer Text, benennt Aktion oder Ziel. |
@@ -61,6 +61,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Die bedienbare Fläche misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8); der sichtbare Text darf kleiner sein.
 - **[offen]** AAA: bedienbare Fläche mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
 - **[verbindlich]** Kontrast: Text mindestens 4,5:1 gegen den Hintergrund (WCAG 1.4.3).
+- **[verbindlich]** Falls ein Icon den Link als bedienbar erkennbar macht: Es hat mindestens 3:1 Kontrast gegen den Hintergrund (WCAG 1.4.11).
 - **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
 - **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
@@ -76,6 +77,8 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 **Pro Link:** Text, `Type`, Ziel (nur `Link`), optional Icon, optional zusätzlicher Kontext für den zugänglichen Namen.
 
 **Farbrollen** (aus `color/map` der Marke): Text und Icon; Fokus-Indikator.
+
+**Übersetzbare Texte:** Hinweis „öffnet in neuem Fenster" bzw. „externe Seite", zusätzlicher Kontext für den zugänglichen Namen (z.B. „Mehr erfahren: …").
 
 **Typografie-Rollen:** Text des Links.
 

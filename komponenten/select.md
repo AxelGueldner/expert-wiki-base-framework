@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Select
 description: Formularelement zur Auswahl einer Option aus einer aufklappbaren Liste — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, select, dropdown, formular, interaktion, baseframework]
-timestamp: 2026-12-09T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/select.md` bzw. `design-wiki/komponenten/select.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -44,8 +44,9 @@ Zweck: Auswahl einer Option platzsparend in einem Feld.
 - **[verbindlich]** Alles ist per Tastatur bedienbar, ohne Tastaturfalle, in logischer Reihenfolge (WCAG 2.1.1, 2.1.2, 2.4.3): Öffnen, Bewegen durch die Optionen und Wählen folgen der Konvention des jeweiligen Systems.
 - **[verbindlich]** Die Änderung des Werts löst keinen Kontextwechsel aus (kein Absenden, kein Seitenwechsel) (WCAG 3.2.2).
 - **[verbindlich]** Bei Pflicht-Selects ist beim Laden keine Option vorausgewählt; das Feld zeigt den Platzhalter, bis gewählt wird — so wird keine Angabe unbemerkt übernommen.
-- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Geprüft wird beim Verlassen des Felds und beim Absenden; ist die Ursache behoben, verschwinden Fehlerzustand und Meldung.
-- **[offen]** Vorauswahl bei optionalen Selects (Platzhalter vs. vorbelegte Option) — Anwendungsfall-Entscheid.
+- **[offen]** Zeitpunkt der Prüfung — Empfehlung: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden, nicht bei jedem Tastendruck, weil Fehler so früh auffallen, ohne während des Tippens zu stören.
+- **[offen]** Falls ein Fehlerzustand eingesetzt wird: Wann er verschwindet — Empfehlung: sobald die Ursache behoben ist, nicht erst beim erneuten Absenden, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
+- **[offen]** Vorauswahl bei optionalen Selects (Platzhalter vs. vorbelegte Option) — Empfehlung: Platzhalter, weil sonst unbemerkt eine Angabe übernommen wird.
 - **[offen]** Optionsliste markenspezifisch gestaltet oder Systemliste des Browsers — Empfehlung: Systemliste, eigene Gestaltung nur, wo der Browser sie unterstützt, weil ein nachgebautes Listenfeld Tastatur, Screenreader und Mobilgeräte schlechter unterstützt.
 
 ### Barrierefreiheit
@@ -77,6 +78,8 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 **Pro Select:** Label, Optionen (Text und Wert), optional Platzhalter, Hilfetext, Fehlermeldung.
 
 **Farbrollen** (aus `color/map` der Marke): Fläche und Rahmen Feld, Text Wert und Platzhalter, Aufklapp-Symbol, Fläche Liste, hervorgehobene und gewählte Option, Fokus-Indikator, Fehlerzustand (`color/map/state/…`).
+
+**Übersetzbare Texte:** Pflicht-Kennzeichnung (z.B. „Pflichtfeld"), Fehlermeldungen, Platzhalter (z.B. „Bitte wählen").
 
 **Typografie-Rollen:** Label, Wert und Optionen, Hilfetext und Fehlermeldung.
 

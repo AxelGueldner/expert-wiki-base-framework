@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Checkbox
 description: Formularelement zum unabhängigen An- und Abwählen einzelner Optionen, einzeln oder als Gruppe — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, checkbox, formular, interaktion, baseframework]
-timestamp: 2026-12-09T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/checkbox.md` bzw. `design-wiki/komponenten/checkbox.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -32,7 +32,6 @@ Zweck: Auswahl einer oder mehrerer Optionen aus einer überschaubaren Liste, ode
 | ------------------------- | ------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `State`                   | VARIANT      | `[verbindlich]` | `Unchecked` / `Checked`                                                                                                                  |
 | `Interaction`             | VARIANT      | `[verbindlich]` | `Default` / `Focus` — jeder Wert in Kombination mit jedem `State` darstellbar.                                                           |
-| `Disabled`                | BOOLEAN      | `[optional]`    | Nicht bedienbar, aber sichtbar. Vor dem Einsatz Hinweis unter Barrierefreiheit beachten.                                                 |
 | `Invalid`                 | BOOLEAN      | `[optional]`    | Fehlerzustand nach Validierung (z.B. Pflicht-Checkbox nicht gewählt).                                                                    |
 | `Required`                | BOOLEAN      | `[optional]`    | Pflicht-Checkbox (z.B. Einwilligung), muss gewählt sein. Pflicht sichtbar, nicht nur farblich gekennzeichnet (siehe Barrierefreiheit).   |
 | `Label`                   | TEXT         | `[verbindlich]` | Sichtbarer Optionstext, ein- oder mehrzeilig.                                                                                            |
@@ -54,9 +53,11 @@ Zweck: Auswahl einer oder mehrerer Optionen aus einer überschaubaren Liste, ode
 - **[verbindlich]** Checkboxen einer Gruppe sind vollständig unabhängig — das Wählen einer Option ändert keine andere.
 - **[verbindlich]** Das Umschalten löst **keinen Kontextwechsel** aus (kein Absenden, kein Seitenwechsel, kein Fokussprung). Sofortige Folgen sind nur zulässig, wenn sie im selben Bereich sichtbar sind (z.B. Filter aktualisiert eine Liste) und vorher erkennbar angekündigt werden (WCAG 3.2.2).
 - **[verbindlich]** Der Zustandswechsel ist sofort sichtbar; das Zustandszeichen wechselt synchron zum `State`.
-- **[verbindlich]** Falls Pflicht und Fehlerzustand eingesetzt werden: Ist die Ursache eines Fehlers behoben (Pflicht-Checkbox gewählt bzw. in der Pflichtgruppe mindestens eine Option gewählt), verschwinden Fehlerzustand und Fehlermeldung.
-- **[offen]** Vorbelegung beim Laden (gewählt/nicht gewählt) — Anwendungsfall-Entscheid. *Hinweis:* Einwilligungen (Datenschutz, Newsletter) dürfen aus rechtlichen Gründen in der Regel nicht vorbelegt sein.
-- **[optional]** Der Zustandswechsel ist animiert.
+- **[offen]** Falls Pflicht und Fehlerzustand eingesetzt werden: Wann der Fehler verschwindet — Empfehlung: sobald die Ursache behoben ist (Pflicht-Checkbox gewählt bzw. in der Pflichtgruppe mindestens eine Option gewählt), weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
+- **[offen]** Vorbelegung beim Laden (gewählt/nicht gewählt) — Empfehlung: nicht gewählt, weil Nutzer sonst Angaben übernehmen, die sie nicht bewusst gemacht haben; es gelten die beiden Ausnahmen darunter.
+- **[verbindlich]** Falls die Checkbox eine Einwilligung abfragt (z.B. Datenschutz, Newsletter): Sie ist beim Laden nie angehakt (DSGVO Art. 4 Nr. 11 und Art. 7; EuGH C-673/17 „Planet49").
+- **[verbindlich]** Falls eine Option zusätzlich etwas kostet: Sie ist beim Laden nie vorausgewählt; die Person wählt sie selbst aus (EU-Verbraucherrechte-Richtlinie 2011/83/EU, Art. 22).
+- **[offen]** Übergang zwischen den Zuständen — Empfehlung: ohne oder nur sehr kurze Animation, weil Nutzer sofort sehen wollen, dass ihre Auswahl übernommen wurde.
 - **[offen]** AAA: Falls animiert, entfällt die Animation bei der Systemeinstellung „Bewegung reduzieren" (WCAG 2.3.3).
 
 ### Barrierefreiheit
@@ -81,7 +82,6 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Erhält eine Checkbox den Fokus, ist sie nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt das Label vollständig lesbar und umbricht neben dem Kästchen, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
-- **[offen]** Falls `Disabled` eingesetzt wird: Umgang mit dem deaktivierten Zustand — Empfehlung: den Grund als Text in der Nähe nennen oder das Element weglassen, weil deaktivierte Elemente von der Kontrastpflicht ausgenommen und für viele schwer erkennbar sind.
 
 ## Datenbedarf
 
@@ -105,7 +105,8 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - Textfarbe Label, Hilfetext, Gruppenbezeichnung
 - Fokus-Indikator
 - Fehlerzustand (falls eingesetzt): Rahmen und Fehlertext — Zustandsfarbe nach Token-Namensstandard §2.1 („Funktions- und Zustandsfarben", `color/map/state/…`)
-- Disabled (falls eingesetzt): Fläche, Rahmen, Text
+
+**Übersetzbare Texte:** Pflicht-Kennzeichnung (z.B. „Pflichtfeld"), Fehlermeldungen.
 
 **Typografie-Rollen:**
 - Label (Fließtext-Rolle der Marke)

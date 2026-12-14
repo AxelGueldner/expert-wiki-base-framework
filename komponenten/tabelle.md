@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Tabelle
 description: Darstellung von Daten in Zeilen und Spalten mit Spaltenüberschriften — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, tabelle, table, daten, baseframework]
-timestamp: 2026-12-10T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/tabelle.md` bzw. `design-wiki/komponenten/tabelle.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -22,7 +22,7 @@ timestamp: 2026-12-10T00:00:00Z
 
 **[optional]** **Zeilenüberschriften** in der ersten Spalte, wenn diese die Zeile benennt (z.B. Eigenschaft und Wert).
 
-**[offen]** Darstellung (z.B. Linien zwischen den Zeilen, Gitter, Zebrastreifen, farbige Kopfzeile) — Projekt-Entscheid.
+**[offen]** Darstellung (z.B. Linien zwischen den Zeilen, Gitter, Zebrastreifen, farbige Kopfzeile) — Empfehlung: Linien zwischen den Zeilen, weil sie Zeilen trennen, ohne vom Inhalt abzulenken.
 
 Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen, übersichtlich darstellen.
 
@@ -30,10 +30,9 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
-| `Style` | VARIANT | `[offen]` | Darstellung der Marke (z.B. Linien, Gitter, Zebra) — Anzahl und Namen legt das Projekt fest. |
+| `Style` | VARIANT | `[offen]` | Darstellung der Marke (z.B. Linien, Gitter, Zebra) — Anzahl und Namen legt das Projekt fest (Empfehlung siehe oben). |
 | `Caption` | TEXT | `[optional]` | Tabellentitel über der Tabelle. |
 | `Row headers` | BOOLEAN | `[optional]` | Erste Spalte als Zeilenüberschriften. |
-| `Stacked` | BOOLEAN | `[optional]` | Gestapelte Darstellung, wenn der Platz für die Tabelle nicht reicht (siehe Interaktionsmodell). |
 
 **Pro Zelle:** `Text` (TEXT, `[verbindlich]`).
 
@@ -42,12 +41,9 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 ## Interaktionsmodell
 
 - **[verbindlich]** Ist die Tabelle breiter als der verfügbare Platz, scrollt sie horizontal innerhalb ihres eigenen Bereichs; die Seite selbst scrollt nicht seitlich (WCAG 1.4.10 — Datentabellen sind von der Reflow-Pflicht ausgenommen, der übrige Inhalt nicht).
-- **[verbindlich]** Falls die Tabelle scrollt: Nur die Tabelle scrollt seitlich, der Tabellentitel bleibt stehen — so bleibt erkennbar, was die Tabelle zeigt.
+- **[offen]** Falls die Tabelle scrollt: Tabellentitel — Empfehlung: Nur die Tabelle scrollt seitlich, der Tabellentitel bleibt stehen, weil so erkennbar bleibt, was die Tabelle zeigt.
 - **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich ist per Tastatur erreichbar und scrollbar (WCAG 2.1.1).
-- **[optional]** Falls die Tabelle scrollt: Spalten- und Zeilenüberschriften bleiben beim Scrollen sichtbar.
 - **[offen]** Falls die Tabelle scrollt: Hinweis, dass sie seitlich weitergeht — Empfehlung: sichtbar (z.B. Scrollbalken, angeschnittene letzte Spalte), weil sonst nicht erkennbar ist, dass es weitere Spalten gibt.
-- **[optional]** Gestapelte Darstellung, wenn der Platz für die Tabelle nicht reicht: Jede Zeile erscheint als Block, jede Zelle mit ihrer Spaltenüberschrift. Empfehlung: abhängig von der Breite der Tabelle selbst, nicht des Bildschirms (sie kann auch in einer schmalen Spalte stehen).
-- **[verbindlich]** Falls die gestapelte Darstellung eingesetzt wird: Die Zuordnung der Überschriften zu den Zellen bleibt für assistive Technologien erhalten (WCAG 1.3.1).
 
 ### Barrierefreiheit
 
@@ -72,6 +68,8 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 **Pro Tabelle:** Spaltenüberschriften, Zeilen mit Zellen, optional Tabellentitel, optional Zeilenüberschriften.
 
 **Farbrollen** (aus `color/map` der Marke): Fläche und Text der Kopfzeile, Fläche der Zeilen (bei Zebra: beide Flächen), Text der Zellen, Linien, Fokus-Indikator.
+
+**Übersetzbare Texte:** Name des Scrollbereichs (z.B. „Tabelle: … — seitlich scrollbar").
 
 **Typografie-Rollen:** Tabellentitel, Spalten- und Zeilenüberschriften, Zellen.
 

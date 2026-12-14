@@ -1,9 +1,9 @@
 ---
 type: Modulspezifikation
 title: Brotkrumen
-description: Weg von der Startseite bis zur aktuellen Seite als Folge von Links — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
+description: Weg von der Startseite bis zur aktuellen Seite als Folge von Links — markenneutrale BaseFramework-Baseline.
 tags: [komponente, brotkrumen, breadcrumb, navigation, baseframework]
-timestamp: 2026-12-10T00:00:00Z
+timestamp: 2026-12-14T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/brotkrumen.md` bzw. `design-wiki/komponenten/brotkrumen.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -14,11 +14,11 @@ timestamp: 2026-12-10T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Die Brotkrumen zeigen den Weg von der **Startseite** bis zur **aktuellen Seite** in dieser Reihenfolge. Zwischen zwei Einträgen steht ein **Trennzeichen**. Jeder Eintrag ist ein Link.
+**[verbindlich]** Die Brotkrumen zeigen den Weg von der **Startseite** bis zur **aktuellen Seite** in dieser Reihenfolge. Zwischen zwei Einträgen steht ein **Trennzeichen**. Jeder übergeordnete Eintrag ist ein Link.
 
 **[verbindlich]** Die **aktuelle Seite** steht am Ende und ist als aktuelle Seite erkennbar — nicht allein über die Farbe (z.B. zusätzlich ohne Unterstreichung oder in anderer Schriftstärke) (WCAG 1.4.1).
 
-**[verbindlich]** Auch die aktuelle Seite ist ein Link (auf sich selbst) — so sind alle Einträge gleich aufgebaut. Sie ist für assistive Technologien als aktuelle Seite ausgezeichnet (siehe Barrierefreiheit).
+**[offen]** Aktuelle Seite als Link (auf sich selbst) oder als Text — Empfehlung: als Link, weil so alle Einträge gleich aufgebaut sind. Sie ist in jedem Fall für assistive Technologien als aktuelle Seite ausgezeichnet (siehe Barrierefreiheit).
 
 Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen Weg zurück zu übergeordneten Seiten bieten.
 
@@ -26,7 +26,7 @@ Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen
 
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
-| `Separator` | VARIANT | `[offen]` | Trennzeichen zwischen den Einträgen, als Icon (z.B. Pfeil, Chevron) oder Zeichen (z.B. „/") — Art und Namen legt das Projekt fest. |
+| `Separator` | VARIANT | `[offen]` | Trennzeichen zwischen den Einträgen, als Icon (z.B. Pfeil, Chevron) oder Zeichen (z.B. „/") — Art und Namen legt das Projekt fest; Empfehlung: Chevron als Icon, weil er die Richtung zeigt. |
 
 ### Eintrag-Property
 
@@ -34,12 +34,12 @@ Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen
 |---|---|---|---|
 | `Text` | TEXT | `[verbindlich]` | Name der Seite. |
 | `Current` | BOOLEAN | `[verbindlich]` | Eintrag ist die aktuelle Seite (immer der letzte). |
-| `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — für jeden Eintrag, auch die aktuelle Seite. |
+| `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — für jeden Link, auch die aktuelle Seite, falls sie ein Link ist. |
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Bei Platzmangel brechen die Brotkrumen in mehrere Zeilen um. Weder die Seite noch die Brotkrumen scrollen seitlich; alle Einträge bleiben ohne Scrollen sichtbar (WCAG 1.4.10).
-- **[verbindlich]** Jeder Eintrag ist per Tab erreichbar, in der Reihenfolge des Wegs; Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1, 2.4.3).
+- **[verbindlich]** Jeder Link ist per Tab erreichbar, in der Reihenfolge des Wegs; Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1, 2.4.3).
 
 ### Barrierefreiheit
 
@@ -70,6 +70,8 @@ Die Brotkrumen erfüllen selbst die AAA-Anforderung, dass die Position innerhalb
 **Pro Eintrag:** Name der Seite, Ziel (Link) — auch bei der aktuellen Seite.
 
 **Farbrollen** (aus `color/map` der Marke): Text der Links, Text der aktuellen Seite, Trennzeichen bzw. Trenn-Icon, Fokus-Indikator.
+
+**Übersetzbare Texte:** Name des Navigationsbereichs (z.B. „Sie sind hier"), Hinweis auf die aktuelle Seite für Screenreader.
 
 **Typografie-Rollen:** Einträge (Links und aktuelle Seite).
 
