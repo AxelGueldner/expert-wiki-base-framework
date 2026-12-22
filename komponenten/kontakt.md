@@ -61,7 +61,7 @@ Zweck: Nutzer erkennen, wer zuständig ist, und erreichen die Person oder Stelle
 | `Route` | BOOLEAN | `[optional]` | Link „Route planen" anzeigen. |
 | `Social` | BOOLEAN | `[optional]` | Links zu Social-Media-Profilen anzeigen. |
 
-Mindestens einer der Werte `Phone`, `Email` und `Website` ist eingeschaltet.
+**[verbindlich]** Mindestens einer der Werte `Phone`, `Email` und `Website` ist eingeschaltet.
 
 Die Beschriftungen der Kontaktwege sind keine eigenen Properties: Die Link-Instanzen im Kontakt sind freigegeben, der Designer ändert den Text direkt dort. Dasselbe gilt für Urheberangabe und KI-Kennzeichnung am Bild (siehe [Bild](bild.md)).
 

@@ -38,7 +38,7 @@ Zweck: Entscheidung für genau eine von mehreren, gleichzeitig sichtbaren Option
 
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
-| `Legend` | TEXT | `[verbindlich]` | Gruppenbezeichnung. |
+| `Group label` | TEXT | `[verbindlich]` | Gruppenbezeichnung. |
 | `Help text` | TEXT | `[optional]` | Hilfetext zur Gruppe. |
 | `Required` | BOOLEAN | `[optional]` | Eine Auswahl ist erforderlich. Kennzeichnung der Pflicht ist sichtbar und nicht nur farblich (siehe Barrierefreiheit). |
 | `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand der Gruppe (z.B. Pflichtauswahl fehlt). Fehler betreffen immer die Gruppe, nie eine einzelne Option. |
@@ -48,21 +48,22 @@ Zweck: Entscheidung für genau eine von mehreren, gleichzeitig sichtbaren Option
 - **[verbindlich]** Klick/Tap auf den Auswahlpunkt **oder auf das Label** wählt diese Option; die bisher gewählte Option derselben Gruppe wird automatisch abgewählt.
 - **[verbindlich]** Ein erneuter Klick auf die bereits gewählte Option ändert nichts — eine Auswahl lässt sich nicht per Klick zurücknehmen. Muss „keine Angabe" möglich sein, ist das eine eigene, sichtbare Option.
 - **[verbindlich]** Per Tastatur ist die Gruppe **ein** Halt in der Tab-Reihenfolge: Der Fokus landet auf der gewählten Option, oder — falls keine gewählt ist — auf der ersten. Pfeiltasten bewegen den Fokus innerhalb der Gruppe und wählen die fokussierte Option dabei aus; nach der letzten Option geht es zur ersten weiter. Die Leertaste wählt die fokussierte Option, falls sie noch nicht gewählt ist (WCAG 2.1.1).
-- **[verbindlich]** Das Wählen löst **keinen Kontextwechsel** aus (kein Absenden, kein Seitenwechsel, kein Fokussprung). Da schon die Pfeiltasten-Navigation auswählt, gilt das hier besonders: Folgen einer Auswahl werden nicht ausgelöst, während jemand mit Pfeiltasten durch die Gruppe geht. Sofortige Folgen im selben Bereich (z.B. eingeblendete Folgefelder) sind zulässig, wenn sie vorher erkennbar sind (WCAG 3.2.2).
+- **[verbindlich]** Das Wählen löst **keinen Kontextwechsel** aus (kein Absenden, kein Seitenwechsel, kein Fokussprung) (WCAG 3.2.2). Da schon die Pfeiltasten-Navigation auswählt, gilt das hier besonders: Beim Durchgehen mit Pfeiltasten wird weder abgesendet noch die Seite gewechselt noch der Fokus verschoben. Sofortige Folgen im selben Bereich (z.B. eingeblendete Folgefelder) sind zulässig, auch beim Durchgehen mit Pfeiltasten, wenn sie vorher erkennbar sind, weil Nutzer sonst nicht merken, dass sich etwas geändert hat.
 - **[verbindlich]** Der Zustandswechsel ist sofort sichtbar; der Auswahlpunkt wechselt synchron zum `State`.
 - **[offen]** Vorauswahl beim Laden (eine Option vorausgewählt vs. keine) — Empfehlung: keine Vorauswahl bei Angaben mit Folgen für die Person, weil eine Vorauswahl zwar einen Schritt erspart, aber zu unbemerkt falschen Angaben führen kann.
 - **[verbindlich]** Falls eine Option zusätzlich etwas kostet: Sie ist beim Laden nie vorausgewählt; die Person wählt sie selbst aus (EU-Verbraucherrechte-Richtlinie 2011/83/EU, Art. 22).
+- **[offen]** Falls Pflicht und Fehlerzustand eingesetzt werden: Zeitpunkt der Prüfung — Empfehlung: beim Absenden, weil eine Fehlermeldung sonst schon erscheint, wenn man mit der Tastatur nur an der Gruppe vorbeigeht.
 - **[offen]** Falls Pflicht und Fehlerzustand eingesetzt werden: Wann der Fehler verschwindet — Empfehlung: sobald in der Pflichtgruppe eine Option gewählt ist, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
 - **[offen]** Übergang zwischen den Zuständen — Empfehlung: ohne oder nur sehr kurze Animation, weil Nutzer sofort sehen wollen, dass ihre Auswahl übernommen wurde.
 - **[offen]** AAA: Falls animiert, entfällt die Animation bei der Systemeinstellung „Bewegung reduzieren" (WCAG 2.3.3).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt — natives Formularelement oder selbstgebautes Widget — entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
 - **[verbindlich]** Jedes Label ist programmatisch mit seiner Option verknüpft und bildet ihren zugänglichen Namen; der sichtbare Labeltext ist darin enthalten (WCAG 2.5.3).
 - **[verbindlich]** Jedes Label beschreibt seine Option; die Gruppenbezeichnung beschreibt, worum es in der Gruppe geht (WCAG 2.4.6).
-- **[verbindlich]** Die Optionen sind für assistive Technologien als zusammengehörige Gruppe erkennbar, mit der Gruppenbezeichnung als Name; Position und Anzahl („2 von 4") sind ermittelbar (WCAG 1.3.1).
+- **[verbindlich]** Die Optionen sind für assistive Technologien als zusammengehörige Gruppe erkennbar, mit der Gruppenbezeichnung als Name (WCAG 1.3.1); Position und Anzahl („2 von 4") sind ermittelbar, weil man so hört, wie viele Optionen es gibt.
 - **[verbindlich]** Der Zustand (`Unselected` / `Selected`) jeder Option ist für assistive Technologien erkennbar und bleibt synchron zum sichtbaren `State` (WCAG 4.1.2).
 - **[verbindlich]** Falls eingesetzt, ist der Fehlerzustand (`Invalid`) der Gruppe für assistive Technologien erkennbar und bleibt synchron zum sichtbaren Fehlerzustand (WCAG 3.3.1).
 - **[verbindlich]** Falls eingesetzt: Erscheint eine Fehlermeldung, wird sie assistiven Technologien mitgeteilt, ohne dass der Fokus dafür verschoben wird (WCAG 4.1.3).
@@ -113,7 +114,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - Durchmesser des Auswahlpunkts (`width`)
 - Durchmesser der Auswahlmarkierung (`width`)
 - Abstand Auswahlpunkt–Label
-- Abstand Label–Hilfetext
+- Abstand Gruppenbezeichnung–Hilfetext
 - Abstand zwischen Optionen
 - Abstand Gruppenbezeichnung–erste Option
 - Rahmenstärke Auswahlpunkt

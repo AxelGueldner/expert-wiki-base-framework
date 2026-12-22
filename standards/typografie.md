@@ -38,7 +38,7 @@ Der Token-Generator verbindet diese drei über den gleichen Rollenpfad (Textstil
 
 **[optional]** Mehrere Überschrift-Stufen dürfen gleich aussehen (z.B. `title/h5` = `title/h6`). Die Rollen bleiben trotzdem getrennt, damit die Gliederung im Inhalt unabhängig von der Optik ist.
 
-**[offen]** Weitere Textrollen (z.B. `copy/caption` als eigene Rolle neben `copy/sm`) — Projekt-Entscheid. Neue Rollen folgen dem Muster `copy/<name>` bzw. `title/<name>`.
+**[offen]** Weitere Textrollen (z.B. `copy/caption` als eigene Rolle neben `copy/sm`) — Empfehlung: nur anlegen, wenn keine bestehende Rolle passt, weil jede zusätzliche Rolle den Satz schwerer überschaubar macht. Neue Rollen folgen dem Muster `copy/<name>` bzw. `title/<name>`.
 
 ## Schrift und Satz
 
@@ -72,7 +72,7 @@ Der Token-Generator verbindet diese drei über den gleichen Rollenpfad (Textstil
 
 **[offen]** Betonung im Text — Empfehlung: über die Schriftstärke (`highlight`), nicht über Großschreibung, und sparsam, weil Betonung an zu vielen Stellen ihre Wirkung verliert.
 
-**[offen]** Wie der Link im Fließtext zusätzlich gekennzeichnet ist (z.B. Unterstreichung) — Projekt-Entscheid.
+**[offen]** Wie der Link im Fließtext zusätzlich gekennzeichnet ist (z.B. Unterstreichung) — Empfehlung: unterstrichen, weil Links so auch ohne Farbunterschied im Text erkennbar sind.
 
 ## Optik und Gliederung
 
@@ -116,4 +116,4 @@ Der Token-Generator verbindet diese drei über den gleichen Rollenpfad (Textstil
 
 **[offen]** Zeilenhöhe pro Rolle — Empfehlung: Überschriften enger als Fließtext, weil große Schrift mit weiter Zeilenhöhe auseinanderfällt; Fließtext eher weit (AAA siehe Barrierefreiheit).
 
-**[offen]** Wie `sd`/`ld` im Frontend zwischen den Bildschirmgrößen übergehen (fluide oder harte Breakpoints) — Umsetzungsebene des jeweiligen Techstacks.
+**[offen]** Übergang der Größen zwischen `sd` und `ld` — Empfehlung: gleitend statt in Sprüngen, weil sich die Schrift so ohne sichtbare Sprünge an die Bildschirmbreite anpasst. Wie das gebaut wird (fließende Zwischenwerte oder feste Stufen), entscheidet die Umsetzungsebene, siehe [Token-Standard](token-naming-standard.md), Abschnitt zu `sd`/`ld`.

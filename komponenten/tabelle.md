@@ -49,7 +49,7 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
-- **[verbindlich]** Die Tabelle ist für assistive Technologien als Tabelle erkennbar; Spalten- und, falls eingesetzt, Zeilenüberschriften sind als Überschriften ausgezeichnet und den Zellen zugeordnet (WCAG 1.3.1). Eine Überschrift ohne Text gibt es nicht — Screenreader würden sonst eine leere Überschrift vorlesen.
+- **[verbindlich]** Die Tabelle ist für assistive Technologien als Tabelle erkennbar; Spalten- und, falls eingesetzt, Zeilenüberschriften sind als Überschriften erkennbar und den Zellen zugeordnet (WCAG 1.3.1). Eine Überschrift ohne Text gibt es nicht — Screenreader würden sonst eine leere Überschrift vorlesen.
 - **[verbindlich]** Falls eingesetzt, ist der Tabellentitel programmatisch mit der Tabelle verknüpft und bildet ihren zugänglichen Namen (WCAG 1.3.1).
 - **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich hat einen zugänglichen Namen (z.B. den Tabellentitel) (WCAG 4.1.2).
 - **[verbindlich]** Falls die Tabelle scrollt: Der Fokus-Indikator auf dem scrollbaren Bereich ist sichtbar (WCAG 2.4.7) und hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).

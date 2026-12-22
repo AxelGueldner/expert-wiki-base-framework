@@ -43,11 +43,11 @@ Zweck: Auswahl einer Option platzsparend in einem Feld.
 - **[verbindlich]** Die Wahl übernimmt die Option, schließt die Liste und lässt den Fokus auf dem Feld. Escape bzw. Klick außerhalb schließt ohne Änderung.
 - **[verbindlich]** Alles ist per Tastatur bedienbar, ohne Tastaturfalle, in logischer Reihenfolge (WCAG 2.1.1, 2.1.2, 2.4.3): Öffnen, Bewegen durch die Optionen und Wählen folgen der Konvention des jeweiligen Systems.
 - **[verbindlich]** Die Änderung des Werts löst keinen Kontextwechsel aus (kein Absenden, kein Seitenwechsel) (WCAG 3.2.2).
-- **[verbindlich]** Bei Pflicht-Selects ist beim Laden keine Option vorausgewählt; das Feld zeigt den Platzhalter, bis gewählt wird — so wird keine Angabe unbemerkt übernommen.
-- **[offen]** Zeitpunkt der Prüfung — Empfehlung: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden, nicht bei jedem Tastendruck, weil Fehler so früh auffallen, ohne während des Tippens zu stören.
+- **[verbindlich]** Bei Pflicht-Selects ist beim Laden keine Option vorausgewählt; das Feld bleibt leer bzw. zeigt den Platzhalter (falls eingesetzt), bis gewählt wird — so wird keine Angabe unbemerkt übernommen.
+- **[offen]** Zeitpunkt der Prüfung — Empfehlung: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden, nicht bei jedem Tastendruck, weil Fehler so früh auffallen, ohne schon beim Durchgehen der Optionen zu stören.
 - **[offen]** Falls ein Fehlerzustand eingesetzt wird: Wann er verschwindet — Empfehlung: sobald die Ursache behoben ist, nicht erst beim erneuten Absenden, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
 - **[offen]** Vorauswahl bei optionalen Selects (Platzhalter vs. vorbelegte Option) — Empfehlung: Platzhalter, weil sonst unbemerkt eine Angabe übernommen wird.
-- **[offen]** Optionsliste markenspezifisch gestaltet oder Systemliste des Browsers — Empfehlung: Systemliste, eigene Gestaltung nur, wo der Browser sie unterstützt, weil ein nachgebautes Listenfeld Tastatur, Screenreader und Mobilgeräte schlechter unterstützt.
+- **[offen]** Optionsliste markenspezifisch gestaltet oder Systemliste des Browsers — Empfehlung: Systemliste, höchstens im Aussehen an die Marke angepasst, weil ein nachgebautes Listenfeld Tastatur, Screenreader und Mobilgeräte schlechter unterstützt.
 
 ### Barrierefreiheit
 

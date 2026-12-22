@@ -22,17 +22,17 @@ timestamp: 2026-12-14T00:00:00Z
 
 **[verbindlich]** Falls ein Bild ganz oder teilweise mit KI erzeugt oder verändert wurde und gekennzeichnet werden muss (EU AI Act, Art. 50 — z.B. wenn es echte Orte, Personen oder Ereignisse zeigt und echt wirken kann): Eine **KI-Kennzeichnung** ist sichtbar am Bild, auch in der Großansicht — mindestens das KI-Zeichen ist **immer zu sehen**, ohne Klick und nicht hinter einem anderen Symbol versteckt. Ob gekennzeichnet werden muss, entscheidet das Projekt (Recht), nicht diese Baseline.
 
-**[verbindlich]** Die Urheberangabe erscheint, wenn das Bild eine hat (Angabe aus der Redaktion bzw. dem CMS); hat es keine, entfällt sie ohne leeren Platzhalter.
+**[verbindlich]** Falls Urheberangaben gezeigt werden (siehe unten): Die Urheberangabe erscheint, wenn das Bild eine hat (Angabe aus der Redaktion bzw. dem CMS); hat es keine, entfällt sie ohne leeren Platzhalter.
 
 **[offen]** Ob ein Modul, das Bilder verwendet (z.B. Slider, Mediengalerie, Teaser), die Urheberangabe zeigt — Projekt-Entscheid für das ganze Modul. Empfehlung: anzeigen, weil Bildlizenzen oft die Nennung verlangen; ob sie entfallen darf, klärt das Projekt (Recht).
 
-**[verbindlich]** Ist der Text von Urheberangabe oder KI-Kennzeichnung breiter als das Bild (z.B. in kleinen Kacheln), bricht er innerhalb des Bildes in mehrere Zeilen um; nichts wird abgeschnitten, ©- und KI-Zeichen bleiben sichtbar (WCAG 1.4.10).
+**[verbindlich]** Stehen Urheberangabe oder KI-Kennzeichnung auf dem Bild und ist ihr Text breiter als das Bild (z.B. in kleinen Kacheln), bricht er innerhalb des Bildes in mehrere Zeilen um; nichts wird abgeschnitten, ©- und KI-Zeichen bleiben sichtbar (WCAG 1.4.10).
 
 **[verbindlich]** Lassen sich Urheberangabe und KI-Kennzeichnung per Klick öffnen, ist immer nur ein Text offen: Öffnet sich der eine, schließt sich der andere, weil sich die Texte sonst auf kleinen Bildern überdecken. Die Zeichen selbst bleiben sichtbar.
 
 **[verbindlich]** Die KI-Kennzeichnung erscheint immer, wenn das Bild als KI-erzeugt oder -verändert markiert ist, und lässt sich in keinem Modul abschalten (EU AI Act, Art. 50).
 
-**[offen]** Darstellung der KI-Kennzeichnung — das **KI-Zeichen legt jedes Projekt selbst fest**: ein Symbol (z.B. das EU-Symbol aus dem Verhaltenskodex zum AI Act) oder nur Text wie „KI" bzw. „AI". Empfehlung: Zeichen neben dem ©-Zeichen, mit Wort wie „KI-generiert" bzw. „KI-verändert", weil ein Wort besser verstanden wird als ein Symbol allein. Erlaubt ist auch nur das Zeichen, das per Klick den Text öffnet (z.B. „Vollständig mit KI erzeugt", „Teilweise mit KI verändert").
+**[offen]** Darstellung der KI-Kennzeichnung — das **KI-Zeichen legt jedes Projekt selbst fest**: ein Symbol (z.B. ein einheitliches Symbol, falls die EU eines empfiehlt) oder nur Text wie „KI" bzw. „AI". Empfehlung: Zeichen neben dem ©-Zeichen, mit Wort wie „KI-generiert" bzw. „KI-verändert", weil ein Wort besser verstanden wird als ein Symbol allein. Erlaubt ist auch nur das Zeichen, das per Klick den Text öffnet (z.B. „Vollständig mit KI erzeugt", „Teilweise mit KI verändert").
 
 **[verbindlich]** Das Bild passt sich der Breite seines Platzes an und wird dabei nicht verzerrt.
 
@@ -50,7 +50,7 @@ Zweck: Inhalte zeigen, die sich besser im Bild als in Worten vermitteln lassen �
 | `Caption` | BOOLEAN | `[optional]` | Bildunterschrift anzeigen. |
 | `Caption text` | TEXT | `[optional]` | Text der Bildunterschrift. |
 | `Copyright` | VARIANT | `[optional]` | Urheberangabe: `Aus` (keine) / `Zu` (nur ©-Zeichen) / `Offen` (©-Zeichen mit Text) — wie `AI label`. Den Text ändert der Designer direkt in der Ebene. |
-| `AI label` | VARIANT | `[optional]` | KI-Kennzeichnung: `Aus` (kein KI-Bild) / `Zu` (nur KI-Zeichen) / `Offen` (KI-Zeichen mit Text). Den Text ändert der Designer direkt in der Ebene. |
+| `AI label` | VARIANT | `[verbindlich]` | KI-Kennzeichnung: `Aus` (kein KI-Bild) / `Zu` (nur KI-Zeichen) / `Offen` (KI-Zeichen mit Text). Den Text ändert der Designer direkt in der Ebene. |
 
 Das Bild selbst wechselt der Designer über die Füllung in Figma. Alternativtext, Kennzeichnung als Gestaltung und die Angabe, ob ein Bild mit KI erzeugt wurde, sind keine Figma-Properties — sie kommen aus der Redaktion (CMS).
 
@@ -62,7 +62,7 @@ Das Bild selbst wechselt der Designer über die Füllung in Figma. Alternativtex
 - **[verbindlich]** Bilder außerhalb des sichtbaren Bereichs laden erst, wenn sie sich ihm nähern.
 - **[offen]** Vorrang für das wichtigste Bild — Empfehlung: Das wichtigste Bild im ersten sichtbaren Bereich (z.B. ein großes Bild oben auf der Seite) lädt sofort und mit Vorrang, weil der wichtigste Inhalt so schnell erscheint.
 - **[offen]** Welches Bild als wichtigstes gilt — Empfehlung: Das entscheidet die Seite bzw. das Template (z.B. das Bild im ersten Modul oben), nicht das Bild selbst, und höchstens ein bis zwei Bilder pro Seite bekommen Vorrang, weil Vorrang für viele Bilder keinen Vorrang mehr bringt.
-- **[verbindlich]** Das Bild wird in einem modernen, sparsamen Format ausgeliefert (z.B. AVIF, WebP), mit Rückfall für Browser, die das Format nicht kennen.
+- **[verbindlich]** Das Bild lädt mit möglichst geringer Datenmenge bei gleicher sichtbarer Qualität und wird in jedem gängigen Browser angezeigt, weil große Bilder die Seite langsam machen.
 - **[verbindlich]** Falls eine Urheberangabe eingesetzt wird: Sie ist als Text lesbar, ohne Maus — nicht nur als Hinweis, der beim Überfahren mit der Maus erscheint. Steckt sie hinter einem Symbol (z.B. „©"), öffnet sie sich auch per Tippen und per Tastatur, und das Symbol ist ein Bedienelement mit Namen (WCAG 2.1.1, 4.1.2).
 
 ### Barrierefreiheit
@@ -70,7 +70,7 @@ Das Bild selbst wechselt der Designer über die Füllung in Figma. Alternativtex
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
 - **[verbindlich]** Ein Bild mit Inhalt hat einen Alternativtext, der Inhalt bzw. Zweck wiedergibt — ohne Floskeln wie „Bild von"; ein Bild, das nur Gestaltung ist, wird von assistiven Technologien übergangen (WCAG 1.1.1).
-- **[verbindlich]** Ist ein Bild der einzige Inhalt eines Links (z.B. Logo zur Startseite), nennt sein Alternativtext das Ziel des Links, nicht das Motiv (WCAG 1.1.1, 2.4.4).
+- **[verbindlich]** Ist ein Bild der einzige Inhalt eines Links (z.B. Logo zur Startseite), nennt sein Alternativtext das Ziel des Links, nicht das Motiv; bei einem Logo zusätzlich den Text des Logos (z.B. „Musterstadt – zur Startseite", siehe [Kopfbereich](kopfbereich.md)) (WCAG 1.1.1, 2.4.4).
 - **[verbindlich]** Komplexe Bilder (z.B. Grafiken, Diagramme, Karten) haben zusätzlich eine ausführliche Beschreibung in der Nähe, z.B. im Text oder in der Bildunterschrift (WCAG 1.1.1).
 - **[offen]** Alternativtext und Bildunterschrift — Empfehlung: Sie ergänzen sich und wiederholen sich nicht, weil Screenreader sonst denselben Text zweimal vorlesen.
 - **[verbindlich]** Bildunterschrift und Urheberangabe sind dem Bild zugeordnet, auch für assistive Technologien (WCAG 1.3.1).
@@ -81,7 +81,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Falls die Urheberangabe hinter einem Symbol steckt: Das Symbol meldet seinen Zustand (offen/zu) (WCAG 4.1.2); der Fokus-Indikator auf dem Symbol ist sichtbar (WCAG 2.4.7), hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11) und ist nicht vollständig von anderen Inhalten verdeckt (WCAG 2.4.11); das Symbol misst als bedienbare Fläche mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[verbindlich]** Falls das KI-Zeichen den Text erst per Klick öffnet: Es öffnet sich auch per Tippen und Tastatur, nicht nur beim Überfahren mit der Maus, ist ein Bedienelement mit Namen (z.B. „KI-Hinweis anzeigen") und Zustand, misst mindestens **24 × 24 CSS-Pixel** und hat einen sichtbaren Fokus-Indikator mit mindestens 3:1 Kontrast gegen die angrenzenden Farben, der nicht vollständig von anderen Inhalten verdeckt ist (WCAG 2.1.1, 4.1.2, 2.5.8, 2.4.7, 1.4.11, 2.4.11).
 - **[verbindlich]** Falls eine KI-Kennzeichnung eingesetzt wird: Sie ist nicht nur ein Symbol, sondern hat einen Text bzw. Namen auch für assistive Technologien (z.B. „KI-generiert"), ist dem Bild zugeordnet und hat mindestens 4,5:1 (Text) bzw. 3:1 (Symbol) Kontrast gegen ihre Fläche (WCAG 1.1.1, 1.3.1, 1.4.3, 1.4.11).
-- **[verbindlich]** Bewegte Bilder (z.B. animierte GIFs), die länger als 5 Sekunden laufen, lassen sich anhalten oder laufen nicht länger (WCAG 2.2.2); nichts blitzt mehr als dreimal pro Sekunde (WCAG 2.3.1).
+- **[verbindlich]** Bewegte Bilder (z.B. kurze animierte Grafiken), die länger als 5 Sekunden laufen, lassen sich anhalten oder laufen nicht länger (WCAG 2.2.2); nichts blitzt mehr als dreimal pro Sekunde, oder die Blitze bleiben unter den Schwellen für allgemeine und rote Blitze (WCAG 2.3.1).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleiben Bildunterschrift und Urheberangabe vollständig lesbar (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 ## Datenbedarf

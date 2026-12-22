@@ -14,13 +14,13 @@ timestamp: 2026-12-14T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Ein Button besteht aus einer **Fläche bzw. einem Rahmen** und einem **Text**, der die Aktion oder das Ziel benennt. Der Text ist Pflicht — einen Button ohne sichtbaren Text gibt es in dieser Baseline nicht.
+**[verbindlich]** Ein Button besteht aus einer **Fläche bzw. einem Rahmen** und einem **Text**, der die Aktion oder das Ziel benennt. Der Text ist Pflicht — einen Button ohne sichtbaren Text gibt es in dieser Baseline nicht. Ausnahme: Ein anderes Modul sieht ausdrücklich ein Bedienelement nur aus einem Symbol vor (z.B. Vor/Zurück im [Slider](slider.md), Menü-Knopf im [Kopfbereich](kopfbereich.md)); dann ist ein zugänglicher Name Pflicht, der Aktion oder Ziel nennt (WCAG 1.1.1, 4.1.2).
 
 **[optional]** Zusätzlich ein **Icon**, entweder vor oder hinter dem Text.
 
 Es gibt drei Varianten, die sich im Verhalten unterscheiden, nicht in der Optik:
 - **[verbindlich]** **`Button`** löst eine Aktion auf der Seite aus (z.B. Absenden, Öffnen, Filtern).
-- **[verbindlich]** **`Link`** führt zu einem Ziel (andere Seite, Abschnitt, Datei).
+- **[optional]** **`Link`** führt zu einem Ziel (andere Seite, Abschnitt, Datei).
 - **[optional]** **`Fake`** ist nur die Optik eines Buttons innerhalb einer größeren klickbaren Fläche (z.B. „Mehr erfahren" in einem Teaser) und kein eigenes Bedienelement.
 
 **[verbindlich]** Die Variante richtet sich nach der Funktion: Aktion → `Button`, Ziel → `Link` (ohne `Link`-Variante führt der [Link](link.md) zum Ziel). Jeder Stil ist mit jeder Variante kombinierbar.
@@ -32,10 +32,10 @@ Zweck: Hervorgehobene Handlungsaufforderung (Call to Action) oder Navigation, di
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Type` | VARIANT | `[verbindlich]` | `Button` — löst eine Aktion aus. |
-| `Type` = `Link` | VARIANT-Wert | `[verbindlich]` | Führt zu einem Ziel. |
+| `Type` = `Link` | VARIANT-Wert | `[optional]` | Führt zu einem Ziel. |
 | `Type` = `Fake` | VARIANT-Wert | `[optional]` | Nur Optik in einer klickbaren Fläche, kein eigenes Bedienelement. |
 | `Style` | VARIANT | `[offen]` | Stilstufen der Marke (z.B. gefüllt, nur Rahmen) — Anzahl und Namen legt das Projekt fest; Empfehlung: höchstens drei Stufen, weil sich mehr Stufen kaum unterscheiden lassen. |
-| `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — jeder Wert in Kombination mit jedem `Style` darstellbar. |
+| `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — jeder Wert in Kombination mit jedem `Style` darstellbar; `Fake` nur `Default` (nicht einzeln fokussierbar). |
 | `Disabled` | BOOLEAN | `[verbindlich]` | Nicht bedienbar, aber sichtbar. Vor dem Einsatz Hinweis unter Barrierefreiheit beachten. |
 | `Text` | TEXT | `[verbindlich]` | Sichtbarer Text, benennt Aktion oder Ziel. |
 | `Icon` | VARIANT | `[optional]` | `None` / `Start` / `End` — kein Icon, Icon vor dem Text oder Icon hinter dem Text; nie an beiden Stellen. |
@@ -62,7 +62,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er ist für assistive Technologien kein eigenes Bedienelement. Die umgebende klickbare Fläche hat einen zugänglichen Namen, der ihr Ziel benennt (WCAG 2.4.4, 4.1.2).
 - **[verbindlich]** Die bedienbare Fläche misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[offen]** AAA: bedienbare Fläche mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
-- **[verbindlich]** Kontraste: Text mindestens 4,5:1 gegen die Fläche (WCAG 1.4.3); Fläche bzw. Rahmen mindestens 3:1 gegen den Hintergrund, falls nur sie den Button erkennbar machen (WCAG 1.4.11). Gilt in jedem `Style` und jedem Zustand.
+- **[verbindlich]** Kontraste: Text mindestens 4,5:1 gegen die Fläche (WCAG 1.4.3); Fläche bzw. Rahmen mindestens 3:1 gegen den Hintergrund, falls nur sie den Button erkennbar machen (WCAG 1.4.11). Gilt in jedem `Style` und jedem Zustand außer `Disabled` (dort von WCAG ausgenommen, siehe unten).
 - **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
 - **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).

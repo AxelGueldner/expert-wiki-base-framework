@@ -18,7 +18,7 @@ timestamp: 2026-12-14T00:00:00Z
 
 **[verbindlich]** Die **aktuelle Seite** steht am Ende und ist als aktuelle Seite erkennbar — nicht allein über die Farbe (z.B. zusätzlich ohne Unterstreichung oder in anderer Schriftstärke) (WCAG 1.4.1).
 
-**[offen]** Aktuelle Seite als Link (auf sich selbst) oder als Text — Empfehlung: als Link, weil so alle Einträge gleich aufgebaut sind. Sie ist in jedem Fall für assistive Technologien als aktuelle Seite ausgezeichnet (siehe Barrierefreiheit).
+**[offen]** Aktuelle Seite als Link (auf sich selbst) oder als Text — Empfehlung: als Link, weil so alle Einträge gleich aufgebaut sind. Sie ist in jedem Fall für assistive Technologien als aktuelle Seite erkennbar (siehe Barrierefreiheit).
 
 Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen Weg zurück zu übergeordneten Seiten bieten.
 
@@ -46,7 +46,7 @@ Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
 - **[verbindlich]** Die Brotkrumen sind für assistive Technologien als benannter Navigationsbereich erkennbar; die Reihenfolge der Einträge bleibt erhalten (WCAG 1.3.1).
-- **[verbindlich]** Die aktuelle Seite ist für assistive Technologien als aktuelle Seite ausgezeichnet (WCAG 1.3.1).
+- **[verbindlich]** Die aktuelle Seite ist für assistive Technologien als aktuelle Seite erkennbar (WCAG 1.3.1).
 - **[verbindlich]** Trennzeichen — auch als Icon — sind reine Gestaltung und werden von assistiven Technologien nicht vorgelesen (WCAG 1.1.1).
 - **[verbindlich]** Jeder Link hat einen verständlichen Namen — den Namen der Zielseite (WCAG 2.4.4).
 - **[verbindlich]** Der Fokus-Indikator auf einem Link ist sichtbar (WCAG 2.4.7).
@@ -56,7 +56,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Kontraste: Text der Links und der aktuellen Seite mindestens 4,5:1 gegen seine Fläche (WCAG 1.4.3).
 - **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Links und aktuelle Seite unterscheiden sich nicht allein über die Farbe (WCAG 1.4.1).
-- **[verbindlich]** Zielgröße: Jeder Link ist mindestens 24 × 24 CSS-Pixel groß oder hat so viel Abstand zum nächsten, dass ein Kreis mit 24 CSS-Pixel Durchmesser um ihn keinen anderen Link überschneidet (WCAG 2.5.8).
+- **[verbindlich]** Zielgröße: Jeder Link ist mindestens 24 × 24 CSS-Pixel groß oder hat so viel Abstand, dass ein Kreis mit 24 CSS-Pixel Durchmesser auf seiner Mitte weder einen anderen Link noch den Kreis eines anderen kleinen Links überschneidet (WCAG 2.5.8).
 - **[offen]** AAA: Zielgröße mindestens 44 × 44 CSS-Pixel (WCAG 2.5.5).
 - **[verbindlich]** Bei 200 % Textvergrößerung bleiben alle Einträge vollständig lesbar; Text wird nicht abgeschnitten (WCAG 1.4.4).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
@@ -67,7 +67,7 @@ Die Brotkrumen erfüllen selbst die AAA-Anforderung, dass die Position innerhalb
 
 **[verbindlich]** Diese Baseline benennt **Rollen**, keine konkreten Werte — die tatsächlichen Werte kommen aus der `design-rules.md` der jeweiligen Marke bzw. werden beim konkreten Bau des Moduls neu festgelegt.
 
-**Pro Eintrag:** Name der Seite, Ziel (Link) — auch bei der aktuellen Seite.
+**Pro Eintrag:** Name der Seite, Ziel (Link) — bei der aktuellen Seite nur, falls sie als Link erscheint.
 
 **Farbrollen** (aus `color/map` der Marke): Text der Links, Text der aktuellen Seite, Trennzeichen bzw. Trenn-Icon, Fokus-Indikator.
 

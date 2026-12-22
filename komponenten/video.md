@@ -14,9 +14,9 @@ timestamp: 2026-12-14T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Ein Video hat ein **Vorschaubild**, das vor dem Abspielen zu sehen ist, und einen **Abspiel-Knopf** (startet es von selbst: einen Knopf zum **Anhalten**); während es läuft, gibt es Bedienelemente mindestens zum **Abspielen/Anhalten**, für den **Ton**, falls das Video Ton hat, und für die **Untertitel**, falls vorhanden.
+**[verbindlich]** Ein Video hat ein **Vorschaubild**, das vor dem Abspielen zu sehen ist, und einen **Abspiel-Knopf** (startet es von selbst und läuft länger als fünf Sekunden: einen Knopf zum **Anhalten**, siehe Interaktionsmodell); während ein angeklicktes Video läuft, gibt es Bedienelemente mindestens zum **Abspielen/Anhalten**, für den **Ton**, falls das Video Ton hat, und für die **Untertitel**, falls vorhanden.
 
-**[offen]** Eigene Bedienleiste statt der des Browsers oder Anbieters — Empfehlung: die vorhandene nutzen, weil sie meist schon per Tastatur bedienbar und benannt ist und nicht gestaltet werden muss; Kontrast und Größe prüft das Projekt. Falls doch eine eigene gebaut wird, gelten für sie die Regeln unter Barrierefreiheit (Namen, Zustand, Größe, Kontrast, Tastatur).
+**[offen]** Eigene Bedienleiste statt der des Browsers oder Anbieters — Empfehlung: die vorhandene nutzen, weil sie meist schon per Tastatur bedienbar und benannt ist und nicht gestaltet werden muss; die Regeln unter Barrierefreiheit (Namen, Zustand, Größe, Kontrast, Tastatur) gelten für jede Bedienleiste, auch für die vorhandene; ob sie sie erfüllt, prüft das Projekt.
 
 **[optional]** Eine **Bildunterschrift** und eine **Urheberangabe** nach [Bild](bild.md).
 
@@ -30,7 +30,7 @@ timestamp: 2026-12-14T00:00:00Z
 
 **[verbindlich]** Das Video passt sich der Breite seines Platzes an und wird dabei nicht verzerrt.
 
-**[verbindlich]** Falls das Video erst nach einer Einwilligung lädt (z.B. bei fremden Anbietern wie YouTube): An seiner Stelle stehen das Vorschaubild, ein Hinweis auf den Anbieter und ein Bedienelement, das die Einwilligung gibt und das Video lädt; Hinweis und Bedienelement sind lesbar, per Tastatur bedienbar und benannt (WCAG 2.1.1, 4.1.2). Ob eine Einwilligung nötig ist, entscheidet das Projekt (DSGVO Art. 6 Abs. 1 lit. a und Art. 7; ePrivacy-Richtlinie 2002/58/EG Art. 5 Abs. 3), nicht diese Baseline.
+**[verbindlich]** Falls das Video erst nach einer Einwilligung lädt (z.B. bei Videos fremder Anbieter): An seiner Stelle stehen das Vorschaubild, ein Hinweis auf den Anbieter und ein Bedienelement, das die Einwilligung gibt und das Video lädt; Hinweis und Bedienelement sind lesbar, per Tastatur bedienbar und benannt (WCAG 2.1.1, 4.1.2). Ob eine Einwilligung nötig ist, entscheidet das Projekt (DSGVO Art. 6 Abs. 1 lit. a und Art. 7; ePrivacy-Richtlinie 2002/58/EG Art. 5 Abs. 3), nicht diese Baseline.
 
 Zweck: Inhalte zeigen, die sich besser in Bewegung und Ton vermitteln lassen — für alle zugänglich, auch ohne Ton oder ohne Bild.
 
@@ -39,27 +39,27 @@ Zweck: Inhalte zeigen, die sich besser in Bewegung und Ton vermitteln lassen —
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Format` | VARIANT | `[offen]` | Seitenverhältnis — welche Werte es gibt, legt das Projekt fest (Empfehlung siehe Aufbau). |
-| `Autoplay` | BOOLEAN | `[optional]` | Video startet von selbst ohne Ton (bewegtes Bild) — statt Abspiel-Knopf ein Knopf zum Anhalten. |
+| `Autoplay` | BOOLEAN | `[optional]` | Video startet von selbst ohne Ton (bewegtes Bild) — statt Abspiel-Knopf ein Knopf zum Anhalten, falls es länger als fünf Sekunden läuft; bei „Bewegung reduzieren" der Abspiel-Knopf (siehe Interaktionsmodell). |
 | `Caption` | BOOLEAN | `[optional]` | Bildunterschrift anzeigen. |
 | `Caption text` | TEXT | `[optional]` | Text der Bildunterschrift. |
 | `Copyright` | VARIANT | `[optional]` | Urheberangabe: `Aus` (keine) / `Zu` (nur ©-Zeichen) / `Offen` (©-Zeichen mit Text) — wie `AI label`. Den Text ändert der Designer direkt in der Ebene. |
-| `AI label` | VARIANT | `[optional]` | KI-Kennzeichnung `Aus` / `Zu` / `Offen` (siehe [Bild](bild.md)). |
+| `AI label` | VARIANT | `[verbindlich]` | KI-Kennzeichnung `Aus` / `Zu` / `Offen` (siehe [Bild](bild.md)). |
 
-Das Vorschaubild wechselt der Designer über die Füllung in Figma. Die Bedienleiste beim Abspielen ist nicht in Figma abgebildet, weil sie vom Browser bzw. Anbieter kommt. Untertitel, Titel und Videodatei sind keine Figma-Properties — sie kommen aus der Redaktion (CMS).
+Das Vorschaubild wechselt der Designer über die Füllung in Figma. Die Bedienleiste beim Abspielen ist nicht in Figma abgebildet (vorhandene oder eigene, siehe oben). Untertitel, Titel und Videodatei sind keine Figma-Properties — sie kommen aus der Redaktion (CMS).
 
 ## Interaktionsmodell
 
 - **[verbindlich]** Ein Klick/Tap oder Enter auf den Abspiel-Knopf startet das Video; alle Bedienelemente sind auch per Tastatur bedienbar (WCAG 2.1.1).
-- **[verbindlich]** Ein Video startet nie mit Ton von selbst, weil Ton ohne Vorwarnung stört und die Sprachausgabe von Screenreadern übertönt — Ton erst nach einem Klick. Spielt Ton länger als drei Sekunden, lässt er sich anhalten oder leiser stellen (WCAG 1.4.2).
-- **[verbindlich]** Falls ein Video von selbst und ohne Ton startet (z.B. als bewegtes Bild): Läuft es länger als fünf Sekunden, gibt es ein sichtbares Bedienelement zum Anhalten (WCAG 2.2.2); bei der Systemeinstellung „Bewegung reduzieren" startet es nicht von selbst, weil Bewegung Menschen mit Schwindel oder Konzentrationsproblemen stören kann.
-- **[offen]** Selbst startende Videos — Empfehlung: in Schleife und mit sichtbarem Knopf zum Anhalten (wie in allen drei Beispielprojekten, z.B. als bewegtes Bild in Hero oder Teaser).
+- **[verbindlich]** Ein Video startet nie mit Ton von selbst, weil Ton ohne Vorwarnung stört und die Sprachausgabe von Screenreadern übertönt — Ton erst nach einem Klick (WCAG 1.4.2).
+- **[verbindlich]** Falls ein Video von selbst und ohne Ton startet (z.B. als bewegtes Bild): Läuft es länger als fünf Sekunden, gibt es ein sichtbares Bedienelement zum Anhalten (WCAG 2.2.2); bei der Systemeinstellung „Bewegung reduzieren" startet es nicht von selbst und zeigt stattdessen den Abspiel-Knopf, weil Bewegung Menschen mit Schwindel oder Konzentrationsproblemen stören kann.
+- **[offen]** Selbst startende Videos — Empfehlung: in Schleife und mit sichtbarem Knopf zum Anhalten (wie in allen drei Beispielprojekten, z.B. als bewegtes Bild in Hero oder Teaser), weil ein bewegtes Bild so ohne harten Schnitt weiterläuft und sich trotzdem jederzeit anhalten lässt.
 - **[verbindlich]** Bevor das Video geladen ist, ist sein Platz bereits reserviert — der Inhalt darum springt nicht; die Videodatei lädt erst, wenn sie gebraucht wird.
 - **[verbindlich]** Es spielt immer höchstens ein Video **mit Ton** gleichzeitig: Startet ein Video mit Ton, hält jedes andere Video mit Ton auf der Seite an, weil sich der Ton sonst überlagert. Videos ohne Ton dürfen gleichzeitig laufen.
-- **[verbindlich]** Wird ein laufendes Video ausgeblendet (z.B. im Slider weitergeblättert), hält es an, weil es sich dort nicht mehr bedienen lässt.
+- **[verbindlich]** Wird ein laufendes Video weggeblättert (z.B. im Slider oder in der Lightbox), hält es an, weil Blättern zum nächsten Inhalt wechselt und das Video sonst unbemerkt weiterläuft. Für Wegscrollen auf der Seite gilt die Regel unten.
 - **[verbindlich]** Verlässt ein selbst startendes Video den sichtbaren Bereich, hält es an, weil es sonst unbemerkt weiterläuft.
 - **[offen]** Vom Nutzer gestartetes Video beim Wegscrollen — Empfehlung: Es läuft weiter, weil der Nutzer es bewusst gestartet hat und z.B. weiter zuhören will; anhalten kann er es jederzeit.
 - **[verbindlich]** Hat der Nutzer ein Video selbst angehalten, startet es nicht wieder von selbst — auch nicht beim Zurückscrollen oder Zurückblättern, weil sein Anhalten sonst wirkungslos wäre (WCAG 2.2.2).
-- **[offen]** Wieder sichtbar — Empfehlung: Ein selbst startendes Video, das nur wegen Scrollen oder Blättern angehalten wurde, läuft weiter, sobald es wieder sichtbar ist (wie im Slider aller drei Beispielprojekte).
+- **[offen]** Wieder sichtbar — Empfehlung: Ein selbst startendes Video, das nur wegen Scrollen oder Blättern angehalten wurde, läuft weiter, sobald es wieder sichtbar ist (wie im Slider aller drei Beispielprojekte), weil der Nutzer es nicht selbst angehalten hat.
 
 ### Barrierefreiheit
 
@@ -75,7 +75,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar, hat mindestens 3:1 Kontrast gegen die angrenzenden Farben und ist nicht vollständig verdeckt (WCAG 2.4.7, 1.4.11, 2.4.11).
 - **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Bedienelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
 - **[verbindlich]** Untertitel sind lesbar: genug Kontrast zum Video, auch bei hellen Szenen (WCAG 1.4.3).
-- **[verbindlich]** Nichts im Video blitzt mehr als dreimal pro Sekunde (WCAG 2.3.1).
+- **[verbindlich]** Nichts im Video blitzt mehr als dreimal pro Sekunde, oder die Blitze bleiben unter den Schwellen für allgemeine und rote Blitze (WCAG 2.3.1).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleiben Bildunterschrift, Urheberangabe und Hinweis zur Einwilligung vollständig lesbar; die Bedienelemente bleiben erreichbar (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 ## Datenbedarf
@@ -88,6 +88,6 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 **Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): Bildunterschrift und Urheberangabe in `copy/sm`, Hinweis zur Einwilligung in `copy/default`.
 
-**Farbrollen** (aus `color/map` der Marke): Abspiel-Knopf (Fläche, Symbol), Bedienelemente (Fläche, Symbol), Fokus-Indikator, Text von Bildunterschrift und Urheberangabe, optional Fläche des Einwilligungs-Hinweises.
+**Farbrollen** (aus `color/map` der Marke): Abspiel-Knopf (Fläche, Symbol), Bedienelemente einer eigenen Bedienleiste (Fläche, Symbol), Fokus-Indikator, Text von Bildunterschrift und Urheberangabe, optional Fläche des Einwilligungs-Hinweises.
 
 **Abstands- und Größenrollen:** Größe des Abspiel-Knopfs, Größe der Bedienelemente, Abstand Video–Bildunterschrift, optional Eckenradius.

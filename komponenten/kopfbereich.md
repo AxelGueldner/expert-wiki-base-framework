@@ -10,7 +10,7 @@ timestamp: 2026-12-16T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Der Kopfbereich ordnet Elemente an und öffnet Bereiche. Was sich öffnet, ist nicht Teil dieser Baseline: die [Hauptnavigation](hauptnavigation.md) mit ihren Einträgen und Ebenen (eigenes Modul), die Suche mit Vorschlägen und Ergebnissen, Anmeldung und Warenkorb. [Skiplinks](skiplinks.md) und [Laufband](laufband.md) sind eigene Module, auch wenn sie im Kopfbereich stehen.
+> **Abgrenzung:** Der Kopfbereich ordnet Elemente an und öffnet Bereiche. Was sich öffnet, ist nicht Teil dieser Baseline: die [Hauptnavigation](hauptnavigation.md) mit ihren Einträgen und Ebenen (eigenes Modul), die Suche mit Vorschlägen und Ergebnissen, Anmeldung und Warenkorb. [Skiplinks](skiplinks.md) und [Laufband](laufband.md) sind eigene Module, auch wenn sie im oder direkt am Kopfbereich stehen.
 
 ## Aufbau / Funktion
 
@@ -46,8 +46,8 @@ Zweck: Besucher sehen auf jeder Seite, wo sie sind, und kommen von überall zur 
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Navigation` | VARIANT | `[verbindlich]` | `Menu button` (Menü-Knopf) / `Links` (Einträge der Hauptnavigation sichtbar). |
-| `Menu text` | BOOLEAN | `[optional]` | Wort „Menü" am Menü-Knopf anzeigen. |
-| `Menu icon` | INSTANCE_SWAP | `[offen]` | Symbol des Menü-Knopfs: Menü-Symbol (geschlossen) oder Schließen-Symbol (X, offen). |
+| `Menu text` | BOOLEAN | `[offen]` | Wort „Menü" am Menü-Knopf anzeigen — Empfehlung: an, wo der Platz reicht (siehe Aufbau). |
+| `Menu icon` | INSTANCE_SWAP | `[offen]` | Symbol des Menü-Knopfs: Menü-Symbol (geschlossen) oder Schließen-Symbol (X, offen) — Empfehlung siehe Aufbau. |
 | `Search` | BOOLEAN | `[optional]` | Suche anzeigen. |
 | `Language` | BOOLEAN | `[optional]` | Sprachwahl anzeigen. |
 | `Quick links` | BOOLEAN | `[optional]` | Schnelle Wege anzeigen. |
@@ -56,15 +56,15 @@ Logo und Zugang zur Hauptnavigation haben keine Property zum Ausblenden, weil si
 
 ## Interaktionsmodell
 
-- **[verbindlich]** Links verhalten sich nach [Link](link.md), Knöpfe nach [Button](button.md).
+- **[verbindlich]** Links verhalten sich nach [Link](link.md), Knöpfe nach [Button](button.md). Abweichend von deren Textpflicht dürfen Logo, Suche, Menü-Knopf, Sprachwahl und schnelle Wege nur aus einem Symbol bzw. Bild bestehen; der zugängliche Name ist dann Pflicht (siehe Barrierefreiheit).
 - **[verbindlich]** Elemente, die sich auf mehreren Seiten wiederholen, stehen überall in derselben Reihenfolge (WCAG 3.2.3) und sind einheitlich benannt (WCAG 3.2.4).
-- **[verbindlich]** Knöpfe, die einen Bereich öffnen (Menü, Suche, Sprachwahl), reagieren auf Klick/Tap, Enter und Leertaste und schließen ihn auf demselben Weg wieder (WCAG 2.1.1). Der Fokus allein öffnet nichts (WCAG 3.2.1).
-- **[verbindlich]** Escape schließt den offenen Bereich, und der Fokus kehrt zum Knopf zurück, weil man mit der Tastatur sonst die Stelle verliert.
-- **[verbindlich]** Ein Klick/Tap neben den offenen Bereich schließt ihn, weil Nutzer das erwarten (wie beim [Dialog](dialog.md)). Ein eingegebener Suchtext bleibt dabei erhalten.
+- **[verbindlich]** Knöpfe, die einen Bereich öffnen (Menü, Suche, Sprachwahl), reagieren auf Klick/Tap, Enter und Leertaste und schließen ihn auf demselben Weg wieder (WCAG 2.1.1). Der Fokus allein öffnet nichts, weil sich sonst beim Durchgehen mit der Tastatur ungewollt etwas öffnet.
+- **[verbindlich]** Escape schließt den offenen Bereich, und der Fokus kehrt zum Knopf zurück, weil man mit der Tastatur sonst die Stelle verliert. Im Menü schließt Escape zuerst nur die aktuelle Ebene (siehe [Hauptnavigation](hauptnavigation.md)); erst in der ersten Ebene schließt es das Menü.
+- **[verbindlich]** Ein Klick/Tap neben den offenen Bereich schließt ihn, weil Nutzer das erwarten. Er zählt nur, wenn er neben dem Bereich beginnt und endet, damit z.B. das Markieren von Text ihn nicht schließt. Ein eingegebener Suchtext bleibt dabei erhalten, damit beim Schließen nichts verloren geht.
 - **[verbindlich]** Es ist immer nur ein Bereich offen, weil sich mehrere gegenseitig verdecken.
 - **[verbindlich]** Falls der offene Bereich höher ist als der Bildschirm (z.B. Handy quer, starker Zoom): Er lässt sich scrollen, bis jeder Eintrag erreichbar ist (WCAG 1.4.10).
 - **[verbindlich]** Falls der Kopfbereich beim Scrollen wegfährt: Er bleibt sichtbar, solange ein Bereich offen ist, und kommt zurück, sobald ein Element darin den Tastaturfokus erhält (WCAG 2.4.7, 2.4.11).
-- **[verbindlich]** Falls er beim Scrollen stehen bleibt: Er verdeckt weder den Anfang des Inhalts noch Sprungziele, und das fokussierte Element darunter ist nicht vollständig verdeckt (WCAG 2.4.11).
+- **[verbindlich]** Solange er über dem Inhalt steht (er bleibt beim Scrollen stehen oder ist beim Hochscrollen zurückgekommen): Er verdeckt weder den Anfang des Inhalts noch Sprungziele, weil Nutzer sonst nicht sehen, wo sie sind, und das fokussierte Element darunter ist nicht vollständig verdeckt (WCAG 2.4.11).
 - **[verbindlich]** Falls es eine Sprachwahl gibt: Sie führt zur selben Seite in der anderen Sprache; gibt es diese nicht, zur Startseite der Sprache, weil ein Link ohne Ziel eine Sackgasse ist.
 - **[offen]** Darstellung der Sprachen — Empfehlung: Name oder Kürzel (z.B. „English", „EN") statt nur einer Flagge, weil Flaggen für Länder stehen, nicht für Sprachen.
 

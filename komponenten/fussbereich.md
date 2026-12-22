@@ -58,7 +58,7 @@ Die Linkgruppe mit Impressum und Datenschutz hat keine Property zum Ausblenden, 
 
 ## Interaktionsmodell
 
-- **[verbindlich]** Links verhalten sich nach [Link](link.md), Kontaktwege nach [Kontakt](kontakt.md).
+- **[verbindlich]** Links verhalten sich nach [Link](link.md), Kontaktwege nach [Kontakt](kontakt.md). Abweichend vom Link dürfen Social-Media-Links und Logos nur aus einem Symbol bzw. Logo bestehen; der zugängliche Name ist dann Pflicht (siehe Barrierefreiheit).
 - **[verbindlich]** Links und Teile, die sich auf mehreren Seiten wiederholen, stehen überall in derselben Reihenfolge (WCAG 3.2.3); das gilt auch für den Kontakt (WCAG 3.2.6). Einzelne Links dürfen auf einer Seite fehlen oder dazukommen.
 - **[verbindlich]** Links und Symbole mit demselben Ziel sind auf allen Seiten einheitlich benannt (WCAG 3.2.4).
 - **[verbindlich]** Falls der Newsletter ein Formular ist: Es folgt [Eingabefeld](eingabefeld.md) und [Button](button.md), und die Informationen zum Datenschutz sind direkt am Formular verlinkt (DSGVO Art. 13).
@@ -69,7 +69,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 - **[verbindlich]** Der Fußbereich ist für assistive Technologien als Fußbereich der Seite erkennbar (WCAG 1.3.1), genau einmal pro Seite, und ist das Ziel des [Skiplinks](skiplinks.md) „Zum Fußbereich".
 - **[verbindlich]** Links einer Gruppe sind als Liste erkennbar, sichtbare Überschriften als Überschriften (WCAG 1.3.1).
-- **[verbindlich]** Falls Linkgruppen als Navigation ausgezeichnet sind: Jede hat einen eigenen Namen (z.B. „Service", „Social Media"), weil sie sonst in der Übersicht des Screenreaders nicht zu unterscheiden sind.
+- **[verbindlich]** Falls Linkgruppen für assistive Technologien als Navigation erkennbar sind: Jede hat einen eigenen Namen (z.B. „Service", „Social Media"), weil sie sonst in der Übersicht des Screenreaders nicht zu unterscheiden sind.
 - **[verbindlich]** Links, die nur aus einem Symbol oder Logo bestehen, haben einen zugänglichen Namen, der das Ziel nennt (z.B. „Instagram") (WCAG 1.1.1, 2.4.4). Logos ohne Link haben den Namen der Organisation als Alternativtext (WCAG 1.1.1).
 - **[verbindlich]** Links in einem Fließtext sind nicht nur an der Farbe erkennbar (WCAG 1.4.1).
 - **[verbindlich]** Links und Knöpfe messen mindestens **24 × 24 CSS-Pixel** oder haben entsprechend Abstand zueinander; ausgenommen sind Links im Fließtext (WCAG 2.5.8).

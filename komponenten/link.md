@@ -10,16 +10,16 @@ timestamp: 2026-12-14T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung zum [Button](button.md):** Gleiche Funktion, andere Optik — der Link hat keine Fläche und keinen Rahmen. Ein Link mitten im Fließtext ist nicht Teil dieser Baseline (Typografie-Ebene). Die klickbare Fläche, in der ein `Fake`-Link sitzt (z.B. ein Teaser), gehört zum umgebenden Modul.
+> **Abgrenzung zum [Button](button.md):** Gleiche Funktion, andere Optik — der Link hat keine Fläche und keinen Rahmen. Ein Link mitten im Fließtext ist nicht Teil dieser Baseline: Er gehört zum [Textblock](textblock.md), seine Kennzeichnung regeln die [Typografie-Rollen](../standards/typografie.md). Die klickbare Fläche, in der ein `Fake`-Link sitzt (z.B. ein Teaser), gehört zum umgebenden Modul.
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Ein Link besteht aus einem **Text**, der die Aktion oder das Ziel benennt — ohne Fläche und ohne Rahmen. Der Text ist Pflicht — einen Link ohne sichtbaren Text gibt es in dieser Baseline nicht.
+**[verbindlich]** Ein Link besteht aus einem **Text**, der die Aktion oder das Ziel benennt — ohne Fläche und ohne Rahmen. Der Text ist Pflicht — einen Link ohne sichtbaren Text gibt es in dieser Baseline nicht. Ausnahme: Ein anderes Modul sieht ausdrücklich einen Link nur aus einem Symbol oder Bild vor (z.B. Logo im [Kopfbereich](kopfbereich.md), Social-Media-Links im [Kontakt](kontakt.md)); dann ist ein zugänglicher Name Pflicht, der das Ziel nennt (WCAG 1.1.1, 2.4.4).
 
 **[optional]** Zusätzlich ein **Icon**, entweder vor oder hinter dem Text.
 
 Es gibt drei Varianten, die sich im Verhalten unterscheiden, nicht in der Optik:
-- **[verbindlich]** **`Button`** löst eine Aktion auf der Seite aus (z.B. Öffnen, Filter zurücksetzen).
+- **[optional]** **`Button`** löst eine Aktion auf der Seite aus (z.B. Öffnen, Filter zurücksetzen).
 - **[verbindlich]** **`Link`** führt zu einem Ziel (andere Seite, Abschnitt, Datei).
 - **[optional]** **`Fake`** ist nur die Optik eines Links innerhalb einer größeren klickbaren Fläche (z.B. „Mehr erfahren" in einem Teaser) und kein eigenes Bedienelement.
 
@@ -34,7 +34,7 @@ Zweck: Weniger hervorgehobene Handlungsaufforderung oder Navigation als der [But
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Type` | VARIANT | `[verbindlich]` | `Link` — führt zu einem Ziel. |
-| `Type` = `Button` | VARIANT-Wert | `[verbindlich]` | Löst eine Aktion aus. |
+| `Type` = `Button` | VARIANT-Wert | `[optional]` | Löst eine Aktion aus. |
 | `Type` = `Fake` | VARIANT-Wert | `[optional]` | Nur Optik in einer klickbaren Fläche, kein eigenes Bedienelement. |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — `Fake` nur `Default` (nicht einzeln fokussierbar). |
 | `Text` | TEXT | `[verbindlich]` | Sichtbarer Text, benennt Aktion oder Ziel. |

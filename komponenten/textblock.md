@@ -18,12 +18,11 @@ timestamp: 2026-12-14T00:00:00Z
 
 **[optional]** Davor eine **Überschrift** — dazu optional eine **Subline** darunter (`title/subline`).
 
-
 **[optional]** Im Fließtext: **Listen** (Aufzählung und nummeriert, auch verschachtelt), **Hervorhebungen** und **Links**.
 
 **[optional]** Unter dem Text ein oder mehrere [Links](link.md) bzw. [Buttons](button.md).
 
-**[verbindlich]** Die **Stufe der Überschrift in der Gliederung** wird pro Einsatz festgelegt und folgt der Seite, nicht der Optik. Falls `Heading style` eingesetzt wird, ist die optische Rolle (`title/h1` … `title/h6`) eine eigene Angabe (siehe [Typografie-Rollen](../standards/typografie.md), Optik und Gliederung).
+**[verbindlich]** Die **Stufe der Überschrift in der Gliederung** wird pro Einsatz festgelegt und folgt der Seite, nicht der Optik. Die optische Rolle (`title/h1` … `title/h6`) ist davon getrennt (siehe [Typografie-Rollen](../standards/typografie.md), Optik und Gliederung): Ohne `Heading style` folgt sie der Stufe, mit `Heading style` wird sie eigens gewählt.
 
 **[verbindlich]** Absätze sind voneinander erkennbar getrennt — durch Abstand, nicht durch Leerzeilen im Inhalt. Der Abstand hängt davon ab, was folgt:
 - zwischen Absätzen und Listen sowie von einer Überschrift zum folgenden Text: `size/map/article/copy/gap`,
@@ -33,10 +32,9 @@ Weitere Abstufungen (z.B. vor `h2` größer als vor `h3`, eigener Abstand nach d
 
 **[verbindlich]** Hervorhebungen nutzen die Modes von `fontstyle/map` (`highlight`), keinen eigenen Textstil.
 
-**[offen]** Abstände zwischen Überschrift, Subline und Fließtext — Empfehlung: die Überschrift steht näher am folgenden Text als am vorherigen Inhalt, weil sie so sichtbar zu ihrem Abschnitt gehört.
+**[offen]** Abstand zwischen Überschrift und Subline — Empfehlung: kleiner als `copy/gap`, weil Überschrift und Subline als eine Einheit gelesen werden. (Der Abstand von der Überschrift bzw. Subline zum Fließtext ist `copy/gap`, siehe oben.)
 
 **[offen]** Aufzählungszeichen und Nummern der Listen (Form, Farbe, Einzug) — Empfehlung: sichtbare Zeichen, Folgezeilen eines Listenpunkts bündig mit dessen Text, weil die Listenpunkte so getrennt erkennbar bleiben.
-
 
 **[offen]** Breite des Textblocks — Empfehlung: der Fließtext steht so schmal, dass eine Zeile höchstens etwa 80 Zeichen hat, auch wenn der Textblock breiter im Raster steht, weil längere Zeilen den Sprung zur nächsten Zeile erschweren.
 
@@ -70,7 +68,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 - **[verbindlich]** Überschrift, Absätze und Listen sind für assistive Technologien als solche erkennbar, nicht nur optisch (WCAG 1.3.1).
 - **[verbindlich]** Überschriften beschreiben den folgenden Inhalt (WCAG 2.4.6).
-- **[verbindlich]** Die Subline gehört zur Überschrift und sind keine eigene Stufe in der Gliederung (WCAG 1.3.1).
+- **[verbindlich]** Die Subline gehört zur Überschrift und ist keine eigene Stufe in der Gliederung (WCAG 1.3.1).
 - **[verbindlich]** Die Reihenfolge beim Vorlesen entspricht der sichtbaren Reihenfolge: Überschrift, Subline, Fließtext (WCAG 1.3.2).
 - **[verbindlich]** Hervorhebungen mit inhaltlicher Bedeutung sind auch für assistive Technologien als Betonung erkennbar (WCAG 1.3.1).
 - **[verbindlich]** Links im Fließtext unterscheiden sich nicht allein über die Farbe vom umgebenden Text (WCAG 1.4.1).

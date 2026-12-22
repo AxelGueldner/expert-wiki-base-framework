@@ -22,17 +22,17 @@ timestamp: 2026-12-14T00:00:00Z
 
 **[offen]** Ende der Sammlung — Empfehlung: kein Endlos-Blättern; am ersten bzw. letzten Medium ist Zurück bzw. Vor deaktiviert oder ausgeblendet, weil Nutzer sonst nicht merken, dass sie alle Medien gesehen haben (wie in allen drei Beispielprojekten).
 
-**[offen]** Positionsanzeige (z.B. „2 / 6") — Empfehlung: anzeigen, weil sie zeigt, wie viele Medien es gibt.
+**[offen]** Positionsanzeige (z.B. „2 von 6") — Empfehlung: anzeigen, weil sie zeigt, wie viele Medien es gibt.
 
 **[verbindlich]** Das Medium wird vollständig gezeigt, nicht beschnitten, und passt sich der Größe des Bildschirms an, ohne verzerrt zu werden.
 
-**[optional]** **Bildunterschrift** und **Urheberangabe** des Mediums — zeigt das öffnende Modul sie, erscheinen sie auch in der Lightbox (nach [Bild](bild.md)).
+**[verbindlich]** Falls das öffnende Modul **Bildunterschrift** und **Urheberangabe** des Mediums zeigt: Sie erscheinen auch in der Lightbox (nach [Bild](bild.md)), weil sie sonst in der Großansicht fehlen.
 
 **[verbindlich]** Das Medium behält in der Lightbox seine **KI-Kennzeichnung** nach [Bild](bild.md), falls es eine braucht; sie lässt sich nicht abschalten (EU AI Act, Art. 50).
 
 **[verbindlich]** Falls ein Video in der Lightbox gezeigt wird: Es folgt dem [Video](video.md) (u.a. nie mit Ton von selbst, Untertitel, Einwilligung bei fremden Anbietern) und hält an, sobald die Lightbox geschlossen oder weitergeblättert wird.
 
-**[offen]** Video beim Öffnen — Empfehlung: Es startet beim Öffnen ohne Ton, weil der Klick auf das Video schon die Entscheidung war, es zu sehen (wie in zwei der drei Beispielprojekten möglich); den Ton schaltet der Nutzer selbst ein.
+**[offen]** Video beim Öffnen — Empfehlung: Es startet beim Öffnen ohne Ton, weil der Klick auf das Video schon die Entscheidung war, es zu sehen (wie in zwei der drei Beispielprojekte möglich). Das gilt nicht als Start von selbst im Sinne des [Video](video.md)-Moduls, auch nicht bei „Bewegung reduzieren"; den Ton schaltet der Nutzer selbst ein.
 
 Zoom, Vollbild, Herunterladen und Teilen sind nicht Teil der Basis.
 
@@ -43,7 +43,7 @@ Zweck: ein Medium in voller Größe zeigen, ohne die Seite zu verlassen.
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Navigation` | BOOLEAN | `[verbindlich]` | Vor/Zurück anzeigen — an, wenn das Medium zu einer Sammlung mit mehreren Medien gehört. |
-| `Position` | BOOLEAN | `[offen]` | Positionsanzeige (z.B. „2 / 6") — Empfehlung: an. |
+| `Position` | BOOLEAN | `[offen]` | Positionsanzeige (z.B. „2 von 6") — Empfehlung: an. |
 | `Caption` | BOOLEAN | `[optional]` | Bildunterschrift anzeigen. |
 | `Caption text` | TEXT | `[optional]` | Text der Bildunterschrift. |
 
@@ -53,10 +53,10 @@ Das Medium in der Lightbox folgt [Bild](bild.md) bzw. [Video](video.md), wird ab
 
 - **[verbindlich]** Beim Öffnen springt der Fokus in die Lightbox (z.B. auf das Bedienelement zum Schließen) (WCAG 2.4.3).
 - **[verbindlich]** Solange die Lightbox offen ist, bleibt der Fokus in ihr; Tastatur und assistive Technologien erreichen die Seite dahinter nicht, weil sie sonst in Inhalten landen, die gerade verdeckt sind (WCAG 2.4.3, 1.3.1).
-- **[verbindlich]** Schließen geht per Bedienelement und per Escape-Taste (WCAG 2.1.1).
-- **[verbindlich]** Ein Klick/Tap auf die abgedunkelte Fläche neben dem Medium schließt die Lightbox, weil Nutzer das erwarten und so schnell zur Seite zurückkommen.
+- **[verbindlich]** Schließen geht per Bedienelement (WCAG 2.1.1, 2.1.2) und per Escape-Taste, weil Tastaturnutzer das bei einem Fenster über der Seite erwarten. Mit Maus oder Finger löst es erst beim Loslassen aus (WCAG 2.5.2).
+- **[verbindlich]** Ein Klick/Tap auf die abgedunkelte Fläche neben dem Medium schließt die Lightbox, weil Nutzer das erwarten und so schnell zur Seite zurückkommen. Er zählt nur, wenn er neben dem Medium beginnt und endet, damit z.B. Wischen oder Ziehen über das Medium sie nicht schließt.
 - **[verbindlich]** Nach dem Schließen steht der Fokus wieder auf dem Bedienelement, das die Lightbox geöffnet hat, weil Tastatur-Nutzer sonst an den Anfang der Seite zurückspringen (WCAG 2.4.3).
-- **[verbindlich]** Falls geblättert werden kann: per Vor/Zurück-Bedienelement und per Pfeiltasten links/rechts (WCAG 2.1.1); auf Touch-Geräten zusätzlich per Wischen — Wischen ist nie der einzige Weg (WCAG 2.5.1).
+- **[verbindlich]** Falls geblättert werden kann: per Vor/Zurück-Bedienelement (WCAG 2.1.1) und per Pfeiltasten links/rechts, weil Nutzer das in einer Großansicht erwarten; auf Touch-Geräten zusätzlich per Wischen — Wischen ist nie der einzige Weg (WCAG 2.5.1).
 - **[verbindlich]** Falls die Sammlung endet: Wird Vor oder Zurück deaktiviert oder ausgeblendet, während es den Fokus hat, wandert der Fokus auf das andere Bedienelement (WCAG 2.4.3).
 - **[verbindlich]** ©- und KI-Zeichen auf dem Medium öffnen nur ihren Text, sie schließen die Lightbox nicht und blättern nicht (siehe [Bild](bild.md)).
 - **[offen]** Übergang beim Öffnen, Schließen und Blättern — Empfehlung: kurz animiert, weil der Wechsel so nachvollziehbar bleibt.

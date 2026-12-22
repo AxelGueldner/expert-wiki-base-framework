@@ -10,7 +10,7 @@ timestamp: 2026-12-14T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt die **Reihe und ihr Blättern**. Die Elemente darin folgen ihrem eigenen Modul, z.B. [Teaser](teaser.md). [Mediengalerie](mediengalerie.md) (mehrere Bilder und Videos zu einem Thema), [Lightbox](lightbox.md) (vergrößerte Ansicht über der Seite) und Hero/Bühne sind eigene Module; sie können den Slider und das [Bild](bild.md) verwenden, so wie der Slider den Teaser und der Teaser das Bild verwendet. Die Vor/Zurück-Steuerung folgt dem [Button](button.md), der Link „Alle anzeigen" dem [Link](link.md).
+> **Abgrenzung:** Das Modul beschreibt die **Reihe und ihr Blättern**. Die Elemente darin folgen ihrem eigenen Modul, z.B. [Teaser](teaser.md). [Mediengalerie](mediengalerie.md) (mehrere Bilder und Videos zu einem Thema), [Lightbox](lightbox.md) (vergrößerte Ansicht über der Seite) und Hero/Bühne sind eigene Module; sie können den Slider und das [Bild](bild.md) verwenden, so wie der Slider den Teaser und der Teaser das Bild verwendet. Die Vor/Zurück-Steuerung folgt dem [Button](button.md) und darf nur aus einem Symbol bestehen (Name siehe Barrierefreiheit), der Link „Alle anzeigen" dem [Link](link.md).
 
 ## Aufbau / Funktion
 
@@ -22,13 +22,13 @@ timestamp: 2026-12-14T00:00:00Z
 
 Automatisches Weiterblättern ist nicht Teil der Basis (siehe Falls-Regel im Interaktionsmodell).
 
-**[verbindlich]** Bilder und Videos in den Elementen behalten im Slider ihre **KI-Kennzeichnung** nach [Bild](bild.md) bzw. [Video](video.md), falls sie eine brauchen — auch angeschnittene Elemente; sie lässt sich im Slider nicht abschalten (EU AI Act, Art. 50). Die **Urheberangabe** erscheint, wenn das Medium eine hat und der Slider sie zeigt. Beide sind per Tastatur erreichbar und werden beim Blättern nicht verdeckt (WCAG 2.1.1, 2.4.11).
+**[verbindlich]** Bilder und Videos in den Elementen behalten im Slider ihre **KI-Kennzeichnung** nach [Bild](bild.md) bzw. [Video](video.md), falls sie eine brauchen — auch angeschnittene Elemente; sie lässt sich im Slider nicht abschalten (EU AI Act, Art. 50). Die **Urheberangabe** erscheint, wenn das Medium eine hat und der Slider sie zeigt. Beide werden beim Blättern nicht verdeckt; öffnen sie ihren Text per Klick, sind sie auch per Tastatur erreichbar (WCAG 2.1.1, 2.4.11).
 
 **[offen]** Urheberangabe im Modul anzeigen — Empfehlung: anzeigen, weil Bildlizenzen oft die Nennung verlangen; die Entscheidung gilt für das ganze Modul (siehe [Bild](bild.md)).
 
 **[verbindlich]** Passen alle Elemente auf einmal in den Platz, entfallen Steuerung und Positionsanzeige, weil es nichts zu blättern gibt.
 
-**[verbindlich]** Gibt es nur ein Element, steht es ohne Slider da: keine Steuerung, keine Positionsanzeige und keine Ansage als Karussell, weil es nichts zu blättern gibt. Gibt es kein Element, entfällt das Modul samt Überschrift, statt einen leeren Bereich zu zeigen.
+**[verbindlich]** Gibt es nur ein Element, steht es ohne Slider da: keine Steuerung, keine Positionsanzeige und keine Ansage als Bereich zum Blättern, weil es nichts zu blättern gibt. Gibt es kein Element, entfällt das Modul samt Überschrift, statt einen leeren Bereich zu zeigen.
 
 **[verbindlich]** Die Reihenfolge, in der assistive Technologien die Elemente lesen, entspricht der sichtbaren Reihenfolge (WCAG 1.3.2).
 
@@ -38,11 +38,13 @@ Automatisches Weiterblättern ist nicht Teil der Basis (siehe Falls-Regel im Int
 
 **[verbindlich]** Falls angeschnittene Elemente abgeblendet werden: Ein Element hat volle Deckkraft, sobald es ganz sichtbar ist oder den Fokus erhält, weil abgeblendeter Text sonst zu wenig Kontrast hat (WCAG 1.4.3, 2.4.7).
 
-**[offen]** Höhe der Elemente — Empfehlung: Alle Elemente einer Reihe sind gleich hoch, das höchste gibt die Höhe vor; ein Button am Ende steht in allen Elementen auf derselben Linie, weil die Reihe sonst unruhig wirkt. Eine feste Höhe gibt es nicht, weil vergrößerter Text sonst abgeschnitten würde (WCAG 1.4.4).
+**[offen]** Höhe der Elemente — Empfehlung: Alle Elemente einer Reihe sind gleich hoch, das höchste gibt die Höhe vor; ein Button am Ende steht in allen Elementen auf derselben Linie, weil die Reihe sonst unruhig wirkt.
+
+**[verbindlich]** Die Elemente haben keine feste Höhe, weil vergrößerter Text sonst abgeschnitten würde (WCAG 1.4.4).
 
 **[offen]** Ende der Reihe — Empfehlung: Die Reihe endet und die Steuerung zeigt am Ende, dass es nicht weitergeht (wie in allen drei Beispielprojekten und in der [Lightbox](lightbox.md)), weil Nutzer so merken, dass sie alle Elemente gesehen haben. Alternativ blättert der Slider ab drei Elementen vom letzten wieder zum ersten; die Elemente werden dafür nicht verdoppelt.
 
-**[offen]** Art der Positionsanzeige — Empfehlung: Punkte nur bei wenigen Elementen (etwa bis 6), sonst ein Zähler, weil Punkte bei vielen Elementen zu klein und zu breit werden und jeder Punkt ein eigener Halt in der Tab-Reihenfolge ist.
+**[offen]** Art der Positionsanzeige — Empfehlung: Punkte nur bei wenigen Elementen (etwa bis 6), sonst ein Zähler, weil Punkte bei vielen Elementen zu klein und zu breit werden und anklickbare Punkte jeweils ein eigener Halt in der Tab-Reihenfolge sind.
 
 **[offen]** Schrittweite — Empfehlung: Ein Klick blättert um alle ganz sichtbaren Elemente, weil man bei vielen Elementen sonst sehr oft klicken muss; beim Wischen entscheidet die Geste.
 
@@ -54,7 +56,7 @@ Zweck: mehrere gleichartige Inhalte auf wenig Platz anbieten, ohne die Seite zu 
 |---|---|---|---|
 | `Heading` | BOOLEAN | `[optional]` | Überschrift (und Text) anzeigen. |
 | `Show all` | BOOLEAN | `[optional]` | Link „Alle anzeigen" anzeigen. |
-| `Position` | VARIANT | `[verbindlich]` | Punkte / Zähler — welche Art, legt das Projekt fest (`[offen]`); Empfehlung: Punkte bis etwa sechs Elemente, sonst Zähler. |
+| `Position` | VARIANT | `[verbindlich]` | Punkte / Zähler — welche Art, legt das Projekt fest (`[offen]`); Empfehlung: Punkte bis etwa sechs Elemente, sonst Zähler (Begründung siehe Aufbau). |
 | `Peek` | BOOLEAN | `[offen]` | Nächstes Element angeschnitten zeigen — Empfehlung: an, weil man so sieht, dass es weitergeht. |
 
 Die Elemente sind keine Property: Sie sind Instanzen ihres eigenen Moduls (z.B. Teaser), der Designer tauscht oder ergänzt sie direkt in der Reihe.
@@ -67,19 +69,19 @@ Die Elemente sind keine Property: Sie sind Instanzen ihres eigenen Moduls (z.B. 
 - **[verbindlich]** Nicht sichtbare Elemente bleiben für Tastatur und assistive Technologien erreichbar, statt ausgeblendet zu werden, weil Screenreader-Nutzer sonst nur die gerade sichtbaren Elemente finden.
 - **[offen]** Reihenfolge der Steuerung — Empfehlung: Vor/Zurück steht in der Tab-Reihenfolge vor den Elementen, weil Tastatur-Nutzer so blättern können, ohne erst durch alle Elemente zu springen.
 - **[verbindlich]** Falls die Reihe endet: Wird ein Bedienelement deaktiviert, während es den Fokus hat, wandert der Fokus auf das andere Bedienelement (WCAG 2.4.3).
-- **[verbindlich]** Falls eine Positionsanzeige mit Punkten eingesetzt wird und die Punkte anklickbar sind: Jeder Punkt springt zu seinem Element und ist ein eigenes Bedienelement nach [Button](button.md).
-- **[verbindlich]** Falls automatisch weitergeblättert wird: Es gibt ein sichtbares Bedienelement zum Anhalten und wieder Starten, und das Blättern hält an, solange Fokus oder Mauszeiger im Slider sind (WCAG 2.2.2).
-- **[offen]** Bewegung — Empfehlung: Bei „Bewegung reduzieren" springt der Slider ohne Animation zum Ziel.
+- **[verbindlich]** Falls eine Positionsanzeige mit Punkten eingesetzt wird und die Punkte anklickbar sind: Jeder Punkt springt zu seinem Element und ist ein eigenes Bedienelement nach [Button](button.md), nur aus einem Symbol; sein zugänglicher Name nennt das Element und seine Position.
+- **[verbindlich]** Falls automatisch weitergeblättert wird: Es gibt ein sichtbares Bedienelement zum Anhalten und wieder Starten (WCAG 2.2.2), und das Blättern hält an, solange Fokus oder Mauszeiger im Slider sind, weil man sonst nicht in Ruhe lesen oder bedienen kann.
+- **[offen]** AAA: Falls animiert, entfällt die Animation bei der Systemeinstellung „Bewegung reduzieren" (WCAG 2.3.3); der Slider springt dann ohne Animation zum Ziel.
 
 ### Barrierefreiheit
 
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
-- **[verbindlich]** Der Slider ist für assistive Technologien als Karussell mit einem Namen erkennbar — seiner Überschrift oder, ohne sichtbare Überschrift, einem eigenen Namen (WCAG 1.3.1, 4.1.2).
-- **[verbindlich]** Jedes Element ist mit seiner Position in der Reihe erkennbar (z.B. „2 von 6") (WCAG 1.3.1).
+- **[verbindlich]** Der Slider ist für assistive Technologien als zusammengehöriger Bereich zum Blättern mit einem Namen erkennbar — seiner Überschrift oder, ohne sichtbare Überschrift, einem eigenen Namen (WCAG 1.3.1, 4.1.2).
+- **[verbindlich]** Jedes Element ist mit seiner Position in der Reihe erkennbar (z.B. „2 von 6"), weil man so hört, wie viele Elemente es gibt und wo man ist.
 - **[verbindlich]** Die Bedienelemente der Steuerung haben einen Namen, der Richtung und Inhalt nennt (z.B. „Nächste Teaser", „Vorherige Teaser") — nicht nur ein Pfeil-Symbol (WCAG 1.1.1, 2.4.6, 4.1.2).
 - **[verbindlich]** Nach dem Blättern wird die neue Position angesagt, ohne die Nutzer zu unterbrechen (WCAG 4.1.3).
-- **[verbindlich]** Bei der Positionsanzeige ist das aktive Element ist nicht allein an der Farbe erkennbar (z.B. zusätzlich Größe oder Form) (WCAG 1.4.1); ein Zähler ist als Text vorhanden.
+- **[verbindlich]** Bei der Positionsanzeige ist das aktive Element nicht allein an der Farbe erkennbar (z.B. zusätzlich Größe oder Form) (WCAG 1.4.1); ein Zähler ist als Text vorhanden.
 - **[verbindlich]** Jedes Bedienelement (Vor/Zurück, Punkte, Anhalten) misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[offen]** AAA: Bedienelemente mindestens 44 × 44 CSS-Pixel (WCAG 2.5.5).
 - **[verbindlich]** Was ein Bedienelement erkennbar macht, hat mindestens 3:1 Kontrast gegen die angrenzenden Farben — z.B. der Pfeil, bei der Positionsanzeige die Punkte. Eine Fläche hinter dem Pfeil braucht das nicht, wenn der Pfeil das Bedienelement allein erkennbar macht (WCAG 1.4.11).

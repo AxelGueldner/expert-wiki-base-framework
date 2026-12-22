@@ -41,7 +41,7 @@ Zweck: Auswahl einer oder mehrerer Optionen aus einer überschaubaren Liste, ode
 
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
-| `Legend` | TEXT | `[verbindlich]` | Gruppenbezeichnung. |
+| `Group label` | TEXT | `[verbindlich]` | Gruppenbezeichnung. |
 | `Required` | BOOLEAN | `[optional]` | Mindestens eine Auswahl erforderlich. Kennzeichnung der Pflicht ist sichtbar und nicht nur farblich (siehe Barrierefreiheit). |
 | `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand der ganzen Gruppe mit Fehlermeldung (Position siehe Aufbau). |
 
@@ -51,8 +51,9 @@ Zweck: Auswahl einer oder mehrerer Optionen aus einer überschaubaren Liste, ode
 - **[verbindlich]** Enthält das Label einen Link, öffnet ein Klick auf den Link nur den Link und schaltet die Checkbox **nicht** um.
 - **[verbindlich]** Per Tastatur: Jede Checkbox ist einzeln in der Tab-Reihenfolge; die Leertaste togglet den `State` (WCAG 2.1.1).
 - **[verbindlich]** Checkboxen einer Gruppe sind vollständig unabhängig — das Wählen einer Option ändert keine andere.
-- **[verbindlich]** Das Umschalten löst **keinen Kontextwechsel** aus (kein Absenden, kein Seitenwechsel, kein Fokussprung). Sofortige Folgen sind nur zulässig, wenn sie im selben Bereich sichtbar sind (z.B. Filter aktualisiert eine Liste) und vorher erkennbar angekündigt werden (WCAG 3.2.2).
+- **[verbindlich]** Das Umschalten löst **keinen Kontextwechsel** aus (kein Absenden, kein Seitenwechsel, kein Fokussprung) (WCAG 3.2.2). Sofortige Folgen sind nur zulässig, wenn sie im selben Bereich sichtbar sind (z.B. Filter aktualisiert eine Liste) und vorher erkennbar angekündigt werden, weil Nutzer sonst nicht merken, dass sich etwas geändert hat.
 - **[verbindlich]** Der Zustandswechsel ist sofort sichtbar; das Zustandszeichen wechselt synchron zum `State`.
+- **[offen]** Falls Pflicht und Fehlerzustand eingesetzt werden: Zeitpunkt der Prüfung — Empfehlung: beim Absenden, weil eine Fehlermeldung sonst schon erscheint, wenn man mit der Tastatur nur an der Checkbox bzw. Gruppe vorbeigeht.
 - **[offen]** Falls Pflicht und Fehlerzustand eingesetzt werden: Wann der Fehler verschwindet — Empfehlung: sobald die Ursache behoben ist (Pflicht-Checkbox gewählt bzw. in der Pflichtgruppe mindestens eine Option gewählt), weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
 - **[offen]** Vorbelegung beim Laden (gewählt/nicht gewählt) — Empfehlung: nicht gewählt, weil Nutzer sonst Angaben übernehmen, die sie nicht bewusst gemacht haben; es gelten die beiden Ausnahmen darunter.
 - **[verbindlich]** Falls die Checkbox eine Einwilligung abfragt (z.B. Datenschutz, Newsletter): Sie ist beim Laden nie angehakt (DSGVO Art. 4 Nr. 11 und Art. 7; EuGH C-673/17 „Planet49").
@@ -62,7 +63,7 @@ Zweck: Auswahl einer oder mehrerer Optionen aus einer überschaubaren Liste, ode
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt — natives Formularelement oder selbstgebautes Widget — entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
 - **[verbindlich]** Das Label ist programmatisch mit der Checkbox verknüpft und bildet ihren zugänglichen Namen; der sichtbare Labeltext ist darin enthalten (WCAG 2.5.3).
 - **[verbindlich]** Das Label beschreibt die Option; eine Gruppenbezeichnung beschreibt, worum es in der Gruppe geht (WCAG 2.4.6).

@@ -14,7 +14,7 @@ timestamp: 2026-12-15T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Jede Seite mit wiederkehrenden Bereichen (z.B. Kopfbereich, Navigation) hat drei Skiplinks (WCAG 2.4.1), auf allen Seiten in dieser Reihenfolge (WCAG 3.2.3), weil die Bereiche so auf der Seite aufeinander folgen:
+**[verbindlich]** Jede Seite mit wiederkehrenden Bereichen (z.B. Kopfbereich, Navigation) hat Skiplinks, mit denen man sie überspringen kann. WCAG 2.4.1 verlangt einen solchen Weg; Skiplinks sind es, weil sie auch Tastaturnutzer ohne Screenreader sehen und nutzen können. Es sind mindestens diese drei, wie in allen drei Beispielprojekten (weitere Ziele ergänzt das Projekt, siehe Abgrenzung), auf allen Seiten in dieser Reihenfolge (WCAG 3.2.3), weil die Bereiche so auf der Seite aufeinander folgen:
 1. **Zur Hauptnavigation**
 2. **Zum Hauptinhalt**
 3. **Zum Fußbereich**
@@ -23,7 +23,7 @@ timestamp: 2026-12-15T00:00:00Z
 
 **[verbindlich]** Der Text nennt das Ziel (z.B. „Zum Hauptinhalt springen") (WCAG 2.4.4).
 
-**[verbindlich]** Hat ein Skiplink den Tastaturfokus, ist er vollständig sichtbar und nicht vom Kopfbereich verdeckt (WCAG 2.4.7, 2.4.11).
+**[verbindlich]** Hat ein Skiplink den Tastaturfokus, ist er sichtbar (WCAG 2.4.7) und vollständig zu sehen, auch nicht teilweise vom Kopfbereich verdeckt, weil man sonst nicht lesen kann, wohin er springt (geht über WCAG 2.4.11 hinaus).
 
 **[offen]** Darstellung — Empfehlung: Die Skiplinks sind ausgeblendet und erscheinen einzeln bei Tastaturfokus, oben auf der Seite und über dem Inhalt, weil sie so niemanden stören, der sie nicht braucht.
 
@@ -41,10 +41,10 @@ Die Komponente zeigt den Fokus-Zustand, weil der Skiplink nach der Empfehlung nu
 
 ## Interaktionsmodell
 
-- **[verbindlich]** Die Skiplinks sind die ersten Halte in der Tab-Reihenfolge der Seite, jeder einzeln erreichbar (WCAG 2.4.3). Nur ein Fenster, das die Seite sperrt (z.B. Cookie-Einwilligung, [Dialog](dialog.md)), darf davor kommen.
-- **[verbindlich]** Enter oder Klick/Tap löst den Skiplink aus (WCAG 2.1.1) — mit Maus oder Finger erst beim Loslassen (WCAG 2.5.2).
+- **[verbindlich]** Die Skiplinks sind die ersten Halte in der Tab-Reihenfolge der Seite, jeder einzeln erreichbar, weil sie nur so die wiederkehrenden Bereiche überspringen helfen. Nur ein Fenster, das die Seite sperrt (z.B. Cookie-Einwilligung, [Dialog](dialog.md)), darf davor kommen.
+- **[verbindlich]** Enter oder Klick/Tap löst den Skiplink aus, einen Skiplink, der etwas öffnet, zusätzlich die Leertaste wie beim [Button](button.md) (WCAG 2.1.1) — mit Maus oder Finger erst beim Loslassen (WCAG 2.5.2).
 - **[verbindlich]** Nach dem Auslösen springen die Ansicht **und die Tastaturposition** zum Ziel: Der nächste Tab führt zum ersten Bedienelement im Ziel (WCAG 2.4.1, 2.4.3).
-- **[verbindlich]** Falls der Kopfbereich beim Scrollen stehen bleibt (sticky oder fixed): Das Ziel beginnt direkt **unter** dem Kopfbereich, nicht dahinter — auf jeder Bildschirmgröße, nach seiner tatsächlichen Höhe, weil Nutzer sonst nicht sehen, wo sie sind. Auch das Bedienelement, das danach den Fokus erhält, ist nicht vollständig verdeckt (WCAG 2.4.11).
+- **[verbindlich]** Falls der Kopfbereich über dem Inhalt stehen kann (er bleibt beim Scrollen stehen oder kommt beim Hochscrollen zurück, siehe [Kopfbereich](kopfbereich.md)): Das Ziel beginnt direkt **unter** dem Kopfbereich, nicht dahinter — auf jeder Bildschirmgröße, nach seiner tatsächlichen Höhe, weil Nutzer sonst nicht sehen, wo sie sind. Auch das Bedienelement, das danach den Fokus erhält, ist nicht vollständig verdeckt (WCAG 2.4.11).
 - **[verbindlich]** Falls die Hauptnavigation geschlossen ist (z.B. hinter einem Menü-Symbol): Der Skiplink öffnet sie und setzt den Fokus hinein, oder er führt zu dem Bedienelement, das sie öffnet (WCAG 2.4.3).
 - **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
 

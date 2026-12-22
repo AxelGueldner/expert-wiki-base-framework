@@ -40,11 +40,11 @@ Zweck: etwas zeigen oder abfragen, ohne dass Nutzer die Seite verlassen.
 ## Interaktionsmodell
 
 - **[verbindlich]** Der Dialog öffnet sich per Klick/Tap, Enter oder Leertaste auf einem Knopf (WCAG 2.1.1) — nie allein dadurch, dass etwas den Fokus erhält (WCAG 3.2.1).
-- **[optional]** Er öffnet sich von selbst, für einen wichtigen Hinweis. Hat der Nutzer ihn geschlossen, erscheint derselbe Hinweis während des Besuchs nicht noch einmal, weil er sonst auf jeder Seite stört.
+- **[optional]** Abweichend davon öffnet er sich von selbst, für einen wichtigen Hinweis. Hat der Nutzer ihn geschlossen, erscheint derselbe Hinweis während des Besuchs nicht noch einmal, weil er sonst auf jeder Seite stört.
 - **[offen]** AAA: Nutzer können Dialoge, die sich von selbst öffnen, unterdrücken oder aufschieben, außer bei Notfällen (WCAG 2.2.4).
 - **[verbindlich]** Beim Öffnen springt der Fokus in den Dialog: auf das erste Bedienelement oder, bei langem Text, auf die Überschrift, damit der Anfang sichtbar bleibt (WCAG 2.4.3).
 - **[verbindlich]** Solange der Dialog offen ist, bleibt der Fokus in ihm; Tastatur und assistive Technologien erreichen die Seite dahinter nicht (WCAG 2.4.3, 1.3.1).
-- **[verbindlich]** Schließen geht per Schließen-Knopf und per Escape-Taste (WCAG 2.1.1, 2.1.2). Mit Maus oder Finger löst es erst beim Loslassen aus (WCAG 2.5.2).
+- **[verbindlich]** Schließen geht per Schließen-Knopf (WCAG 2.1.1, 2.1.2) und per Escape-Taste, weil Tastaturnutzer das bei einem Fenster über der Seite erwarten. Mit Maus oder Finger löst es erst beim Loslassen aus (WCAG 2.5.2).
 - **[verbindlich]** Ein Klick/Tap neben den Dialog schließt ihn, weil Nutzer das erwarten (wie in der [Lightbox](lightbox.md)). Er zählt nur, wenn er neben dem Dialog beginnt und endet, damit z.B. das Markieren von Text ihn nicht schließt.
 - **[verbindlich]** Falls der Dialog Eingaben enthält: Ein Klick/Tap daneben schließt ihn nicht, weil Eingaben sonst versehentlich verloren gehen. Schließen-Knopf und Escape schließen ihn weiterhin.
 - **[verbindlich]** Ist im Dialog selbst etwas aufgeklappt (z.B. eine [Auswahlliste](select.md)), schließt Escape zuerst dieses und erst beim nächsten Mal den Dialog, weil sonst beides auf einmal zugeht.

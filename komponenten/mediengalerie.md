@@ -1,7 +1,7 @@
 ---
 type: Modulspezifikation
 title: Mediengalerie
-description: Sammlung von Bildern (optional auch Videos) zu einem Thema, als Slider mit einem Medium pro Ansicht, optional als Raster; jedes Medium öffnet sich in der Großansicht (Lightbox). Markenneutrale BaseFramework-Baseline.
+description: Sammlung von Bildern (optional auch Videos) zu einem Thema, als Slider, optional als Raster; jedes Medium öffnet sich in der Großansicht (Lightbox). Markenneutrale BaseFramework-Baseline.
 tags: [komponente, mediengalerie, galerie, bild, video, slider, lightbox, barrierefreiheit, baseframework]
 timestamp: 2026-12-14T00:00:00Z
 ---
@@ -14,7 +14,7 @@ timestamp: 2026-12-14T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Eine Mediengalerie zeigt **mehrere Medien zu einem Thema** (z.B. Bilder eines Ausflugsziels).
+**[verbindlich]** Eine Mediengalerie zeigt **ein oder mehrere Medien zu einem Thema** (z.B. Bilder eines Ausflugsziels).
 
 **[verbindlich]** Darstellung als **Slider**.
 
@@ -42,7 +42,9 @@ timestamp: 2026-12-14T00:00:00Z
 
 **[verbindlich]** Jedes Medium erscheint für Tastatur und assistive Technologien genau einmal (WCAG 1.3.1, 2.4.3).
 
-**[verbindlich]** Gibt es nur ein Medium, steht es als einzelnes [Bild](bild.md) bzw. [Video](video.md) da — ohne Steuerung und Positionsanzeige; ein Video spielt dann an Ort und Stelle nach dem Video-Modul.
+**[verbindlich]** Gibt es nur ein Medium, entfällt das Blättern (Vor/Zurück, Wischen). Das Medium öffnet sich weiterhin in der Großansicht ([Lightbox](lightbox.md)); ein Video spielt dort mit seinen Bedienelementen nach dem [Video](video.md)-Modul (u.a. Anhalten, Ton), weil sich die Galerie sonst je nach Anzahl der Medien anders verhält.
+
+**[offen]** Positionsanzeige bei nur einem Medium — abweichend vom [Slider](slider.md) darf sie stehen bleiben. Empfehlung: weglassen, weil es nichts zu blättern gibt.
 
 Zweck: viele Eindrücke zu einem Thema zeigen, ohne die Seite zu verlängern.
 
@@ -53,24 +55,24 @@ Zweck: viele Eindrücke zu einem Thema zeigen, ohne die Seite zu verlängern.
 | `Layout` | VARIANT | `[verbindlich]` | Slider (`[verbindlich]`) / Raster (`[optional]`) — Slider ist Standard. |
 | `Caption` | BOOLEAN | `[optional]` | Bildunterschrift anzeigen (wie [Bild](bild.md)). |
 | `Caption text` | TEXT | `[optional]` | Text der Bildunterschrift. |
-| `Copyright` | VARIANT | `[optional]` | Je Medium einzeln — Urheberangabe: `Aus` (keine) / `Zu` (nur ©-Zeichen) / `Offen` (©-Zeichen mit Text) — wie `AI label`. Den Text ändert der Designer direkt in der Ebene. |
-| `AI label` | VARIANT | `[optional]` | Je Medium einzeln — KI-Kennzeichnung `Aus` / `Zu` / `Offen` (siehe [Bild](bild.md)). |
+| `Copyright` | VARIANT | `[optional]` | Je Medium einzeln einstellbar; ob die Galerie Urheberangaben überhaupt zeigt, gilt für das ganze Modul (siehe oben) — Urheberangabe: `Aus` (keine) / `Zu` (nur ©-Zeichen) / `Offen` (©-Zeichen mit Text) — wie `AI label`. Den Text ändert der Designer direkt in der Ebene. |
+| `AI label` | VARIANT | `[verbindlich]` | Je Medium einzeln — KI-Kennzeichnung `Aus` / `Zu` / `Offen` (siehe [Bild](bild.md)). |
 | `Zoom icon` | BOOLEAN | `[offen]` | Vergrößern-Symbol auf den Medien anzeigen — Empfehlung: an (immer sichtbar); das Aussehen legt das Projekt fest. Die Großansicht öffnet sich auch ohne Symbol. |
 
 Positionsanzeige und Steuerung sind die des [Sliders](slider.md).
 
 ## Interaktionsmodell
 
-- **[verbindlich]** In der Darstellung als Slider gelten Steuerung, Blättern und Ansage nach dem [Slider](slider.md).
+- **[verbindlich]** In der Darstellung als Slider gelten Steuerung, Blättern und Ansage nach dem [Slider](slider.md); für nur ein Medium gelten die Regeln oben.
 - **[verbindlich]** Jedes Medium hat genau ein Bedienelement, das die Großansicht öffnet (z.B. das ganze Bild); sie beginnt bei diesem Medium und zeigt nur die Medien dieser Galerie, nicht die anderer Galerien auf der Seite, weil Nutzer sonst unerwartet in fremden Bildern landen.
-- **[verbindlich]** ©- und KI-Zeichen auf einem Medium sind eigene Bedienelemente: Ein Klick darauf öffnet nur ihren Text, nicht die Großansicht (siehe [Bild](bild.md)).
+- **[verbindlich]** Falls ©- und KI-Zeichen auf einem Medium ihren Text per Klick öffnen, sind sie eigene Bedienelemente: Ein Klick darauf öffnet nur ihren Text, nicht die Großansicht (siehe [Bild](bild.md)).
 - **[verbindlich]** Falls Videos eingesetzt werden: Ein Klick/Tap oder Enter auf ein Video öffnet es in der Großansicht (WCAG 2.1.1); für das Abspielen gilt das [Video](video.md) (u.a. nie mit Ton von selbst, Untertitel).
 
 ### Barrierefreiheit
 
 Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
-- **[verbindlich]** Die Galerie hat einen Namen (z.B. eine Überschrift darüber oder „Bilder: Burgruine Aggstein"); in der Darstellung als Slider ist sie als Karussell erkennbar (WCAG 1.3.1, 4.1.2).
+- **[verbindlich]** Die Galerie hat einen Namen (z.B. eine Überschrift darüber oder „Bilder: Rundgang durch die Altstadt"); in der Darstellung als Slider mit mehreren Medien ist sie als Bereich zum Blättern erkennbar (nach dem [Slider](slider.md)) (WCAG 1.3.1, 4.1.2).
 - **[verbindlich]** Der Name des Bedienelements nennt das Medium und dass sich die Großansicht öffnet (z.B. „Großansicht: Burgruine im Abendlicht") — ein leeres Bedienelement oder nur ein Symbol reicht nicht; die Texte sind übersetzbar (WCAG 2.4.4, 4.1.2).
 - **[verbindlich]** Videos sind als Video erkennbar, nicht nur an einem Abspiel-Symbol (z.B. im Namen: „Video: Rundflug über den See") (WCAG 1.1.1).
 - **[verbindlich]** Urheberangaben sind für alle erreichbar, nicht nur als Tooltip beim Darüberfahren (siehe [Bild](bild.md); WCAG 1.3.1, 2.1.1).

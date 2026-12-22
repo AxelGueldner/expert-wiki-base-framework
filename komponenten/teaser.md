@@ -1,7 +1,7 @@
 ---
 type: Modulspezifikation
 title: Teaser
-description: Einzelne Karte, die auf ein Ziel verweist — Überschrift, optional Bild, Dachzeile, Text und Metaangaben; die ganze Karte führt zum Ziel. Markenneutrale BaseFramework-Baseline, Grundlage für Listen, Raster und den Slider.
+description: Einzelne Karte, die auf ein Ziel verweist — Überschrift, optional Bild, Dachzeile, Text und Metaangaben; die Karte oder ihr Button bzw. Link führt zum Ziel. Markenneutrale BaseFramework-Baseline, Grundlage für Listen, Raster und den Slider.
 tags: [komponente, teaser, karte, link, bild, barrierefreiheit, baseframework]
 timestamp: 2026-12-14T00:00:00Z
 ---
@@ -10,7 +10,7 @@ timestamp: 2026-12-14T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt **einen** Teaser. Mehrere Teaser nebeneinander (Liste, Raster) sind kein eigenes Modul, sondern diese Teaser im Raster der Seite; im [Slider](slider.md) blättert ein eigenes Modul durch diese Teaser. Großer Teaser mit Text auf dem Bild (z.B. Hero, Bühne) ist ein eigenes Modul. Inhaltstyp-spezifische Angaben (z.B. Tourdaten, Bewertung, Öffnungsstatus, Preis) sind Projekt-Erweiterungen über die Metaangaben. Das Bild folgt der Spezifikation [Bild](bild.md), der „Mehr erfahren"-Button dem [Button](button.md) in der Variante `Fake`.
+> **Abgrenzung:** Das Modul beschreibt **einen** Teaser. Mehrere Teaser nebeneinander (Liste, Raster) sind kein eigenes Modul, sondern diese Teaser im Raster der Seite; im [Slider](slider.md) blättert ein eigenes Modul durch diese Teaser. Großer Teaser mit Text auf dem Bild (z.B. Hero, Bühne) ist ein eigenes Modul. Inhaltstyp-spezifische Angaben (z.B. Tourdaten, Bewertung, Öffnungsstatus, Preis) sind Projekt-Erweiterungen über die Metaangaben. Das Bild folgt der Spezifikation [Bild](bild.md), der „Mehr erfahren"-Button dem [Button](button.md) — bei klickbarer Karte in der Variante `Fake` (siehe Klickfläche).
 
 ## Aufbau / Funktion
 
@@ -45,7 +45,7 @@ timestamp: 2026-12-14T00:00:00Z
 
 **[offen]** Urheberangabe im Modul anzeigen — Empfehlung: anzeigen, weil Bildlizenzen oft die Nennung verlangen; die Entscheidung gilt für das ganze Modul (siehe [Bild](bild.md)).
 
-**[verbindlich]** Falls der Inhalt eines Teasers bezahlt oder gesponsert ist (Werbung, Partnerinhalt): Der Teaser ist sichtbar als **„Anzeige"** gekennzeichnet, z.B. als Hinweis, auch für assistive Technologien (EU-Richtlinie über unlautere Geschäftspraktiken 2005/29/EG, Anhang I Nr. 11). Ob ein Inhalt bezahlt ist, entscheidet das Projekt.
+**[verbindlich]** Falls der Inhalt eines Teasers bezahlt oder gesponsert ist (Werbung, Partnerinhalt): Der Teaser ist sichtbar als **„Anzeige"** gekennzeichnet, z.B. als Hinweis, auch für assistive Technologien (EU-Richtlinie 2000/31/EG, Art. 6 lit. a; bei Inhalten, die wie eigene Beiträge wirken, zusätzlich Richtlinie 2005/29/EG, Anhang I Nr. 11). Ob ein Inhalt bezahlt ist, entscheidet das Projekt.
 
 **[optional]** Fläche, Rahmen oder Schatten um den Teaser; abgerundete Ecken.
 
@@ -78,7 +78,7 @@ Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie h�
 - **[verbindlich]** Das Hauptziel verhält sich wie ein Link nach [Link](link.md): Es lässt sich z.B. in einem neuen Tab öffnen und seine Adresse kopieren — weil Nutzer das bei jeder Karte erwarten.
 - **[verbindlich]** Falls die ganze Karte klickbar ist: Der Button bzw. Link ist `Fake`, hat kein eigenes Verhalten; ein Klick darauf wirkt wie ein Klick auf den Teaser (siehe [Button](button.md)).
 - **[verbindlich]** Falls nur der Button bzw. Link klickbar ist: Er ist vorhanden und ist das Hauptziel; der Rest der Karte (Bild, Überschrift, Text) ist nicht klickbar.
-- **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede ist ein eigenes Bedienelement nach [Button](button.md) bzw. [Link](link.md) mit eigenem Tab-Halt; ein Klick darauf löst nur diese Aktion aus, nicht das Hauptziel.
+- **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede ist ein eigenes Bedienelement nach [Button](button.md) bzw. [Link](link.md) (©- und KI-Zeichen nach [Bild](bild.md)) mit eigenem Tab-Halt; ein Klick darauf löst nur diese Aktion aus, nicht das Hauptziel.
 - **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
 
 ### Barrierefreiheit

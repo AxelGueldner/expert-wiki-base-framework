@@ -20,7 +20,9 @@ timestamp: 2026-12-16T00:00:00Z
 
 **[verbindlich]** Steht das Laufband still, ist trotzdem jede Meldung ganz lesbar, weil ein abgeschnittener Text sonst nicht mehr erreichbar wäre.
 
-**[offen]** Darstellung im Stillstand — Empfehlung: Die Meldungen brechen auf mehrere Zeilen um, weil so alles auf einen Blick lesbar ist. Alternativ bleibt es eine Zeile, die sich seitlich scrollen lässt.
+**[offen]** Darstellung im Stillstand — Empfehlung: Die Meldungen brechen auf mehrere Zeilen um, weil so alles auf einen Blick lesbar ist.
+
+**[verbindlich]** Im Stillstand lassen sich die Meldungen auch bei 320 CSS-Pixel Breite lesen, ohne seitlich zu scrollen (WCAG 1.4.10).
 
 **[offen]** Geschwindigkeit — Empfehlung: so langsam, dass man eine Meldung beim Durchlaufen in Ruhe mitlesen kann, weil sie sonst erst nach dem Anhalten verständlich ist.
 
@@ -31,7 +33,7 @@ timestamp: 2026-12-16T00:00:00Z
 
 **[offen]** Platz der Kennzeichnung — Empfehlung: Sie läuft mit den Meldungen mit, weil sie ihnen auf schmalen Bildschirmen sonst den Platz nimmt. Alternativ steht sie fest davor, wenn sie kurz ist.
 
-**[verbindlich]** Falls eine Meldung bezahlt oder gesponsert ist: Sie ist sichtbar als **„Anzeige"** gekennzeichnet, auch für assistive Technologien (EU-Richtlinie über unlautere Geschäftspraktiken 2005/29/EG, Anhang I Nr. 11). Ob das zutrifft, klärt das Projekt (Recht), nicht die Baseline.
+**[verbindlich]** Falls eine Meldung bezahlt oder gesponsert ist: Sie ist sichtbar als **„Anzeige"** gekennzeichnet, auch für assistive Technologien (EU-Richtlinie 2000/31/EG, Art. 6 lit. a; bei Meldungen, die wie eigene Inhalte wirken, zusätzlich Richtlinie 2005/29/EG, Anhang I Nr. 11). Ob das zutrifft, klärt das Projekt (Recht), nicht die Baseline.
 
 Zweck: auf kurze, aktuelle Meldungen hinweisen, ohne viel Platz zu brauchen.
 
