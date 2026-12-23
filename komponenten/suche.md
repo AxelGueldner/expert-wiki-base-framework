@@ -18,7 +18,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 **[verbindlich]** Abweichend vom [Eingabefeld](eingabefeld.md) darf die sichtbare Beschriftung fehlen, wenn direkt daneben ein Knopf mit dem Wort bzw. Symbol „Suchen" steht, weil Besucher ein Suchfeld an diesem Knopf erkennen (WCAG 3.3.2). Ein Platzhaltertext allein reicht nicht, weil er beim Tippen verschwindet.
 
-**[offen]** Ort des Suchfelds — Empfehlung: Der Knopf im Kopfbereich öffnet es über der Seite, weil es so auf jeder Seite ohne Seitenwechsel erreichbar ist (Praxis: 2 von 3 Beispielprojekten). Alternativ führt er zu einer eigenen Suchseite (Praxis: 1 von 3 Beispielprojekten).
+**[offen]** Ort des Suchfelds — Empfehlung: Der Knopf im Kopfbereich öffnet es über der Seite, weil es so auf jeder Seite ohne Seitenwechsel erreichbar ist. Alternativ führt er zu einer eigenen Suchseite.
 
 **[verbindlich]** Die Trefferseite zeigt oben den Suchbegriff, die Anzahl der Treffer und darunter ein Suchfeld mit dem Suchbegriff, weil Besucher so sehen, wonach sie gesucht haben, und die Suche anpassen können.
 
@@ -28,7 +28,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 **[verbindlich]** Viele Treffer: zuerst eine feste Zahl, darunter ein Knopf „Mehr anzeigen" oder, falls das Projekt sie einsetzt, Seitenzahlen, weil Besucher so im Fluss bleiben und nicht alle Treffer auf einmal laden.
 
-**[optional]** Vorschläge beim Tippen (Praxis: 2 von 3 Beispielprojekten).
+**[optional]** Vorschläge beim Tippen.
 
 Zweck: Besucher finden Inhalte, deren Ort in der Navigation sie nicht kennen.
 
@@ -47,7 +47,7 @@ Zweck: Besucher finden Inhalte, deren Ort in der Navigation sie nicht kennen.
 - **[verbindlich]** Falls Vorschläge: Die Mindestzahl beträgt 2 Zeichen, weil ein einzelnes Zeichen zu viele unpassende Vorschläge liefert.
 - **[verbindlich]** Falls Vorschläge: Pfeil runter/hoch bewegt durch die Vorschläge, der Text im Suchfeld bleibt dabei bearbeitbar; Enter wählt den markierten Vorschlag, Escape schließt die Liste, ohne den Text zu löschen (WCAG 2.1.1); ist die Liste offen, schließt Escape zuerst nur sie und erst beim nächsten Mal das Suchfeld, weil sonst beides auf einmal zugeht. Grund für die Pfeiltasten: Nutzer von Screenreadern erwarten dieses Verhalten bei Vorschlagslisten.
 - **[verbindlich]** Falls Vorschläge: Das Erscheinen der Liste ändert weder den Fokus noch die Seite (WCAG 3.2.2); erst die Auswahl eines Vorschlags sendet die Suche ab bzw. führt zum Ziel.
-- **[offen]** Hervorhebung in Vorschlägen — Empfehlung: Der getippte Teil ist im Vorschlag fett, weil man so schnell sieht, warum er passt (Praxis: 1 von 3 Beispielprojekten).
+- **[offen]** Hervorhebung in Vorschlägen — Empfehlung: Der getippte Teil ist im Vorschlag fett, weil man so schnell sieht, warum er passt.
 - **[verbindlich]** Falls „Mehr anzeigen": Nach dem Laden steht der Fokus auf dem ersten neuen Treffer, weil Tastaturnutzer sonst wieder oben anfangen müssen.
 
 ### Barrierefreiheit

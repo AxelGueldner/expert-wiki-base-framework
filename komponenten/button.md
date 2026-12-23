@@ -42,7 +42,7 @@ Zweck: Hervorgehobene Handlungsaufforderung (Call to Action) oder Navigation, di
 
 ## Interaktionsmodell
 
-- **[offen]** Hover-Darstellung (Maus darüber) — Empfehlung: wie `Focus`, weil so kein zusätzlicher Zustand gestaltet werden muss (Praxis: 3 von 3 Beispielprojekten).
+- **[offen]** Hover-Darstellung (Maus darüber) — Empfehlung: wie `Focus`, weil so kein zusätzlicher Zustand gestaltet werden muss.
 - **[verbindlich]** `Button`: Klick/Tap, Enter oder Leertaste löst die Aktion aus (WCAG 2.1.1).
 - **[verbindlich]** Falls der Button eine kostenpflichtige Bestellung auslöst: Seine Beschriftung sagt eindeutig, dass damit eine Zahlungspflicht entsteht (z.B. „zahlungspflichtig bestellen") — nicht nur „Weiter" oder „Absenden" (EU-Verbraucherrechte-Richtlinie 2011/83/EU, Art. 8 Abs. 2).
 - **[verbindlich]** Falls `Link` eingesetzt wird: Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1).

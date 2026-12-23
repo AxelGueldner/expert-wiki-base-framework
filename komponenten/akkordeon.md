@@ -43,7 +43,7 @@ Zweck: lange Inhalte vorab verdichten, Nutzer entscheidet selbst, welche Abschni
 - **[verbindlich]** Das Auf/Zu-Symbol wechselt synchron zum `State`.
 - **[offen]** Übergang zwischen `Closed` und `Open` — Empfehlung: animiert (Höhenänderung des Content-Bereichs), weil der Wechsel so nachvollziehbar bleibt.
 - **[verbindlich]** Die Seitensuche im Browser findet auch Text in geschlossenen Panels und öffnet das Panel, weil der Inhalt sonst unauffindbar ist. Wo das noch nicht möglich ist, bleibt der Inhalt geschlossen und das Akkordeon funktioniert unverändert.
-- **[verbindlich]** Standard ist `Multi-Open`, weil Nutzer so mehrere Inhalte vergleichen können und nichts unerwartet zuklappt (Praxis: 3 von 3 Beispielprojekten).
+- **[verbindlich]** Standard ist `Multi-Open`, weil Nutzer so mehrere Inhalte vergleichen können und nichts unerwartet zuklappt.
 - **[offen]** Visuelle Form des Auf/Zu-Symbols (Chevron-Rotation, Plus/Minus-Wechsel o.ä.) — Empfehlung: Chevron, der sich dreht, weil er die Richtung zeigt; Gestaltung siehe Datenbedarf.
 - **[verbindlich]** Beim Laden sind alle Panels geschlossen, weil Nutzer so zuerst alle Titel überblicken.
 

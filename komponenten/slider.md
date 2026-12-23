@@ -42,7 +42,7 @@ Automatisches Weiterblättern ist nicht Teil der Basis (siehe Falls-Regel im Int
 
 **[verbindlich]** Die Elemente haben keine feste Höhe, weil vergrößerter Text sonst abgeschnitten würde (WCAG 1.4.4).
 
-**[offen]** Ende der Reihe — Empfehlung: Die Reihe endet und die Steuerung zeigt am Ende, dass es nicht weitergeht (wie in der [Lightbox](lightbox.md)), weil Nutzer so merken, dass sie alle Elemente gesehen haben (Praxis: 3 von 3 Beispielprojekten). Alternativ blättert der Slider ab drei Elementen vom letzten wieder zum ersten; die Elemente werden dafür nicht verdoppelt.
+**[offen]** Ende der Reihe — Empfehlung: Die Reihe endet und die Steuerung zeigt am Ende, dass es nicht weitergeht (wie in der [Lightbox](lightbox.md)), weil Nutzer so merken, dass sie alle Elemente gesehen haben. Alternativ blättert der Slider ab drei Elementen vom letzten wieder zum ersten; die Elemente werden dafür nicht verdoppelt.
 
 **[offen]** Art der Positionsanzeige — Empfehlung: Punkte nur bei wenigen Elementen (etwa bis 6), sonst ein Zähler, weil Punkte bei vielen Elementen zu klein und zu breit werden und anklickbare Punkte jeweils ein eigener Halt in der Tab-Reihenfolge sind.
 

@@ -20,7 +20,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 **[verbindlich]** Gehört das Medium zu einer Sammlung mit mehreren Medien (z.B. einer Galerie): Bedienelemente für **Vor** und **Zurück**; sie zeigt nur die Medien dieser Sammlung.
 
-**[offen]** Ende der Sammlung — Empfehlung: kein Endlos-Blättern; am ersten bzw. letzten Medium ist Zurück bzw. Vor deaktiviert oder ausgeblendet, weil Nutzer sonst nicht merken, dass sie alle Medien gesehen haben (Praxis: 3 von 3 Beispielprojekten).
+**[offen]** Ende der Sammlung — Empfehlung: kein Endlos-Blättern; am ersten bzw. letzten Medium ist Zurück bzw. Vor deaktiviert oder ausgeblendet, weil Nutzer sonst nicht merken, dass sie alle Medien gesehen haben.
 
 **[offen]** Positionsanzeige (z.B. „2 von 6") — Empfehlung: anzeigen, weil sie zeigt, wie viele Medien es gibt.
 

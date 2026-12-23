@@ -41,7 +41,7 @@ Zweck: Erfassung eines längeren, frei formulierten Texts.
 - **[verbindlich]** Der Text bricht innerhalb der Feldbreite um. Langer Text bleibt vollständig erreichbar (Scrollen im Feld oder Mitwachsen) und wird nicht abgeschnitten.
 - **[verbindlich]** Falls eine maximale Länge gilt: Sie ist vorher erkennbar (z.B. im Hilfetext). Längerer Text wird nicht abgeschnitten, sondern bleibt erhalten und löst einen Fehler mit der aktuellen Länge aus, weil eingefügter Text sonst unbemerkt verloren geht.
 - **[verbindlich]** Die Höhe ist durch Ziehen veränderbar oder wächst mit dem Inhalt; eine feste Höhe ohne eine dieser Möglichkeiten gibt es nicht — so bleibt längerer Text überblickbar.
-- **[offen]** Ob ziehbar oder mitwachsend — Empfehlung: vertikal ziehbar, weil Nutzer die Höhe so selbst bestimmen (Praxis: 3 von 3 Beispielprojekten).
+- **[offen]** Ob ziehbar oder mitwachsend — Empfehlung: vertikal ziehbar, weil Nutzer die Höhe so selbst bestimmen.
 - **[verbindlich]** Ist die Höhe ziehbar, ist Ziehen nie der einzige Weg zum ganzen Text — Scrollen im Feld bleibt möglich, weil Nutzer, die nicht ziehen können, sonst nicht den ganzen Text sehen.
 - **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Er verschwindet, sobald die Ursache behoben ist, nicht erst beim erneuten Absenden, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
 - **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Die Eingabe bleibt erhalten, weil Nutzer sie sonst neu eingeben müssen.

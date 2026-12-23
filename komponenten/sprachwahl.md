@@ -18,7 +18,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 **[verbindlich]** Die Sprachwahl steht auf allen Seiten an derselben Stelle, weil Besucher sie dort wiederfinden; die Sprachen stehen immer in derselben Reihenfolge (WCAG 3.2.3).
 
-**[offen]** Form — Empfehlung: Bei zwei bis drei Sprachen stehen alle direkt nebeneinander, weil Besucher ihre Sprache so ohne Zwischenschritt finden (Praxis: 1 von 3 Beispielprojekten). Bei mehr Sprachen öffnet ein Knopf eine Liste (Praxis: 2 von 3 Beispielprojekten).
+**[offen]** Form — Empfehlung: Bei zwei bis drei Sprachen stehen alle direkt nebeneinander, weil Besucher ihre Sprache so ohne Zwischenschritt finden. Bei mehr Sprachen öffnet ein Knopf eine Liste.
 
 **[offen]** Darstellung der Sprachen — Empfehlung: Name oder Kürzel (z.B. „English", „EN") statt nur einer Flagge, weil Flaggen für Länder stehen, nicht für Sprachen.
 

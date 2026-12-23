@@ -34,7 +34,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 **[verbindlich]** Fehlt ein Teil, entfällt er samt Überschrift, statt eine leere Fläche zu zeigen.
 
-**[offen]** Anordnung — Empfehlung: Auf breiten Bildschirmen stehen die Teile nebeneinander, auf schmalen untereinander und alle aufgeklappt, weil Impressum und Datenschutz so ohne Suchen zu finden sind. Kontakt weit vorn, Logos und Copyright zuletzt, weil der Nutzen für Besucher so vor den Formalien steht (Praxis: 3 von 3 Beispielprojekten).
+**[offen]** Anordnung — Empfehlung: Auf breiten Bildschirmen stehen die Teile nebeneinander, auf schmalen untereinander und alle aufgeklappt, weil Impressum und Datenschutz so ohne Suchen zu finden sind. Kontakt weit vorn, Logos und Copyright zuletzt, weil der Nutzen für Besucher so vor den Formalien steht.
 
 **[offen]** Überschriften über den Teilen — Empfehlung: eine kurze Überschrift je Linkgruppe, sobald es mehrere gibt (z.B. „Service", „Rechtliches"), weil man eine lange Linkliste sonst ganz durchlesen muss.
 

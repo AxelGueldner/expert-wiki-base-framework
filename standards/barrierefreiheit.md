@@ -6,13 +6,13 @@ tags: [standard, barrierefreiheit, wcag, tastatur, fokus, kontrast, baseframewor
 timestamp: 2026-12-22T00:00:00Z
 ---
 
-> **Systemweiter Standard** — gilt für jedes Projekt, das das BaseFramework einbindet, und für jede Modulspezifikation, ob Baseline oder projektspezifischer Override. Er beschreibt die *Anforderung*, nicht das Markup: Welches Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](statusmarkierungen.md)). Wie ein Projekt sie technisch umsetzt und prüft, steht in dessen Frontend Wiki (`frontend-wiki/barrierefreiheit.md`).
+> **Systemweiter Standard** — gilt für jedes Projekt, das das BaseFramework einbindet, und für jede Modulspezifikation, ob Baseline oder projektspezifischer Override. Er beschreibt die *Anforderung*, nicht das Markup: Welches Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (siehe [Statusmarkierungen](statusmarkierungen.md)). Wie ein Projekt sie technisch umsetzt und prüft, steht in dessen Frontend Wiki (`frontend-wiki/barrierefreiheit.md`).
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](statusmarkierungen.md).
 
 ## Niveau und Verhältnis zu den Modulen
 
-**[verbindlich]** Maßstab ist **WCAG 2.2, Niveau AA**. Alle AA-Anforderungen sind verbindlich, weil die Webseiten-Richtlinie (Richtlinie (EU) 2016/2102) über die harmonisierte Norm EN 301 549 das Niveau AA verlangt und diese Norm auch für den European Accessibility Act (Richtlinie (EU) 2019/882) als Maßstab dient, bis eine eigene harmonisierte Norm im Amtsblatt zitiert ist. Die im Amtsblatt zitierte Fassung V3.2.1 verweist auf WCAG 2.1, die im September 2026 erschienene Fassung V4.1.1 auf WCAG 2.2 und ist auf den European Accessibility Act ausgerichtet; dieser Standard nimmt WCAG 2.2, weil die neuen Kriterien (z.B. Fokus nicht verdeckt, Zielgröße) Nutzern zusätzlich helfen und 2.2 alle Kriterien von 2.1 außer dem gestrichenen 4.1.1 enthält.
+**[verbindlich]** Maßstab ist **WCAG 2.2, Niveau AA**. Alle AA-Anforderungen sind verbindlich, weil sich die EU-Vorgaben zur Barrierefreiheit (Richtlinien (EU) 2016/2102 und (EU) 2019/882) über die Norm EN 301 549 an WCAG AA orientieren.
 
 **[offen]** Die zusätzlichen Anforderungen nach **AAA** — Empfehlung: dort umsetzen, wo sie ohne Einschränkung der Gestaltung möglich sind (z.B. größere Zielflächen), weil sie vielen Nutzern helfen. Ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
 
@@ -28,8 +28,11 @@ timestamp: 2026-12-22T00:00:00Z
 - **[verbindlich]** Erhält ein Element den Fokus, löst das allein keine Aktion aus und öffnet nichts, außer um das fokussierte Element sichtbar zu machen oder Bewegung anzuhalten, weil Tastatur-Nutzer sonst beim Durchgehen ungewollt etwas auslösen (geht über WCAG 3.2.1 hinaus). Pfeiltasten, die in einer Gruppe zugleich auswählen (z.B. Radiobutton, Reiter), gelten als Bedienung, nicht als Fokus allein.
 - **[verbindlich]** Mit Maus oder Finger löst ein eigenes Bedienelement erst beim Loslassen aus (die Standard-Bedienung des Browsers bleibt, z.B. Auswahlliste öffnet beim Drücken), weil man so durch Wegziehen noch abbrechen kann (geht über WCAG 2.5.2 hinaus, das auch Rückgängigmachen erlaubt).
 - **[verbindlich]** Was sich nur durch Ziehen bedienen lässt, hat auch einen Weg ohne Ziehen (WCAG 2.5.7).
-- **[verbindlich]** Öffnet sich ein Bereich über der Seite und wird per Schließen-Knopf oder Escape geschlossen, kehrt der Fokus zum Element zurück, das ihn geöffnet hat, weil man mit der Tastatur sonst die Stelle verliert. Sperrt der Bereich die Seite (z.B. Dialog, Lightbox, ein Menü, das den Inhalt der Seite ganz verdeckt), bleibt der Fokus in ihm, bis er geschlossen wird; die Seite dahinter scrollt dann nicht, und die Zurück-Taste bzw. -Geste auf Mobilgeräten schließt den Bereich, statt die Seite zu verlassen, weil Nutzer sonst die Stelle auf der Seite verlieren. Sperrt er sie nicht (z.B. Untermenü, Suchfeld, Sprachliste) und verlässt der Fokus ihn (Tabulatortaste, Klick auf ein anderes Element), schließt sich der Bereich und der Fokus bleibt, wo er hingegangen ist, weil der offene Bereich sonst Inhalte und den Fokus verdeckt.
+- **[verbindlich]** Schließt man einen Bereich über der Seite per Knopf oder Escape, kehrt der Fokus zum Element zurück, das ihn geöffnet hat, weil man sonst die Stelle verliert.
+- **[verbindlich]** Sperrt der Bereich die Seite (z.B. Dialog, Lightbox, ein Menü, das die Seite ganz verdeckt), bleibt der Fokus darin, bis er geschlossen wird. Die Seite dahinter scrollt nicht, und „Zurück“ auf Mobilgeräten schließt nur den Bereich, weil Nutzer sonst die Stelle auf der Seite verlieren.
+- **[verbindlich]** Sperrt er die Seite nicht (z.B. Untermenü, Suchfeld, Sprachliste), schließt er sich, sobald der Fokus ihn verlässt, weil er sonst Inhalte verdeckt. Der Fokus bleibt, wo er hingegangen ist.
 - **[verbindlich]** Verborgene Inhalte (z.B. geschlossene Bereiche, Menüs, nicht ausgewählte Reiter) sind weder per Tastatur noch für assistive Technologien erreichbar (WCAG 2.4.3). Inhalte, die nur aus dem sichtbaren Ausschnitt gescrollt sind (z.B. im Slider), gelten nicht als verborgen.
+- **[verbindlich]** Erscheint beim Darüberfahren ein zusätzlicher Inhalt, lässt er sich ohne Wegbewegen schließen, man kann mit der Maus darauf fahren, und er bleibt stehen, bis man ihn verlässt oder schließt (WCAG 1.4.13).
 
 ## Fokus
 
@@ -57,13 +60,14 @@ timestamp: 2026-12-22T00:00:00Z
 
 ## Größe
 
-- **[verbindlich]** Jedes Bedienelement misst als bedienbare Fläche mindestens **24 × 24 CSS-Pixel** oder hat so viel Abstand, dass ein Kreis mit 24 CSS-Pixel Durchmesser um seine Mitte weder ein anderes Ziel noch den Kreis eines anderen zu kleinen Ziels schneidet (WCAG 2.5.8). Ausgenommen sind Links im Fließtext, deren Größe die Zeile vorgibt.
+- **[verbindlich]** Die bedienbare Fläche jedes Bedienelements ist mindestens **24 × 24 CSS-Pixel** groß. Ist sie kleiner, passt um ihre Mitte ein Kreis mit 24 CSS-Pixel Durchmesser, der kein anderes Ziel und keinen Kreis eines anderen kleinen Ziels berührt (WCAG 2.5.8). Ausgenommen sind Links im Fließtext.
 - **[offen]** AAA: mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5) — Empfehlung: umsetzen, weil sich so auch mit dem Finger sicher treffen lässt.
 
 ## Vergrößern und Umbruch
 
 - **[verbindlich]** Bei 200 % Textvergrößerung bleibt alles lesbar und bedienbar (WCAG 1.4.4).
 - **[verbindlich]** Bei 320 CSS-Pixel Breite muss man nicht seitlich scrollen, um Text zu lesen; Ausnahmen sind nur Inhalte, die zwei Richtungen brauchen (z.B. Datentabellen, Karten) (WCAG 1.4.10).
+- **[verbindlich]** Alles funktioniert im Hoch- und im Querformat, außer eine Ausrichtung ist unbedingt nötig (WCAG 1.3.4).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
 - **[verbindlich]** Text bricht um, statt abgeschnitten zu werden, außer ein Modul erlaubt das Kürzen ausdrücklich und der volle Text bleibt erreichbar, weil sonst Inhalt verloren geht.
 

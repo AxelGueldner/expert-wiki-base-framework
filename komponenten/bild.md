@@ -18,7 +18,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 **[optional]** Eine **Bildunterschrift** (Beschreibung zum Bild) und eine **Urheberangabe** (Copyright, Fotograf).
 
-**[offen]** Position und Darstellung von Bildunterschrift und Urheberangabe (unter dem Bild, auf dem Bild) — Empfehlung: Bildunterschrift unter dem Bild; Urheberangabe als **©-Zeichen auf dem Bild**, das den Text per eigenem Bedienelement öffnet (Praxis: 3 von 3 Beispielprojekten). Zeichen und geöffneter Text liegen auf einer eigenen Fläche, weil Text direkt auf Fotos je nach Motiv unlesbar wird.
+**[offen]** Position und Darstellung von Bildunterschrift und Urheberangabe (unter dem Bild, auf dem Bild) — Empfehlung: Bildunterschrift unter dem Bild; Urheberangabe als **©-Zeichen auf dem Bild**, das den Text per eigenem Bedienelement öffnet. Zeichen und geöffneter Text liegen auf einer eigenen Fläche, weil Text direkt auf Fotos je nach Motiv unlesbar wird.
 
 **[verbindlich]** Falls ein Bild ganz oder teilweise mit KI erzeugt oder verändert wurde und gekennzeichnet werden muss (EU AI Act, Art. 50 — z.B. wenn es echte Orte, Personen oder Ereignisse zeigt und echt wirken kann): Eine **KI-Kennzeichnung** ist sichtbar am Bild, auch in der Großansicht — mindestens das KI-Zeichen ist **immer zu sehen**, ohne Klick und nicht hinter einem anderen Symbol versteckt. Ob gekennzeichnet werden muss, entscheidet das Projekt (Recht), nicht diese Baseline.
 

@@ -63,7 +63,7 @@ Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 
 - **[verbindlich]** Für assistive Technologien sind Reiterleiste, Reiter und Inhaltsbereiche als solche erkennbar, ebenso die Zugehörigkeit jedes Inhaltsbereichs zu seinem Reiter (WCAG 1.3.1, 4.1.2).
 - **[verbindlich]** Welcher Reiter ausgewählt ist, ist für assistive Technologien erkennbar und bleibt synchron zur Anzeige (WCAG 4.1.2).
 - **[verbindlich]** Verborgene Inhaltsbereiche sind nicht erreichbar, weder per Tab noch für assistive Technologien (WCAG 2.4.3).
-- **[offen]** Seitensuche des Browsers in verborgenen Inhaltsbereichen — Empfehlung: Sie findet den Text und wählt den Reiter aus, weil der Inhalt sonst unauffindbar ist; wo das noch nicht möglich ist, bleibt es wie bisher.
+- **[verbindlich]** Die Seitensuche im Browser findet auch Text in verborgenen Inhaltsbereichen und wählt den passenden Reiter aus, weil der Inhalt sonst unauffindbar ist. Wo das noch nicht möglich ist, bleibt der Inhalt verborgen und die Reiter funktionieren unverändert.
 - **[verbindlich]** Enthält ein Inhaltsbereich kein bedienbares Element, ist er selbst per Tabulatortaste erreichbar, weil Tastaturnutzer sonst nicht zum Inhalt gelangen.
 - **[verbindlich]** Die Reiterleiste hat einen Namen (z.B. die Überschrift darüber), weil assistive Technologien sie sonst nicht von anderen Reiterleisten auf der Seite unterscheiden können.
 - **[verbindlich]** Kontraste: Text der Reiter mindestens 4,5:1 gegen ihre Fläche (WCAG 1.4.3); die Kennzeichnung des ausgewählten Reiters und Symbole mindestens 3:1 (WCAG 1.4.11).

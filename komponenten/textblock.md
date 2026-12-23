@@ -64,7 +64,7 @@ Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie le
 
 ### Barrierefreiheit
 
-Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt. Allgemeine Regeln für Text (Kontrast, Vergrößerung, Text-Abstände, Sprache) stehen in den [Typografie-Rollen](../standards/typografie.md) und gelten hier ebenso.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt. Weitere Regeln für Text (z.B. Umbruch, Text-Abstände) stehen in den [Typografie-Rollen](../standards/typografie.md) und gelten hier ebenso.
 
 - **[verbindlich]** Überschrift, Absätze und Listen sind für assistive Technologien als solche erkennbar, nicht nur optisch (WCAG 1.3.1).
 - **[verbindlich]** Überschriften beschreiben den folgenden Inhalt (WCAG 2.4.6).

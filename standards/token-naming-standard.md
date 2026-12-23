@@ -127,13 +127,13 @@ Das Easy-Designsystem hat drei Familien: **Color**, **Size**, **Fontstyle**. Jed
 | `link` | Farbe für textuelle Links | `text` |
 | `focus` | Farbe des Fokus-Indikators (Tastaturbedienung) | `border` |
 
-`[verbindlich]` Jedes Projekt legt mindestens eine Fokusfarbe als `focus` fest (z.B. `default/focus`), weil jedes Modul einen sichtbaren Fokus-Indikator braucht und er sonst aus einer beliebigen Rahmenfarbe abgeleitet wird; Kontrast siehe [Barrierefreiheit](barrierefreiheit.md).
+`[verbindlich]` **Fokusfarbe:** Jedes Projekt legt mindestens eine Farbe als `focus` fest (z.B. `default/focus`), weil jedes Modul einen sichtbaren Fokus braucht. Kontrast siehe [Barrierefreiheit](barrierefreiheit.md).
 
-`[verbindlich]` **Bedienzustände sind keine Rollen.** Nicht zu verwechseln mit den Funktions- und Zustandsfarben (`state/…`, weiter unten). Ausgewählt, aktuell, hervorgehoben oder deaktiviert ändern eine bestehende Rolle und stehen als Sub-Element davor (§1.2), z.B. `tab/selected/surface` oder `button/disabled/text` — nie als eigener Rollenname wie `selected` oder `disabled`, weil die Liste der Rollen sonst mit jeder Komponente wächst.
+`[verbindlich]` **Zustände:** Ausgewählt, aktuell, hervorgehoben oder deaktiviert stehen im Namen vor der Rolle (z.B. `tab/selected/surface`), weil sonst für jeden Zustand neue Rollen entstehen. Farben für Erfolg, Warnung und Fehler stehen unter `state/…` (siehe unten).
 
-`[offen]` Abdeckung der Seite hinter Dialog, Lightbox oder geöffnetem Menü — Empfehlung: `overlay/surface`, weil sie eine eigene Fläche über der Seite ist und in allen Modulen gleich aussehen soll.
+`[offen]` **Abdeckung der Seite** hinter Dialog, Lightbox oder geöffnetem Menü — Empfehlung: `overlay/surface`, weil sie so in allen Modulen gleich aussieht.
 
-`[offen]` Trennlinien (z.B. zwischen Tabellenzeilen, unter der Reiterleiste, zwischen Akkordeon-Panels) — Empfehlung: `divider/border`, weil sie keinen Container umranden und sich sonst mit der Rahmenfarbe von Feldern mitändern.
+`[offen]` **Trennlinien** — Empfehlung: `divider/border`, weil sie sich sonst mit der Rahmenfarbe von Feldern mitändern.
 
 **Bedeutung der Modes:** `light`/`dark` bilden den systemseitigen Farbmodus ab. `highlight` ist **kein** Systemzustand, sondern ein bewusst gesetzter Akzentbereich innerhalb einer Seite (z.B. ein hervorgehobenes Modul).
 

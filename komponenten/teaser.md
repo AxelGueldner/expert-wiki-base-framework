@@ -25,7 +25,7 @@ timestamp: 2026-12-22T00:00:00Z
 - ein **Button** bzw. **Link** (z.B. „Mehr erfahren") — als `Fake` oder als echtes Bedienelement, siehe Klickfläche,
 - **weitere eigenständige Aktionen** (z.B. Merken, zweiter Link, ©- und KI-Zeichen auf dem Bild) — siehe Interaktionsmodell.
 
-**[offen]** Klickfläche — die **ganze Karte** (Button bzw. Link als `Fake`) oder **nur der Button bzw. Link** (echtes Bedienelement nach [Button](button.md) bzw. [Link](link.md)). Empfehlung: die ganze Karte, weil sie als ein Ganzes wahrgenommen wird (Praxis: 3 von 3 Beispielprojekten).
+**[offen]** Klickfläche — die **ganze Karte** (Button bzw. Link als `Fake`) oder **nur der Button bzw. Link** (echtes Bedienelement nach [Button](button.md) bzw. [Link](link.md)). Empfehlung: die ganze Karte, weil sie als ein Ganzes wahrgenommen wird.
 
 **[verbindlich]** Die Reihenfolge, in der assistive Technologien den Teaser lesen, entspricht der sichtbaren Reihenfolge (WCAG 1.3.2). Steht das Bild sichtbar über der Überschrift, steht es auch im Inhalt davor.
 

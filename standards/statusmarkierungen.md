@@ -22,17 +22,14 @@ Eine Spezifikation darf statt Einzelauszeichnung auch einen **Default** setzen (
 
 ## Welcher Status für welche Regel
 
-Für jede Regel in einer Modulspezifikation gilt dieselbe Prüfung, in dieser Reihenfolge:
+Jede Regel wird in dieser Reihenfolge geprüft. Der erste Punkt, der passt, gilt:
 
 1. **WCAG 2.2 AA verlangt sie** → `[verbindlich]`, mit Kriteriennummer.
-2. **EU-Recht verlangt sie** (z.B. EU AI Act, European Accessibility Act, DSGVO, Verbraucherrecht) → `[verbindlich]`, mit Rechtsgrundlage; greift sie nur in bestimmten Fällen, als Falls-Regel — ob der Fall vorliegt, entscheidet das Projekt (Recht), nicht die Baseline.
-3. **Ohne sie funktioniert das Modul nicht oder ist nicht einheitlich** (z.B. Select = Einfachauswahl) → `[verbindlich]`.
-4. **Sie ist eine Empfehlung ohne Pflicht** (z.B. aus Modern Web Guidance):
-   - betrifft sie **Gestaltung oder Layout** (sichtbar, Entscheidung der Marke) → `[offen]` mit „Empfehlung: … weil …";
-   - betrifft sie **Verhalten** (unsichtbar oder ohne gestalterische Wirkung) → `[verbindlich]` mit kurzer Begründung.
-5. **WCAG AAA verlangt sie** → `[offen]` mit „AAA:", Kriteriennummer und „Empfehlung: … weil …".
-
-Grund für Punkt 4: Gestaltung entscheidet der Designer der Marke; bei Verhalten soll die Umsetzungsebene nicht still einen schlechteren Weg wählen. Ein Projekt kann jede `[verbindlich]`-Aussage trotzdem per Override ersetzen (siehe unten).
+2. **EU-Recht verlangt sie** → `[verbindlich]`, mit Rechtsgrundlage. Gilt sie nur in bestimmten Fällen, beginnt sie mit „Falls“. Ob der Fall vorliegt, entscheidet das Projekt.
+3. **Ohne sie funktioniert das Modul nicht oder ist nicht einheitlich** → `[verbindlich]`.
+4. **WCAG AAA verlangt sie** → `[offen]`, mit „AAA:“, Kriteriennummer und Empfehlung. Ausnahme: „Bewegung reduzieren“ ist `[verbindlich]` (siehe [Barrierefreiheit](barrierefreiheit.md)).
+5. **Sie betrifft Verhalten, das man nicht sieht oder das die Gestaltung nicht beeinflusst** → `[verbindlich]`, mit kurzer Begründung. So ist die Bedienung in allen Projekten gleich gut.
+6. **Sie betrifft Aussehen oder Layout, also etwas Sichtbares** → `[offen]`, mit Empfehlung und Begründung. Das entscheidet die Marke.
 
 ## Geltung über das BaseFramework hinaus
 

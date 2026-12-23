@@ -14,7 +14,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 ## Aufbau / Funktion
 
-**[verbindlich]** Jede Seite mit wiederkehrenden Bereichen (z.B. Kopfbereich, Navigation) hat Skiplinks, mit denen man sie überspringen kann. WCAG 2.4.1 verlangt einen solchen Weg; Skiplinks sind es, weil sie auch Tastaturnutzer ohne Screenreader sehen und nutzen können. Es sind mindestens diese drei (Praxis: 3 von 3 Beispielprojekten) (weitere Ziele ergänzt das Projekt, siehe Abgrenzung), auf allen Seiten in dieser Reihenfolge (WCAG 3.2.3), weil die Bereiche so auf der Seite aufeinander folgen:
+**[verbindlich]** Jede Seite mit wiederkehrenden Bereichen (z.B. Kopfbereich, Navigation) hat Skiplinks, mit denen man sie überspringen kann. WCAG 2.4.1 verlangt einen solchen Weg; Skiplinks sind es, weil sie auch Tastaturnutzer ohne Screenreader sehen und nutzen können. Es sind mindestens diese drei (weitere Ziele ergänzt das Projekt, siehe Abgrenzung), auf allen Seiten in dieser Reihenfolge (WCAG 3.2.3), weil die Bereiche so auf der Seite aufeinander folgen:
 1. **Zur Hauptnavigation**
 2. **Zum Hauptinhalt**
 3. **Zum Fußbereich**
