@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Tabelle
 description: Darstellung von Daten in Zeilen und Spalten mit Spaltenüberschriften — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, tabelle, table, daten, baseframework]
-timestamp: 2026-12-14T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/tabelle.md` bzw. `design-wiki/komponenten/tabelle.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -31,8 +31,9 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Style` | VARIANT | `[offen]` | Darstellung der Marke (z.B. Linien, Gitter, Zebra) — Anzahl und Namen legt das Projekt fest (Empfehlung siehe oben). |
-| `Caption` | TEXT | `[optional]` | Tabellentitel über der Tabelle. |
-| `Row headers` | BOOLEAN | `[optional]` | Erste Spalte als Zeilenüberschriften. |
+| `Caption` | BOOLEAN | `[optional]` | Tabellentitel über der Tabelle anzeigen. |
+| `Caption text` | TEXT | `[optional]` | Text des Tabellentitels. |
+| `Row headers` | VARIANT | `[optional]` | `true` / `false` — erste Spalte als Zeilenüberschriften. |
 
 **Pro Zelle:** `Text` (TEXT, `[verbindlich]`).
 
@@ -47,19 +48,14 @@ Zweck: Daten, die sich über zwei Merkmale (Zeile und Spalte) vergleichen lassen
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Die Tabelle ist für assistive Technologien als Tabelle erkennbar; Spalten- und, falls eingesetzt, Zeilenüberschriften sind als Überschriften erkennbar und den Zellen zugeordnet (WCAG 1.3.1). Eine Überschrift ohne Text gibt es nicht — Screenreader würden sonst eine leere Überschrift vorlesen.
 - **[verbindlich]** Falls eingesetzt, ist der Tabellentitel programmatisch mit der Tabelle verknüpft und bildet ihren zugänglichen Namen (WCAG 1.3.1).
-- **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich hat einen zugänglichen Namen (z.B. den Tabellentitel) (WCAG 4.1.2).
+- **[verbindlich]** Falls die Tabelle scrollt: Der scrollbare Bereich hat einen zugänglichen Namen (z.B. den Tabellentitel; ohne Titel eine kurze Angabe zum Inhalt) (WCAG 4.1.2).
 - **[verbindlich]** Falls die Tabelle scrollt: Der Fokus-Indikator auf dem scrollbaren Bereich ist sichtbar (WCAG 2.4.7) und hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA, falls die Tabelle scrollt: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Bereich und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Falls die Tabelle scrollt: Erhält der scrollbare Bereich den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Kontraste: Text mindestens 4,5:1 gegen seine Fläche — auch auf Zebrastreifen und farbiger Kopfzeile (WCAG 1.4.3).
-- **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Die Bedeutung einer Zelle ergibt sich aus Text bzw. Überschriften, nicht allein aus Farbe (WCAG 1.4.1).
-- **[verbindlich]** Bei 200 % Textvergrößerung bleiben alle Zellen vollständig lesbar; Text wird nicht abgeschnitten (WCAG 1.4.4).
-- **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
 
 ## Datenbedarf
 
@@ -71,6 +67,6 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 **Übersetzbare Texte:** Name des Scrollbereichs (z.B. „Tabelle: … — seitlich scrollbar").
 
-**Typografie-Rollen:** Tabellentitel, Spalten- und Zeilenüberschriften, Zellen.
+**Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): Tabellentitel, Spalten- und Zeilenüberschriften, Zellen.
 
 **Abstands- und Größenrollen:** Innenabstand der Zellen, Mindestbreite einer Spalte, Abstand Tabellentitel–Tabelle, Linienstärke.

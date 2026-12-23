@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Textfeld mehrzeilig
 description: Mehrzeiliges Formularfeld zur freien Texteingabe (Textarea) — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, textarea, textfeld, mehrzeilig, formular, interaktion, baseframework]
-timestamp: 2026-12-14T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/textarea.md` bzw. `design-wiki/komponenten/textarea.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -28,7 +28,7 @@ Zweck: Erfassung eines längeren, frei formulierten Texts.
 |---|---|---|---|
 | `Value` | VARIANT | `[verbindlich]` | `Empty` / `Filled` |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` |
-| `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand. |
+| `Invalid` | VARIANT | `[optional]` | `true` / `false` — Fehlerzustand. |
 | `Required` | BOOLEAN | `[optional]` | Pflichtfeld, sichtbar und nicht nur farblich gekennzeichnet (siehe Barrierefreiheit). |
 | `Label` | TEXT | `[verbindlich]` | Sichtbare Bezeichnung. |
 | `Placeholder` | TEXT | `[optional]` | Text im leeren Feld. |
@@ -39,31 +39,23 @@ Zweck: Erfassung eines längeren, frei formulierten Texts.
 - **[verbindlich]** Klick/Tap auf Feld oder Label setzt den Fokus ins Feld. Tab erreicht und verlässt das Feld; Tippen, Löschen, Markieren und Einfügen funktionieren wie im System üblich (WCAG 2.1.1, 2.1.2).
 - **[verbindlich]** Enter erzeugt einen Zeilenumbruch und sendet nicht ab; die Eingabe löst keinen Kontextwechsel aus (WCAG 3.2.2).
 - **[verbindlich]** Der Text bricht innerhalb der Feldbreite um. Langer Text bleibt vollständig erreichbar (Scrollen im Feld oder Mitwachsen) und wird nicht abgeschnitten.
-- **[verbindlich]** Falls eine maximale Länge gilt: Sie ist vorher erkennbar (z.B. im Hilfetext).
+- **[verbindlich]** Falls eine maximale Länge gilt: Sie ist vorher erkennbar (z.B. im Hilfetext). Längerer Text wird nicht abgeschnitten, sondern bleibt erhalten und löst einen Fehler mit der aktuellen Länge aus, weil eingefügter Text sonst unbemerkt verloren geht.
 - **[verbindlich]** Die Höhe ist durch Ziehen veränderbar oder wächst mit dem Inhalt; eine feste Höhe ohne eine dieser Möglichkeiten gibt es nicht — so bleibt längerer Text überblickbar.
-- **[offen]** Ob ziehbar oder mitwachsend — Empfehlung: vertikal ziehbar, weil alle drei Beispielprojekte es so umsetzen und Nutzer die Höhe so selbst bestimmen.
+- **[offen]** Ob ziehbar oder mitwachsend — Empfehlung: vertikal ziehbar, weil Nutzer die Höhe so selbst bestimmen (Praxis: 3 von 3 Beispielprojekten).
 - **[verbindlich]** Ist die Höhe ziehbar, ist Ziehen nie der einzige Weg zum ganzen Text — Scrollen im Feld bleibt möglich, weil Nutzer, die nicht ziehen können, sonst nicht den ganzen Text sehen.
-- **[offen]** Falls ein Fehlerzustand eingesetzt wird: Wann er verschwindet — Empfehlung: sobald die Ursache behoben ist, nicht erst beim erneuten Absenden, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
+- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Er verschwindet, sobald die Ursache behoben ist, nicht erst beim erneuten Absenden, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
 - **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Die Eingabe bleibt erhalten, weil Nutzer sie sonst neu eingeben müssen.
-- **[offen]** Zeitpunkt der Prüfung — Empfehlung: beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden, nicht bei jedem Tastendruck, weil Fehler so früh auffallen, ohne während des Tippens zu stören.
+- **[verbindlich]** Falls ein Fehlerzustand eingesetzt wird: Geprüft wird beim Verlassen des Felds (nur wenn es bearbeitet wurde) und erneut beim Absenden, nicht bei jedem Tastendruck, weil Fehler so früh auffallen, ohne während des Tippens zu stören. Während des Tippens wird nur geprüft, ob ein angezeigter Fehler behoben ist; neue Fehler erscheinen erst beim Verlassen, weil sie sonst mitten im Tippen auftauchen.
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Das Label ist programmatisch mit dem Feld verknüpft und bildet seinen zugänglichen Namen (WCAG 1.3.1, 2.5.3). Der Platzhalter ersetzt das Label nicht.
 - **[verbindlich]** Das Label beschreibt, was einzugeben ist (WCAG 2.4.6).
 - **[verbindlich]** Falls eingesetzt: Fehler und Pflicht werden in Text benannt, sind für assistive Technologien erkennbar und mit dem Feld verknüpft; die Meldung sagt, was zu tun ist (WCAG 1.4.1, 3.3.1, 3.3.2, 3.3.3, 4.1.3).
 - **[verbindlich]** Falls eingesetzt: Der Hilfetext ist programmatisch mit dem Feld verknüpft und wird beim Fokus vorgelesen (WCAG 1.3.1).
-- **[verbindlich]** Bedienbare Fläche mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
-- **[offen]** AAA: mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
 - **[verbindlich]** Kontraste: Feldrahmen mindestens 3:1 (WCAG 1.4.11); Texte mindestens 4,5:1 (WCAG 1.4.3).
-- **[offen]** AAA: Texte mindestens 7:1 (WCAG 1.4.6).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
-- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Feld und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Erhält das Feld den Fokus, ist es nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
-- **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleibt alles vollständig lesbar (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 ## Datenbedarf
 
@@ -75,7 +67,7 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup (Achsenregel, sieh
 
 **Übersetzbare Texte:** Pflicht-Kennzeichnung (z.B. „Pflichtfeld"), Fehlermeldungen, Platzhalter.
 
-**Typografie-Rollen:** Label, Eingabe und Platzhalter, Hilfetext und Fehlermeldung.
+**Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): Label, Eingabe und Platzhalter, Hilfetext und Fehlermeldung.
 
 **Abstands- und Größenrollen:** Starthöhe und Innenabstand Feld, Abstand Label–Feld–Hilfetext, Rahmenstärke.
 

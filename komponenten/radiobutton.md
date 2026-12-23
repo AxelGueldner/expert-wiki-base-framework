@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Radiobutton
 description: Formularelement zur Auswahl genau einer Option aus einer Gruppe sich gegenseitig ausschließender Optionen — markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, radiobutton, formular, interaktion, baseframework]
-timestamp: 2026-12-14T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/radiobutton.md` bzw. `design-wiki/komponenten/radiobutton.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -41,7 +41,7 @@ Zweck: Entscheidung für genau eine von mehreren, gleichzeitig sichtbaren Option
 | `Group label` | TEXT | `[verbindlich]` | Gruppenbezeichnung. |
 | `Help text` | TEXT | `[optional]` | Hilfetext zur Gruppe. |
 | `Required` | BOOLEAN | `[optional]` | Eine Auswahl ist erforderlich. Kennzeichnung der Pflicht ist sichtbar und nicht nur farblich (siehe Barrierefreiheit). |
-| `Invalid` | BOOLEAN | `[optional]` | Fehlerzustand der Gruppe (z.B. Pflichtauswahl fehlt). Fehler betreffen immer die Gruppe, nie eine einzelne Option. |
+| `Invalid` | VARIANT | `[optional]` | `true` / `false` — Fehlerzustand der Gruppe (z.B. Pflichtauswahl fehlt). Fehler betreffen immer die Gruppe, nie eine einzelne Option. |
 
 ## Interaktionsmodell
 
@@ -52,33 +52,25 @@ Zweck: Entscheidung für genau eine von mehreren, gleichzeitig sichtbaren Option
 - **[verbindlich]** Der Zustandswechsel ist sofort sichtbar; der Auswahlpunkt wechselt synchron zum `State`.
 - **[offen]** Vorauswahl beim Laden (eine Option vorausgewählt vs. keine) — Empfehlung: keine Vorauswahl bei Angaben mit Folgen für die Person, weil eine Vorauswahl zwar einen Schritt erspart, aber zu unbemerkt falschen Angaben führen kann.
 - **[verbindlich]** Falls eine Option zusätzlich etwas kostet: Sie ist beim Laden nie vorausgewählt; die Person wählt sie selbst aus (EU-Verbraucherrechte-Richtlinie 2011/83/EU, Art. 22).
-- **[offen]** Falls Pflicht und Fehlerzustand eingesetzt werden: Zeitpunkt der Prüfung — Empfehlung: beim Absenden, weil eine Fehlermeldung sonst schon erscheint, wenn man mit der Tastatur nur an der Gruppe vorbeigeht.
-- **[offen]** Falls Pflicht und Fehlerzustand eingesetzt werden: Wann der Fehler verschwindet — Empfehlung: sobald in der Pflichtgruppe eine Option gewählt ist, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
+- **[verbindlich]** Falls Pflicht und Fehlerzustand eingesetzt werden: Geprüft wird beim Absenden, weil eine Fehlermeldung sonst schon erscheint, wenn man mit der Tastatur nur an der Gruppe vorbeigeht.
+- **[verbindlich]** Falls Pflicht und Fehlerzustand eingesetzt werden: Der Fehler verschwindet, sobald in der Pflichtgruppe eine Option gewählt ist, weil Nutzer so sofort sehen, dass die Angabe jetzt stimmt.
 - **[offen]** Übergang zwischen den Zuständen — Empfehlung: ohne oder nur sehr kurze Animation, weil Nutzer sofort sehen wollen, dass ihre Auswahl übernommen wurde.
-- **[offen]** AAA: Falls animiert, entfällt die Animation bei der Systemeinstellung „Bewegung reduzieren" (WCAG 2.3.3).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Jedes Label ist programmatisch mit seiner Option verknüpft und bildet ihren zugänglichen Namen; der sichtbare Labeltext ist darin enthalten (WCAG 2.5.3).
 - **[verbindlich]** Jedes Label beschreibt seine Option; die Gruppenbezeichnung beschreibt, worum es in der Gruppe geht (WCAG 2.4.6).
 - **[verbindlich]** Die Optionen sind für assistive Technologien als zusammengehörige Gruppe erkennbar, mit der Gruppenbezeichnung als Name (WCAG 1.3.1); Position und Anzahl („2 von 4") sind ermittelbar, weil man so hört, wie viele Optionen es gibt.
 - **[verbindlich]** Der Zustand (`Unselected` / `Selected`) jeder Option ist für assistive Technologien erkennbar und bleibt synchron zum sichtbaren `State` (WCAG 4.1.2).
 - **[verbindlich]** Falls eingesetzt, ist der Fehlerzustand (`Invalid`) der Gruppe für assistive Technologien erkennbar und bleibt synchron zum sichtbaren Fehlerzustand (WCAG 3.3.1).
-- **[verbindlich]** Falls eingesetzt: Erscheint eine Fehlermeldung, wird sie assistiven Technologien mitgeteilt, ohne dass der Fokus dafür verschoben wird (WCAG 4.1.3).
+- **[verbindlich]** Falls eingesetzt: Erscheint eine Fehlermeldung, wird sie assistiven Technologien mitgeteilt, ohne dass der Fokus dafür verschoben wird (WCAG 4.1.3); beim Absenden gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md).
 - **[verbindlich]** Falls eingesetzt, sind Hilfetext und Fehlermeldung programmatisch mit der Gruppe verknüpft und werden beim Fokus vorgelesen (WCAG 1.3.1).
 - **[verbindlich]** Falls eingesetzt, werden Fehler und Pflicht **in Text** benannt, nie nur über Farbe (WCAG 1.4.1, 3.3.1, 3.3.2). Die Fehlermeldung sagt, was zu tun ist (WCAG 3.3.3).
 - **[verbindlich]** Die bedienbare Fläche je Option (Auswahlpunkt und Label zusammen) misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8); der sichtbare Auswahlpunkt darf kleiner sein.
-- **[offen]** AAA: bedienbare Fläche mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
-- **[verbindlich]** Kontraste: Rahmen des Auswahlpunkts und Auswahlmarkierung mindestens 3:1 gegen die angrenzende Fläche (WCAG 1.4.11); Label, Hilfetext und Fehlermeldung mindestens 4,5:1 (WCAG 1.4.3). Der gewählte Zustand ist nicht allein an einer Farbänderung erkennbar, sondern an der Form (gefüllter innerer Punkt).
-- **[offen]** AAA: Label, Hilfetext und Fehlermeldung mindestens 7:1 (WCAG 1.4.6).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
-- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Steuerelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Erhält eine Option den Fokus, ist sie nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
+- **[verbindlich]** Kontraste: Rahmen des Auswahlpunkts und Auswahlmarkierung mindestens 3:1 gegen die angrenzende Fläche, falls der Punkt gestaltet ist (WCAG 1.4.11; der unveränderte Punkt des Browsers ist ausgenommen); Label, Hilfetext und Fehlermeldung mindestens 4,5:1 (WCAG 1.4.3). Der gewählte Zustand ist nicht allein an einer Farbänderung erkennbar, sondern an der Form (gefüllter innerer Punkt).
 - **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt das Label vollständig lesbar und umbricht neben dem Auswahlpunkt, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
-- **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
 
 ## Datenbedarf
 
@@ -95,17 +87,11 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 - Label (Kurztext, darf umbrechen)
 - Wert, der beim Absenden übermittelt wird (nicht sichtbar)
 
-**Farbrollen** (aus `color/map` der Marke zu konkretisieren):
-- Fläche Auswahlpunkt `Unselected` / `Selected` (falls abweichend)
-- Rahmen Auswahlpunkt `Unselected` / `Selected`
-- Auswahlmarkierung (innerer Punkt)
-- Textfarbe Label, Hilfetext, Gruppenbezeichnung
-- Fokus-Indikator
-- Fehlerzustand (falls eingesetzt): Rahmen und Fehlertext — Zustandsfarbe nach Token-Namensstandard §2.1 („Funktions- und Zustandsfarben", `color/map/state/…`)
+**Farbrollen** (aus `color/map` der Marke): Fläche und Rahmen des Auswahlpunkts (`Unselected`, `Selected`, falls abweichend), innerer Punkt, Text von Label, Hilfetext und Gruppenbezeichnung, Fokus-Indikator, Fehlerzustand (`color/map/state/…`) (falls eingesetzt).
 
 **Übersetzbare Texte:** Pflicht-Kennzeichnung (z.B. „Pflichtfeld"), Fehlermeldungen.
 
-**Typografie-Rollen:**
+**Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)):
 - Label (Fließtext-Rolle der Marke)
 - Hilfetext und Fehlermeldung (kleinere Fließtext-Rolle)
 - Gruppenbezeichnung (Rolle hängt von der Einbettung im Formular ab — keine pauschale Vorgabe)

@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Mediengalerie
 description: Sammlung von Bildern (optional auch Videos) zu einem Thema, als Slider, optional als Raster; jedes Medium öffnet sich in der Großansicht (Lightbox). Markenneutrale BaseFramework-Baseline.
 tags: [komponente, mediengalerie, galerie, bild, video, slider, lightbox, barrierefreiheit, baseframework]
-timestamp: 2026-12-14T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/mediengalerie.md` bzw. `design-wiki/komponenten/mediengalerie.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -55,8 +55,8 @@ Zweck: viele Eindrücke zu einem Thema zeigen, ohne die Seite zu verlängern.
 | `Layout` | VARIANT | `[verbindlich]` | Slider (`[verbindlich]`) / Raster (`[optional]`) — Slider ist Standard. |
 | `Caption` | BOOLEAN | `[optional]` | Bildunterschrift anzeigen (wie [Bild](bild.md)). |
 | `Caption text` | TEXT | `[optional]` | Text der Bildunterschrift. |
-| `Copyright` | VARIANT | `[optional]` | Je Medium einzeln einstellbar; ob die Galerie Urheberangaben überhaupt zeigt, gilt für das ganze Modul (siehe oben) — Urheberangabe: `Aus` (keine) / `Zu` (nur ©-Zeichen) / `Offen` (©-Zeichen mit Text) — wie `AI label`. Den Text ändert der Designer direkt in der Ebene. |
-| `AI label` | VARIANT | `[verbindlich]` | Je Medium einzeln — KI-Kennzeichnung `Aus` / `Zu` / `Offen` (siehe [Bild](bild.md)). |
+| `Copyright` | VARIANT | `[optional]` | Je Medium einzeln einstellbar; ob die Galerie Urheberangaben überhaupt zeigt, gilt für das ganze Modul (siehe oben) — Urheberangabe: `Off` (keine) / `Closed` (nur ©-Zeichen) / `Open` (©-Zeichen mit Text) — wie `AI label`. Den Text ändert der Designer direkt in der Ebene. |
+| `AI label` | VARIANT | `[verbindlich]` | Je Medium einzeln — KI-Kennzeichnung `Off` / `Closed` / `Open` (siehe [Bild](bild.md)). |
 | `Zoom icon` | BOOLEAN | `[offen]` | Vergrößern-Symbol auf den Medien anzeigen — Empfehlung: an (immer sichtbar); das Aussehen legt das Projekt fest. Die Großansicht öffnet sich auch ohne Symbol. |
 
 Positionsanzeige und Steuerung sind die des [Sliders](slider.md).
@@ -70,17 +70,13 @@ Positionsanzeige und Steuerung sind die des [Sliders](slider.md).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Die Galerie hat einen Namen (z.B. eine Überschrift darüber oder „Bilder: Rundgang durch die Altstadt"); in der Darstellung als Slider mit mehreren Medien ist sie als Bereich zum Blättern erkennbar (nach dem [Slider](slider.md)) (WCAG 1.3.1, 4.1.2).
 - **[verbindlich]** Der Name des Bedienelements nennt das Medium und dass sich die Großansicht öffnet (z.B. „Großansicht: Burgruine im Abendlicht") — ein leeres Bedienelement oder nur ein Symbol reicht nicht; die Texte sind übersetzbar (WCAG 2.4.4, 4.1.2).
 - **[verbindlich]** Videos sind als Video erkennbar, nicht nur an einem Abspiel-Symbol (z.B. im Namen: „Video: Rundflug über den See") (WCAG 1.1.1).
 - **[verbindlich]** Urheberangaben sind für alle erreichbar, nicht nur als Tooltip beim Darüberfahren (siehe [Bild](bild.md); WCAG 1.3.1, 2.1.1).
-- **[verbindlich]** Die Bedienelemente zur Großansicht messen mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8), Symbole darauf (z.B. Vergrößern, Abspielen) haben mindestens 3:1 Kontrast gegen das Bild dahinter (WCAG 1.4.11).
-- **[offen]** AAA: Bedienelemente mindestens 44 × 44 CSS-Pixel (WCAG 2.5.5).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar, hat mindestens 3:1 Kontrast gegen die angrenzenden Farben und ist nicht vollständig verdeckt (WCAG 2.4.7, 1.4.11, 2.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Bedienelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleiben Bildunterschriften und Namen vollständig lesbar (WCAG 1.4.4, 1.4.10, 1.4.12).
+- **[verbindlich]** Symbole auf den Bedienelementen zur Großansicht (z.B. Vergrößern, Abspielen) haben mindestens 3:1 Kontrast gegen das Bild dahinter (WCAG 1.4.11).
 
 ## Datenbedarf
 

@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Fußbereich
 description: Bereich am Ende jeder Seite mit Links zu Impressum und Datenschutz, optional Kontakt, Social Media, Newsletter, Logos und Copyright. Markenneutrale BaseFramework-Baseline.
 tags: [komponente, fussbereich, footer, impressum, datenschutz, navigation, barrierefreiheit, baseframework]
-timestamp: 2026-12-16T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/fussbereich.md` bzw. `design-wiki/komponenten/fussbereich.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -34,7 +34,7 @@ timestamp: 2026-12-16T00:00:00Z
 
 **[verbindlich]** Fehlt ein Teil, entfällt er samt Überschrift, statt eine leere Fläche zu zeigen.
 
-**[offen]** Anordnung — Empfehlung: Auf breiten Bildschirmen stehen die Teile nebeneinander, auf schmalen untereinander und alle aufgeklappt, weil Impressum und Datenschutz so ohne Suchen zu finden sind. Kontakt weit vorn, Logos und Copyright zuletzt, weil alle drei Beispielprojekte es so machen und der Nutzen für Besucher so vor den Formalien steht.
+**[offen]** Anordnung — Empfehlung: Auf breiten Bildschirmen stehen die Teile nebeneinander, auf schmalen untereinander und alle aufgeklappt, weil Impressum und Datenschutz so ohne Suchen zu finden sind. Kontakt weit vorn, Logos und Copyright zuletzt, weil der Nutzen für Besucher so vor den Formalien steht (Praxis: 3 von 3 Beispielprojekten).
 
 **[offen]** Überschriften über den Teilen — Empfehlung: eine kurze Überschrift je Linkgruppe, sobald es mehrere gibt (z.B. „Service", „Rechtliches"), weil man eine lange Linkliste sonst ganz durchlesen muss.
 
@@ -51,7 +51,7 @@ Zweck: Pflichtangaben, Kontakt und Service sind von jeder Seite aus an derselben
 | `Social` | BOOLEAN | `[optional]` | Social-Media-Links anzeigen. |
 | `Newsletter` | BOOLEAN | `[optional]` | Newsletter anzeigen. |
 | `Logos` | BOOLEAN | `[optional]` | Logos anzeigen. |
-| `Copyright` | BOOLEAN | `[optional]` | Copyright-Zeile anzeigen. |
+| `Copyright line` | BOOLEAN | `[optional]` | Copyright-Zeile anzeigen. |
 | `Copyright text` | TEXT | `[optional]` | Text der Copyright-Zeile. |
 
 Die Linkgruppe mit Impressum und Datenschutz hat keine Property zum Ausblenden, weil sie Pflicht ist.
@@ -65,19 +65,15 @@ Die Linkgruppe mit Impressum und Datenschutz hat keine Property zum Ausblenden, 
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Der Fußbereich ist für assistive Technologien als Fußbereich der Seite erkennbar (WCAG 1.3.1), genau einmal pro Seite, und ist das Ziel des [Skiplinks](skiplinks.md) „Zum Fußbereich".
 - **[verbindlich]** Links einer Gruppe sind als Liste erkennbar, sichtbare Überschriften als Überschriften (WCAG 1.3.1).
 - **[verbindlich]** Falls Linkgruppen für assistive Technologien als Navigation erkennbar sind: Jede hat einen eigenen Namen (z.B. „Service", „Social Media"), weil sie sonst in der Übersicht des Screenreaders nicht zu unterscheiden sind.
 - **[verbindlich]** Links, die nur aus einem Symbol oder Logo bestehen, haben einen zugänglichen Namen, der das Ziel nennt (z.B. „Instagram") (WCAG 1.1.1, 2.4.4). Logos ohne Link haben den Namen der Organisation als Alternativtext (WCAG 1.1.1).
 - **[verbindlich]** Links in einem Fließtext sind nicht nur an der Farbe erkennbar (WCAG 1.4.1).
-- **[verbindlich]** Links und Knöpfe messen mindestens **24 × 24 CSS-Pixel** oder haben entsprechend Abstand zueinander; ausgenommen sind Links im Fließtext (WCAG 2.5.8).
-- **[offen]** AAA: Links und Knöpfe mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
-- **[verbindlich]** Kontraste gegen die Fläche des Fußbereichs: Text mindestens 4,5:1, großer Text (siehe Typografie-Rollen) mindestens 3:1 (WCAG 1.4.3); Symbole, die allein ein Link sind, mindestens 3:1 (WCAG 1.4.11). Logos sind ausgenommen.
-- **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6).
+- **[verbindlich]** Kontraste gegen die Fläche des Fußbereichs: Text mindestens 4,5:1, großer Text (siehe Standard) mindestens 3:1 (WCAG 1.4.3); Symbole, die allein ein Link sind, mindestens 3:1 (WCAG 1.4.11). Logos sind ausgenommen.
 - **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7) und hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11), auch wenn der Fußbereich eine andere Fläche hat als die Seite. Stehende Elemente (z.B. eine Leiste am unteren Rand) verdecken das fokussierte Element nicht ganz (WCAG 2.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Bedienelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen wird nichts abgeschnitten oder überdeckt, und die Seite scrollt nicht seitlich; lange Wörter und E-Mail-Adressen brechen um (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 ## Datenbedarf

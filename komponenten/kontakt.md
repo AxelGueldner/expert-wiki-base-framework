@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Kontakt
 description: Kontaktangaben einer Person, Stelle oder eines Orts (Name, Telefon, E-Mail, Website) mit direkt nutzbaren Kontaktwegen. Markenneutrale BaseFramework-Baseline.
 tags: [komponente, kontakt, ansprechpartner, adresse, barrierefreiheit, baseframework]
-timestamp: 2026-12-15T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/kontakt.md` bzw. `design-wiki/komponenten/kontakt.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -75,31 +75,22 @@ Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie h�
 - **[verbindlich]** Der Kontakt als Ganzes ist nicht klickbar, weil er mehrere gleichwertige Ziele hat.
 - **[verbindlich]** Alle sichtbaren Angaben lassen sich als Text markieren und kopieren, weil nicht jedes Gerät anrufen oder E-Mails schreiben kann.
 - **[verbindlich]** Falls `Route` oder `Social` eingesetzt wird: Es sind einfache Links. Inhalte des fremden Dienstes (z.B. Karte, Beitrag, Zähler) lädt das Modul nicht, weil dafür eine Einwilligung nötig sein kann.
-- **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
 
 Neues Fenster oder fremde Seite (Website, Route, Social Media): siehe [Link](link.md).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Der Name ist für assistive Technologien als Überschrift erkennbar. Ihre Stufe richtet sich nach der Gliederung der Seite (eine Stufe unter der Überschrift des umgebenden Bereichs), unabhängig von ihrer Optik (WCAG 1.3.1; siehe [Typografie-Rollen](../standards/typografie.md)).
 - **[verbindlich]** Die Art jedes Kontaktwegs ist auch ohne Symbol erkennbar: Assistive Technologien nennen sie zusammen mit der Angabe (z.B. „Telefon: 01234 567890") (WCAG 1.1.1, 2.4.4).
-- **[verbindlich]** Der zugängliche Name eines Kontaktwegs enthält den sichtbaren Text unverändert (WCAG 2.5.3).
 - **[verbindlich]** Falls der sichtbare Text nur die Art nennt (z.B. „E-Mail") und mehrere Kontakte auf der Seite stehen: Der zugängliche Name nennt auch, zu wem er gehört (z.B. „E-Mail an Maria Muster") (WCAG 2.4.4).
 - **[verbindlich]** Falls ein Social-Media-Link nur aus einem Symbol besteht: Er hat einen zugänglichen Namen mit dem Dienst (z.B. „Instagram") (WCAG 1.1.1, 4.1.2), und das Symbol hat mindestens 3:1 Kontrast (WCAG 1.4.11).
 - **[verbindlich]** Falls Telefonnummer oder E-Mail-Adresse sichtbar sind: Sie stehen als Text da, nie als Bild — auch nicht als Schutz vor Spam (WCAG 1.4.5).
 - **[verbindlich]** Falls derselbe Kontakt als Hilfe auf mehreren Seiten steht: Er steht auf allen an derselben Stelle in der Reihenfolge des Inhalts (WCAG 3.2.6).
 - **[offen]** Zwei Telefonnummern — Empfehlung: Jede hat eine eigene Bezeichnung als Text (z.B. „Mobil", „Zentrale"), weil sonst niemand erkennt, welche Nummer wofür ist.
 - **[verbindlich]** Der Alternativtext des Bilds wiederholt den Namen nicht, weil er direkt daneben steht; sonst gilt [Bild](bild.md).
-- **[verbindlich]** Jeder Kontaktweg misst mindestens **24 × 24 CSS-Pixel** oder hat entsprechend Abstand zum nächsten (WCAG 2.5.8).
-- **[offen]** AAA: Kontaktwege messen mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
-- **[verbindlich]** Kontraste: alle Texte mindestens 4,5:1 gegen ihre Fläche, großer Text (siehe Typografie-Rollen) mindestens 3:1 (WCAG 1.4.3).
-- **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
-- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Kontaktweg und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Erhält ein Kontaktweg den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
+- **[verbindlich]** Kontraste: alle Texte mindestens 4,5:1 gegen ihre Fläche, großer Text (siehe Standard) mindestens 3:1 (WCAG 1.4.3).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleibt alles vollständig lesbar; lange E-Mail- und Web-Adressen brechen um, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 ## Datenbedarf

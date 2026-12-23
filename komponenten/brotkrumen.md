@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Brotkrumen
 description: Weg von der Startseite bis zur aktuellen Seite als Folge von Links — markenneutrale BaseFramework-Baseline.
 tags: [komponente, brotkrumen, breadcrumb, navigation, baseframework]
-timestamp: 2026-12-14T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/brotkrumen.md` bzw. `design-wiki/komponenten/brotkrumen.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -33,7 +33,7 @@ Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen
 | Property | Typ | Status | Beschreibung |
 |---|---|---|---|
 | `Text` | TEXT | `[verbindlich]` | Name der Seite. |
-| `Current` | BOOLEAN | `[verbindlich]` | Eintrag ist die aktuelle Seite (immer der letzte). |
+| `Current` | VARIANT | `[verbindlich]` | `true` / `false` — Eintrag ist die aktuelle Seite (immer der letzte). |
 | `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` — für jeden Link, auch die aktuelle Seite, falls sie ein Link ist. |
 
 ## Interaktionsmodell
@@ -43,23 +43,14 @@ Zweck: zeigen, wo die Seite in der Struktur der Website liegt, und den schnellen
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Die Brotkrumen sind für assistive Technologien als benannter Navigationsbereich erkennbar; die Reihenfolge der Einträge bleibt erhalten (WCAG 1.3.1).
 - **[verbindlich]** Die aktuelle Seite ist für assistive Technologien als aktuelle Seite erkennbar (WCAG 1.3.1).
 - **[verbindlich]** Trennzeichen — auch als Icon — sind reine Gestaltung und werden von assistiven Technologien nicht vorgelesen (WCAG 1.1.1).
 - **[verbindlich]** Jeder Link hat einen verständlichen Namen — den Namen der Zielseite (WCAG 2.4.4).
-- **[verbindlich]** Der Fokus-Indikator auf einem Link ist sichtbar (WCAG 2.4.7).
-- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Link und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Erhält ein Link den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
 - **[verbindlich]** Kontraste: Text der Links und der aktuellen Seite mindestens 4,5:1 gegen seine Fläche (WCAG 1.4.3).
-- **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
 - **[verbindlich]** Links und aktuelle Seite unterscheiden sich nicht allein über die Farbe (WCAG 1.4.1).
-- **[verbindlich]** Zielgröße: Jeder Link ist mindestens 24 × 24 CSS-Pixel groß oder hat so viel Abstand, dass ein Kreis mit 24 CSS-Pixel Durchmesser auf seiner Mitte weder einen anderen Link noch den Kreis eines anderen kleinen Links überschneidet (WCAG 2.5.8).
-- **[offen]** AAA: Zielgröße mindestens 44 × 44 CSS-Pixel (WCAG 2.5.5).
-- **[verbindlich]** Bei 200 % Textvergrößerung bleiben alle Einträge vollständig lesbar; Text wird nicht abgeschnitten (WCAG 1.4.4).
-- **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
 
 Die Brotkrumen erfüllen selbst die AAA-Anforderung, dass die Position innerhalb der Website erkennbar ist (WCAG 2.4.8).
 
@@ -69,10 +60,10 @@ Die Brotkrumen erfüllen selbst die AAA-Anforderung, dass die Position innerhalb
 
 **Pro Eintrag:** Name der Seite, Ziel (Link) — bei der aktuellen Seite nur, falls sie als Link erscheint.
 
-**Farbrollen** (aus `color/map` der Marke): Text der Links, Text der aktuellen Seite, Trennzeichen bzw. Trenn-Icon, Fokus-Indikator.
+**Farbrollen** (aus `color/map` der Marke): Text der Links, Text der aktuellen Seite, Trennzeichen bzw. Trenn-Symbol, Fokus-Indikator.
 
 **Übersetzbare Texte:** Name des Navigationsbereichs (z.B. „Sie sind hier"), Hinweis auf die aktuelle Seite für Screenreader.
 
-**Typografie-Rollen:** Einträge (Links und aktuelle Seite).
+**Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): Einträge (Links und aktuelle Seite).
 
 **Abstands- und Größenrollen:** Abstand zwischen Eintrag und Trennzeichen, Zeilenabstand beim Umbruch, Größe des Trennzeichens.

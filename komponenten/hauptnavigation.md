@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Hauptnavigation
 description: Einträge zu den wichtigsten Bereichen der Website, bei Bedarf mit Unterpunkten in weiteren Ebenen. Markenneutrale BaseFramework-Baseline.
 tags: [komponente, hauptnavigation, navigation, menü, untermenü, barrierefreiheit, baseframework]
-timestamp: 2026-12-16T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/hauptnavigation.md` bzw. `design-wiki/komponenten/hauptnavigation.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -42,7 +42,8 @@ Zweck: Besucher sehen, was es auf der Website gibt, und kommen schnell in den pa
 |---|---|---|---|
 | `Type` | VARIANT | `[verbindlich]` | `Link` (führt zu einer Seite) / `Submenu` (öffnet Unterpunkte). |
 | `Text` | TEXT | `[verbindlich]` | Beschriftung des Eintrags. |
-| `Current` | BOOLEAN | `[offen]` | Eintrag als aktuelle Seite hervorheben — Empfehlung: an (siehe Aufbau). |
+| `Current` | VARIANT | `[offen]` | `true` / `false` — Eintrag als aktuelle Seite hervorheben. Empfehlung: `true` (siehe Aufbau). |
+| `Interaction` | VARIANT | `[verbindlich]` | `Default` / `Focus` |
 
 ### Hauptnavigation-Property
 
@@ -57,6 +58,7 @@ Zweck: Besucher sehen, was es auf der Website gibt, und kommen schnell in den pa
 - **[verbindlich]** Links verhalten sich nach [Link](link.md), Knöpfe nach [Button](button.md), mit zwei Abweichungen: Der Zurück-Knopf darf nur aus einem Symbol bestehen (zugänglicher Name siehe Barrierefreiheit), und für die Tabulatortaste gilt bei den Einträgen die Regel unten (ein Tab-Halt, Pfeiltasten zwischen den Einträgen), nicht ein Tab-Halt je Eintrag.
 - **[verbindlich]** Ein Untermenü öffnet sich per Klick/Tap, Enter und Leertaste (WCAG 2.1.1). Darüberfahren oder der Fokus allein öffnen nichts, weil sich sonst ungewollt etwas öffnet und es Darüberfahren auf Touch-Geräten nicht gibt.
 - **[verbindlich]** Falls das Untermenü unter sichtbaren Einträgen aufklappt: Ein Klick/Tap auf denselben Knopf schließt es wieder. Für Klick daneben, nur einen offenen Bereich und Scrollen gelten die Regeln für offene Bereiche im [Kopfbereich](kopfbereich.md).
+- **[verbindlich]** Das Menü verdeckt die Seite, wenn vom Inhalt der Seite nichts mehr bedienbar sichtbar ist (z.B. auf schmalen Bildschirmen); dann gilt es als Bereich, der die Seite sperrt (siehe Standard [Barrierefreiheit](../standards/barrierefreiheit.md)), weil Nutzer sonst in verdeckten Inhalten landen.
 - **[verbindlich]** Falls das geöffnete Menü die Seite verdeckt: Ein Klick/Tap auf die freie Fläche neben oder unter den Einträgen schließt es, weil Nutzer das wie beim Klick neben einen offenen Bereich erwarten. Der Klick zählt nur, wenn er auf der freien Fläche beginnt und endet. Scrollen und ein Klick zwischen zwei Einträge schließen es nicht.
 - **[verbindlich]** Falls eine Ebene die vorige ersetzt: Der Fokus springt beim Öffnen in die neue Ebene und beim Zurückgehen auf den Eintrag, der sie geöffnet hat (WCAG 2.4.3).
 - **[verbindlich]** Die Tabulatortaste führt auf genau einen der Einträge, beim ersten Mal auf den ersten, und danach wieder hinaus, weil man so mit einem Tastendruck an allen Einträgen vorbeikommt.
@@ -68,24 +70,19 @@ Zweck: Besucher sehen, was es auf der Website gibt, und kommen schnell in den pa
 - **[optional]** Ein Buchstabe springt zum nächsten Eintrag, der damit beginnt.
 - **[verbindlich]** Weitere Links gehören nicht zu den Einträgen (keine Pfeiltasten) und sind einzeln mit der Tabulatortaste erreichbar.
 - **[verbindlich]** Falls das geöffnete Menü die Seite verdeckt: Die Tabulatortaste erreicht die Einträge, die weiteren Links, den Schließen-Knopf und alles, was im Kopfbereich bedienbar sichtbar bleibt, und beginnt danach wieder vorn. Die Seite dahinter ist nicht erreichbar (WCAG 2.4.3, 2.4.11).
-- **[verbindlich]** Falls das Menü oder Untermenü nur einen Teil der Seite verdeckt: Verlässt man es mit der Tabulatortaste (weitere Links darin gehören dazu), schließt es sich, damit es das nächste Element nicht verdeckt (WCAG 2.4.11).
+- **[verbindlich]** Falls das Menü oder Untermenü nur einen Teil der Seite verdeckt: Verlässt man es mit der Tabulatortaste (weitere Links darin gehören dazu), schließt es sich, weil es sonst das nächste Element verdeckt (WCAG 2.4.11).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
+- **[verbindlich]** Die Hauptnavigation wird als Menüleiste mit Menüs und Menüeinträgen gebaut, nach dem W3C-Beispiel „[Navigation Menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/examples/menubar-navigation/)": Zurück-Knopf, Link zur Übersichtsseite und Unterpunkte sind Menüeinträge ihrer Ebene. Diese Bauweise gilt in allen Projekten, weil Nutzer die Bedienung so überall gleich wiedererkennen. Sie ist die einzige Ausnahme von der Achsenregel.
 - **[verbindlich]** Die Einträge sind für assistive Technologien als Einträge einer Navigation erkennbar; Zurück-Knopf und Link zur Übersichtsseite gehören dabei wie Einträge zu ihrer Ebene (auch für die Pfeiltasten), und Untermenüs sind ihrem Eintrag zugeordnet (WCAG 1.3.1, 4.1.2).
 - **[verbindlich]** Jede Ebene ist für assistive Technologien als eigene Gruppe erkennbar, benannt nach dem Eintrag, der sie öffnet. Darin stehen zuerst der Zurück-Knopf (falls vorhanden), dann der Link zur Übersichtsseite (falls vorhanden), dann die Unterpunkte, und alle werden zusammen gezählt, weil man so hört, wie viele Einträge noch folgen.
 - **[verbindlich]** Bei Einträgen mit Unterpunkten ist für assistive Technologien erkennbar, ob das Untermenü offen oder geschlossen ist (WCAG 4.1.2). Geschlossene und ersetzte Ebenen sind weder mit der Tastatur noch mit dem Screenreader erreichbar (WCAG 2.4.3).
 - **[verbindlich]** Falls die aktuelle Seite hervorgehoben ist: Nicht allein durch Farbe (WCAG 1.4.1), und assistive Technologien erkennen sie ebenfalls (WCAG 1.3.1).
-- **[verbindlich]** Der Zurück-Knopf hat einen zugänglichen Namen (z.B. „Zurück"), auch wenn er nur aus einem Symbol besteht (WCAG 4.1.2). Pfeile an den Einträgen werden nicht vorgelesen (WCAG 1.1.1).
-- **[verbindlich]** Links und Knöpfe messen mindestens **24 × 24 CSS-Pixel** oder haben entsprechend Abstand zueinander (WCAG 2.5.8).
-- **[offen]** AAA: Links und Knöpfe mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
-- **[verbindlich]** Kontraste gegen die Fläche des Menüs: Text mindestens 4,5:1, großer Text (siehe Typografie-Rollen) mindestens 3:1 (WCAG 1.4.3); Pfeile und andere nötige Symbole mindestens 3:1 (WCAG 1.4.11).
-- **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7), hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11), und der fokussierte Eintrag ist nicht vollständig verdeckt (WCAG 2.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Bedienelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[offen]** AAA: Falls animiert, entfällt die Animation bei der Systemeinstellung „Bewegung reduzieren" (WCAG 2.3.3).
+- **[verbindlich]** Der Zurück-Knopf hat einen zugänglichen Namen (z.B. „Zurück"), auch wenn er nur aus einem Symbol besteht (WCAG 4.1.2).
+- **[verbindlich]** Kontraste gegen die Fläche des Menüs: Text mindestens 4,5:1, großer Text (siehe Standard) mindestens 3:1 (WCAG 1.4.3); Pfeile und andere nötige Symbole mindestens 3:1 (WCAG 1.4.11).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen brechen lange Einträge um; nichts wird abgeschnitten oder überdeckt, und das Menü scrollt nicht seitlich (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 ## Datenbedarf

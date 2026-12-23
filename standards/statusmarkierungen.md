@@ -3,7 +3,7 @@ type: Standard
 title: Statusmarkierungen für normative Aussagen
 description: Konvention, mit der Entscheidungspunkte in Spezifikationen als verbindlich, offen oder optional ausgezeichnet werden — Grundlage dafür, was Umsetzungsebene und externe Guidance von sich aus tun dürfen.
 tags: [konvention, spezifikation, governance, baseframework]
-timestamp: 2026-12-07T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **Systemweiter Standard** — gilt für **jede** Spezifikation, ob BaseFramework-Baseline oder projektspezifisch (`design-wiki/komponenten/`, `design-wiki/<marke>/komponenten/`). Projekte binden ihn über das BaseFramework-Submodule ein und kopieren ihn nicht.
@@ -30,7 +30,7 @@ Für jede Regel in einer Modulspezifikation gilt dieselbe Prüfung, in dieser Re
 4. **Sie ist eine Empfehlung ohne Pflicht** (z.B. aus Modern Web Guidance):
    - betrifft sie **Gestaltung oder Layout** (sichtbar, Entscheidung der Marke) → `[offen]` mit „Empfehlung: … weil …";
    - betrifft sie **Verhalten** (unsichtbar oder ohne gestalterische Wirkung) → `[verbindlich]` mit kurzer Begründung.
-5. **WCAG AAA verlangt sie** → `[offen]` mit „AAA:" und Kriteriennummer.
+5. **WCAG AAA verlangt sie** → `[offen]` mit „AAA:", Kriteriennummer und „Empfehlung: … weil …".
 
 Grund für Punkt 4: Gestaltung entscheidet der Designer der Marke; bei Verhalten soll die Umsetzungsebene nicht still einen schlechteren Weg wählen. Ein Projekt kann jede `[verbindlich]`-Aussage trotzdem per Override ersetzen (siehe unten).
 

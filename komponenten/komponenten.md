@@ -1,32 +1,40 @@
 # Komponenten — Übersicht (BaseFramework)
 
-Markenneutrale Baseline-Modulspezifikationen — keine Figma-Datei zugrunde. Ein projektspezifischer Override mit identischem Namens-Slug unter `<marke>/komponenten/` oder `design-wiki/komponenten/` (projektweit) überschreibt den jeweiligen Eintrag vollständig.
+Markenneutrale Baseline-Modulspezifikationen, keine Figma-Datei zugrunde. Ein Override mit gleichem Namens-Slug unter `<marke>/komponenten/` oder `design-wiki/komponenten/` (projektweit) ersetzt den jeweiligen Eintrag vollständig.
 
-Status-Spalte: wie weit die Baseline-Spezifikation selbst ausgereift ist (nicht der Status eines projektspezifischen Overrides — der wird in der jeweiligen `<marke>/komponenten/komponenten.md` geführt).
+- **Was in die Basis gehört:** Regeln, bei denen falsches Raten die Bedienung oder die Barrierefreiheit verschlechtert. Gestaltung und seltene Sonderfälle entscheidet das Projekt.
+- **Property-Tabellen** beschreiben die Komponente im Design-Tool und sind keine Vorgabe für Props im Code. Kennt das Design-Tool keinen `SLOT`, ersetzt ihn ein `INSTANCE_SWAP`.
+- **„(Praxis: x von 3 Beispielprojekten)“** zeigt die Herkunft einer Regel, nicht ihre Begründung.
+- **„Geprüft gegen“:** bestehender Code, Figma, Browser oder Recht; in Klammern die Anzahl der Beispielprojekte.
 
-| Komponente | Status |
-|---|---|
-| [Akkordeon](akkordeon.md) | Baseline definiert (09.11.2026); in einem Beispielprojekt erfolgreich gegen einen konkreten Figma-Build validiert (10.11.2026), an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Checkbox](checkbox.md) | Baseline definiert (09.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (09.12.2026), Regeln überarbeitet und an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Radiobutton](radiobutton.md) | Baseline definiert (09.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (09.12.2026), Regeln überarbeitet und an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Select](select.md) | Baseline definiert (09.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (09.12.2026), an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Eingabefeld](eingabefeld.md) | Baseline definiert (09.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (09.12.2026), an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Textfeld mehrzeilig](textarea.md) | Baseline definiert (09.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (09.12.2026), an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Button](button.md) | Baseline definiert (10.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (10.12.2026), Regeln überarbeitet und an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Link](link.md) | Baseline definiert (10.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (10.12.2026), Regeln überarbeitet (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Tabelle](tabelle.md) | Baseline definiert (10.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (10.12.2026), an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Bild](bild.md) | Baseline definiert (11.12.2026); in drei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (11.12.2026), Regeln überarbeitet (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Video](video.md) | Baseline definiert (11.12.2026); Figma-Build in drei Beispielprojekten (Formate 16:9, 4:3, 1:1, 9:16) (11.12.2026); gegen die bestehende Code-Umsetzung in drei Beispielprojekten geprüft (14.12.2026) |
-| [Textblock](textblock.md) | Baseline definiert (11.12.2026); in drei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (11.12.2026), an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Teaser](teaser.md) | Baseline definiert (11.12.2026); in drei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (11.12.2026), Regeln überarbeitet (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Slider](slider.md) | Baseline definiert (11.12.2026); in drei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (11.12.2026), Regeln überarbeitet und an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Mediengalerie](mediengalerie.md) | Baseline definiert (11.12.2026); gegen die bestehende Code-Umsetzung in drei Beispielprojekten geprüft (11.12.2026); Figma-Build in drei Beispielprojekten (Slider und Raster, je Mobile/Tablet/Desktop) (14.12.2026) |
-| [Lightbox](lightbox.md) | Baseline definiert (14.12.2026); gegen die bestehende Code-Umsetzung in drei Beispielprojekten geprüft (14.12.2026), Figma-Build 14.12.2026 |
-| [Brotkrumen](brotkrumen.md) | Baseline definiert (10.12.2026); in zwei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung, die bestehende Figma-Bibliothek und einen konkreten Figma-Build validiert (10.12.2026), an die Code-Umsetzung der drei Beispielprojekte angeglichen (14.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Kontakt](kontakt.md) | Baseline definiert (15.12.2026); in drei Beispielprojekten erfolgreich gegen die bestehende Code-Umsetzung und einen konkreten Figma-Build validiert (15.12.2026), Regeln gegen WCAG 2.2 und Rechtsgrundlagen geprüft (15.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Skiplinks](skiplinks.md) | Baseline definiert (15.12.2026); in drei Beispielprojekten gegen die bestehende Code-Umsetzung und einen konkreten Figma-Build geprüft, in einem davon auch im Browser (15.12.2026), Regeln gegen WCAG 2.2 geprüft (15.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Dialog](dialog.md) | Baseline definiert (15.12.2026); in drei Beispielprojekten gegen die bestehende Code-Umsetzung und einen konkreten Figma-Build geprüft (15.12.2026), Regeln gegen WCAG 2.2 geprüft (15.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Laufband](laufband.md) | Baseline definiert (16.12.2026); in drei Beispielprojekten gegen die bestehende Code-Umsetzung und einen konkreten Figma-Build geprüft (16.12.2026), Regeln gegen WCAG 2.2 geprüft (16.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Fußbereich](fussbereich.md) | Baseline definiert (16.12.2026); in drei Beispielprojekten gegen die bestehende Code-Umsetzung und einen konkreten Figma-Build geprüft (16.12.2026), Regeln gegen WCAG 2.2 und EU-Recht geprüft (16.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Kopfbereich](kopfbereich.md) | Baseline definiert (16.12.2026); in drei Beispielprojekten gegen die bestehende Code-Umsetzung und einen konkreten Figma-Build geprüft (16.12.2026), Regeln gegen WCAG 2.2 geprüft (16.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
-| [Hauptnavigation](hauptnavigation.md) | Baseline definiert (16.12.2026); in drei Beispielprojekten gegen die bestehende Code-Umsetzung und einen konkreten Figma-Build geprüft (16.12.2026), an einer Demo im Browser mit Tastatur und Screenreader geprüft (16.12.2026), Regeln gegen WCAG 2.2 geprüft (16.12.2026) — Details dazu im Design Wiki des jeweiligen Projekts, nicht hier |
+Alle Module sind am 22.12.2026 gegen die Standards [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA) und [Statusmarkierungen](../standards/statusmarkierungen.md) geprüft.
+
+| Komponente | Definiert | Geprüft gegen |
+|---|---|---|
+| [Akkordeon](akkordeon.md) | 09.11.2026 | Code (3), Figma (1) |
+| [Checkbox](checkbox.md) | 09.12.2026 | Code (3), Figma (2) |
+| [Radiobutton](radiobutton.md) | 09.12.2026 | Code (3), Figma (2) |
+| [Select](select.md) | 09.12.2026 | Code (3), Figma (2) |
+| [Eingabefeld](eingabefeld.md) | 09.12.2026 | Code (3), Figma (2) |
+| [Textfeld mehrzeilig](textarea.md) | 09.12.2026 | Code (3), Figma (2) |
+| [Button](button.md) | 10.12.2026 | Code (3), Figma (2) |
+| [Link](link.md) | 10.12.2026 | Code (2), Figma (2) |
+| [Tabelle](tabelle.md) | 10.12.2026 | Code (3), Figma (2) |
+| [Bild](bild.md) | 11.12.2026 | Code (3), Figma (3) |
+| [Video](video.md) | 11.12.2026 | Code (3), Figma (3) |
+| [Textblock](textblock.md) | 11.12.2026 | Code (3), Figma (3) |
+| [Teaser](teaser.md) | 11.12.2026 | Code (3), Figma (3) |
+| [Slider](slider.md) | 11.12.2026 | Code (3), Figma (3) |
+| [Mediengalerie](mediengalerie.md) | 11.12.2026 | Code (3), Figma (3) |
+| [Lightbox](lightbox.md) | 14.12.2026 | Code (3), Figma (3) |
+| [Brotkrumen](brotkrumen.md) | 10.12.2026 | Code (3), Figma (2) |
+| [Kontakt](kontakt.md) | 15.12.2026 | Code (3), Figma (3), Recht |
+| [Skiplinks](skiplinks.md) | 15.12.2026 | Code (3), Figma (3), Browser (1) |
+| [Dialog](dialog.md) | 15.12.2026 | Code (3), Figma (3) |
+| [Laufband](laufband.md) | 16.12.2026 | Code (3), Figma (3) |
+| [Fußbereich](fussbereich.md) | 16.12.2026 | Code (3), Figma (3), Recht |
+| [Kopfbereich](kopfbereich.md) | 16.12.2026 | Code (3), Figma (3) |
+| [Hauptnavigation](hauptnavigation.md) | 16.12.2026 | Code (3), Figma (3), Browser mit Tastatur und Screenreader (1) |
+| [Reiter](reiter.md) | 22.12.2026 | Code (3), Figma (3) |
+| [Sprachwahl](sprachwahl.md) | 22.12.2026 | Code (3), Figma (3) |
+| [Suche](suche.md) | 22.12.2026 | Code (3), Figma (3) |

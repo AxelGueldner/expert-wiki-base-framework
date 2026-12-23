@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Link
 description: Bedienelement in Link-Optik (Text mit optionalem Icon, ohne Fläche), das eine Aktion auslöst oder zu einem Ziel führt — auch „LinkButton" genannt; markenneutrale BaseFramework-Baseline, Bestandteil jedes Projekts.
 tags: [komponente, link, linkbutton, interaktion, baseframework]
-timestamp: 2026-12-14T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/link.md` bzw. `design-wiki/komponenten/link.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -45,30 +45,19 @@ Zweck: Weniger hervorgehobene Handlungsaufforderung oder Navigation als der [But
 - **[verbindlich]** Falls `Button` eingesetzt wird: Klick/Tap, Enter oder Leertaste löst die Aktion aus (WCAG 2.1.1).
 - **[verbindlich]** `Link`: Klick/Tap oder Enter führt zum Ziel (WCAG 2.1.1).
 - **[offen]** Neues Fenster oder fremde Seite — Empfehlung: Das wird vorher angekündigt, sichtbar (z.B. mit einem Symbol) und für Screenreader, weil der Wechsel sonst überrascht.
-- **[verbindlich]** Mit Maus oder Finger löst die Aktion erst beim Loslassen aus; wer vor dem Loslassen von der Fläche wegzieht, bricht ab (WCAG 2.5.2).
 - **[verbindlich]** `Button` und `Link` sind einzeln in der Tab-Reihenfolge, in logischer Reihenfolge (WCAG 2.4.3).
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er hat kein eigenes Verhalten und ist nicht einzeln fokussierbar; Klick/Tap wirkt wie ein Klick auf die umgebende Fläche.
-- **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
 - **[verbindlich]** Für assistive Technologien ist erkennbar, ob es sich um einen `Button` oder einen `Link` handelt — passend zur Funktion, nicht zur Optik (WCAG 4.1.2).
 - **[verbindlich]** Der zugängliche Name enthält den sichtbaren Text unverändert (WCAG 2.5.3). Zusätzlicher Kontext ist zulässig, wenn mehrere gleich beschriftete Links Verschiedenes tun (z.B. „Mehr erfahren" in mehreren Teasern) (WCAG 2.4.4).
-- **[verbindlich]** Ein Icon neben dem Text ist für assistive Technologien ausgeblendet, damit der Name nicht doppelt vorgelesen wird (WCAG 1.1.1).
 - **[verbindlich]** Falls `Fake` eingesetzt wird: Er ist für assistive Technologien kein eigenes Bedienelement. Die umgebende klickbare Fläche hat einen zugänglichen Namen, der ihr Ziel benennt (WCAG 2.4.4, 4.1.2).
 - **[verbindlich]** Die bedienbare Fläche misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8); der sichtbare Text darf kleiner sein.
-- **[offen]** AAA: bedienbare Fläche mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
 - **[verbindlich]** Kontrast: Text mindestens 4,5:1 gegen den Hintergrund (WCAG 1.4.3).
 - **[verbindlich]** Falls ein Icon den Link als bedienbar erkennbar macht: Es hat mindestens 3:1 Kontrast gegen den Hintergrund (WCAG 1.4.11).
-- **[offen]** AAA: Text mindestens 7:1 (WCAG 1.4.6).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
-- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Link und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Erhält der Link den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
-- **[verbindlich]** Bei 200 % Textvergrößerung und 320 CSS-Pixel Breite bleibt der Text vollständig lesbar und umbricht, statt abgeschnitten zu werden (WCAG 1.4.4, 1.4.10).
-- **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilen-, Absatz-, Buchstaben- und Wortabstand) bleibt alles vollständig lesbar (WCAG 1.4.12).
 
 ## Datenbedarf
 
@@ -76,11 +65,11 @@ Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete 
 
 **Pro Link:** Text, `Type`, Ziel (nur `Link`), optional Icon, optional zusätzlicher Kontext für den zugänglichen Namen.
 
-**Farbrollen** (aus `color/map` der Marke): Text und Icon; Fokus-Indikator.
+**Farbrollen** (aus `color/map` der Marke): Text und Symbol; Fokus-Indikator.
 
 **Übersetzbare Texte:** Hinweis „öffnet in neuem Fenster" bzw. „externe Seite", zusätzlicher Kontext für den zugänglichen Namen (z.B. „Mehr erfahren: …").
 
-**Typografie-Rollen:** Text des Links.
+**Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): Text des Links.
 
 **Abstands- und Größenrollen:** Abstand Icon–Text, Innenabstand der bedienbaren Fläche (für die Mindestgröße).
 

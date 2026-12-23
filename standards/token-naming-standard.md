@@ -3,7 +3,7 @@ type: Standard
 title: Design-Token-Namensstandard (Easy-Designsystem)
 description: Verbindlicher, projektübergreifender Namensstandard für Design Tokens — universelle Grundsätze (Teil 1) und Regeln je Token-Familie (Teil 2). Projektspezifische Historie und Ausnahmen gehören nicht hierher, sondern ins jeweilige Projekt.
 tags: [tokens, figma, standard, konventionen, easy-designsystem, baseframework]
-timestamp: 2026-12-04T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Standard** — dies ist die gepflegte Quelle des Namensstandards für das **Easy-Designsystem**. Projekte binden ihn über das BaseFramework-Submodule ein und kopieren ihn nicht. Konkrete Zahlenwerte (Basiswerte, Breakpoints, Hex-Codes) und die Historie eines einzelnen Projekts gehören in das jeweilige Projekt-Wiki, nicht hierher.
@@ -125,6 +125,15 @@ Das Easy-Designsystem hat drei Familien: **Color**, **Size**, **Fontstyle**. Jed
 | `title` | Textfarbe für Überschriften (kann von `text` abweichen) | `text` |
 | `icon` | Farbe für Icon-/Grafikelemente | `text` |
 | `link` | Farbe für textuelle Links | `text` |
+| `focus` | Farbe des Fokus-Indikators (Tastaturbedienung) | `border` |
+
+`[verbindlich]` Jedes Projekt legt mindestens eine Fokusfarbe als `focus` fest (z.B. `default/focus`), weil jedes Modul einen sichtbaren Fokus-Indikator braucht und er sonst aus einer beliebigen Rahmenfarbe abgeleitet wird; Kontrast siehe [Barrierefreiheit](barrierefreiheit.md).
+
+`[verbindlich]` **Bedienzustände sind keine Rollen.** Nicht zu verwechseln mit den Funktions- und Zustandsfarben (`state/…`, weiter unten). Ausgewählt, aktuell, hervorgehoben oder deaktiviert ändern eine bestehende Rolle und stehen als Sub-Element davor (§1.2), z.B. `tab/selected/surface` oder `button/disabled/text` — nie als eigener Rollenname wie `selected` oder `disabled`, weil die Liste der Rollen sonst mit jeder Komponente wächst.
+
+`[offen]` Abdeckung der Seite hinter Dialog, Lightbox oder geöffnetem Menü — Empfehlung: `overlay/surface`, weil sie eine eigene Fläche über der Seite ist und in allen Modulen gleich aussehen soll.
+
+`[offen]` Trennlinien (z.B. zwischen Tabellenzeilen, unter der Reiterleiste, zwischen Akkordeon-Panels) — Empfehlung: `divider/border`, weil sie keinen Container umranden und sich sonst mit der Rahmenfarbe von Feldern mitändern.
 
 **Bedeutung der Modes:** `light`/`dark` bilden den systemseitigen Farbmodus ab. `highlight` ist **kein** Systemzustand, sondern ein bewusst gesetzter Akzentbereich innerhalb einer Seite (z.B. ein hervorgehobenes Modul).
 

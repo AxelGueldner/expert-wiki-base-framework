@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Laufband
 description: Zeile mit einer oder mehreren kurzen Meldungen, die von selbst durchläuft und sich anhalten lässt (Ticker). Markenneutrale BaseFramework-Baseline.
 tags: [komponente, laufband, ticker, newsticker, meldung, bewegung, barrierefreiheit, baseframework]
-timestamp: 2026-12-16T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/laufband.md` bzw. `design-wiki/komponenten/laufband.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -43,38 +43,34 @@ Zweck: auf kurze, aktuelle Meldungen hinweisen, ohne viel Platz zu brauchen.
 |---|---|---|---|
 | `State` | VARIANT | `[verbindlich]` | `Running` (läuft, Knopf zeigt Anhalten) / `Paused` (steht, Knopf zeigt Weiterlaufen). |
 | `Text` | TEXT | `[verbindlich]` | Text der Meldung. |
+| `Interaction` | VARIANT | `[verbindlich]` | Knopf zum Anhalten/Weiterlaufen: `Default` / `Focus` (Schließen-Knopf und Links zeigen den Fokus wie [Button](button.md) und [Link](link.md)). |
 | `Label` | BOOLEAN | `[optional]` | Kennzeichnung anzeigen. |
 | `Label text` | TEXT | `[optional]` | Text der Kennzeichnung. |
 | `Close` | BOOLEAN | `[optional]` | Knopf zum Schließen anzeigen. |
 
 ## Interaktionsmodell
 
-- **[verbindlich]** Klick/Tap, Enter oder Leertaste auf den Knopf hält das Laufband an bzw. lässt es weiterlaufen (WCAG 2.1.1) — mit Maus oder Finger erst beim Loslassen (WCAG 2.5.2).
+- **[verbindlich]** Klick/Tap, Enter oder Leertaste auf den Knopf hält das Laufband an bzw. lässt es weiterlaufen (WCAG 2.1.1).
 - **[verbindlich]** Es läuft an der Stelle weiter, an der es angehalten wurde, weil man sonst mitten im Lesen den Anschluss verliert.
 - **[verbindlich]** Hat der Nutzer es mit dem Knopf angehalten, startet es auf dieser Seite nicht wieder von selbst, weil sein Anhalten sonst wirkungslos wäre.
 - **[optional]** Es bleibt auch auf den nächsten Seiten während des Besuchs angehalten bzw. geschlossen.
 - **[verbindlich]** Bei der Systemeinstellung „Bewegung reduzieren" startet es im Stillstand, weil Bewegung Menschen mit Schwindel oder Konzentrationsproblemen stören kann. Mit dem Knopf lässt es sich trotzdem starten.
-- **[verbindlich]** Falls Meldungen Links enthalten: Das Laufband hält zusätzlich an, solange Mauszeiger oder Fokus auf einer Meldung liegen, weil ein bewegtes Ziel schwer zu treffen ist.
+- **[verbindlich]** Falls Meldungen Links enthalten: Das Laufband hält zusätzlich an, solange Mauszeiger oder Fokus auf einer Meldung liegen, weil ein bewegtes Ziel schwer zu treffen ist. Dabei bleibt die Darstellung, wie sie ist (kein Umbruch), weil das Ziel sonst unter dem Mauszeiger wegspringt.
 - **[verbindlich]** Falls Meldungen Links enthalten: Erhält ein Link den Fokus, rückt sein Anfang mit dem Fokus-Indikator in den sichtbaren Bereich (WCAG 2.4.7) — eine lange Meldung passt auf schmalen Bildschirmen nicht ganz hinein.
 - **[verbindlich]** Falls das Laufband geschlossen werden kann: Der Fokus springt danach auf das nächste Bedienelement der Seite, weil der Knopf nicht mehr da ist (WCAG 2.4.3).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
-- **[verbindlich]** Das Laufband ist für assistive Technologien ein Bereich mit eigenem Namen (z.B. „Aktuelle Meldungen"), damit Nutzer es finden und überspringen können.
+- **[verbindlich]** Das Laufband ist für assistive Technologien ein Bereich mit eigenem Namen (z.B. „Aktuelle Meldungen"), weil Nutzer es so finden und überspringen können.
 - **[verbindlich]** Mehrere Meldungen sind für assistive Technologien als Liste erkennbar (WCAG 1.3.1).
 - **[verbindlich]** Jede Meldung wird nur einmal vorgelesen und ist nur einmal per Tastatur erreichbar, auch wenn sie für den endlosen Lauf mehrfach zu sehen ist, weil Nutzer sonst mehrmals auf dasselbe stoßen.
 - **[verbindlich]** Das Durchlaufen wird nicht laufend angesagt, weil es Screenreader-Nutzer ständig unterbrechen würde.
-- **[verbindlich]** Die Knöpfe haben einen zugänglichen Namen, der sagt, was sie tun (z.B. „Laufband anhalten", „Laufband fortsetzen", „Laufband schließen") (WCAG 4.1.2). Sichtbarer Text ist unverändert darin enthalten (WCAG 2.5.3).
-- **[verbindlich]** Falls Meldungen Links enthalten: Der Linktext nennt das Ziel (WCAG 2.4.4) und der zugängliche Name enthält den sichtbaren Text unverändert (WCAG 2.5.3).
-- **[verbindlich]** Symbole neben Text werden nicht vorgelesen (WCAG 1.1.1).
-- **[verbindlich]** Knöpfe und Links messen mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
-- **[offen]** AAA: Knöpfe und Links mindestens **44 × 44 CSS-Pixel** (WCAG 2.5.5).
-- **[verbindlich]** Kontraste gegen die Fläche des Laufbands: Text mindestens 4,5:1, großer Text (siehe Typografie-Rollen) mindestens 3:1 (WCAG 1.4.3); Symbole der Knöpfe mindestens 3:1 (WCAG 1.4.11).
-- **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar, wird vom Rand des Laufbands nicht abgeschnitten (WCAG 2.4.7) und hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt das Bedienelement und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
+- **[verbindlich]** Die Knöpfe haben einen zugänglichen Namen, der sagt, was sie tun (z.B. „Laufband anhalten", „Laufband fortsetzen", „Laufband schließen") (WCAG 4.1.2).
+- **[verbindlich]** Falls Meldungen Links enthalten: Der Linktext nennt das Ziel (WCAG 2.4.4).
+- **[verbindlich]** Kontraste gegen die Fläche des Laufbands: Text mindestens 4,5:1, großer Text (siehe Standard) mindestens 3:1 (WCAG 1.4.3); Symbole der Knöpfe mindestens 3:1 (WCAG 1.4.11).
+- **[verbindlich]** Der Fokus-Indikator wird vom Rand des Laufbands nicht abgeschnitten (WCAG 2.4.7).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen wächst das Laufband in der Höhe mit: Die Schrift wird oben und unten nicht abgeschnitten, im Stillstand ist jede Meldung ganz lesbar, und die Knöpfe bleiben vollständig sichtbar und verdecken im Stillstand keinen Text (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 ## Datenbedarf

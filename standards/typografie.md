@@ -3,7 +3,7 @@ type: Standard
 title: Typografie-Rollen
 description: Standardsatz an Typografie-Rollen (Überschriften, Dachzeile, Subline, Fließtext, Listen, Zitat) samt Token-Pfaden und Barrierefreiheit — Grundlage für Textstile in Figma, Textstil-Mixins im Frontend und die Typografie-Rollen aller Modulspezifikationen.
 tags: [standard, typografie, textstil, article, fontstyle, barrierefreiheit, baseframework]
-timestamp: 2026-12-11T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **Systemweiter Standard** — gilt für jedes Projekt, das das BaseFramework einbindet. Er benennt **Rollen**, keine Werte: Schriftfamilie, Schnitt, Größe und Zeilenhöhe legt die Marke fest (Figma-Variablen, Kurzfassung in der `design-rules.md` der Marke, Abschnitt „Typografie").
@@ -36,7 +36,7 @@ Der Token-Generator verbindet diese drei über den gleichen Rollenpfad (Textstil
 | `copy/quote` | `[optional]` | Zitat. |
 | `copy/<rolle>/listitem` | `[optional]` | Listenpunkt innerhalb einer Textrolle — eigene `lineheight` und `gap` (Abstand zwischen Listenpunkten). Größe und Schnitt erbt er von der Textrolle. Ohne eigene Rolle gilt die Textrolle selbst. |
 
-**[optional]** Mehrere Überschrift-Stufen dürfen gleich aussehen (z.B. `title/h5` = `title/h6`). Die Rollen bleiben trotzdem getrennt, damit die Gliederung im Inhalt unabhängig von der Optik ist.
+**[optional]** Mehrere Überschrift-Stufen dürfen gleich aussehen (z.B. `title/h5` = `title/h6`). Die Rollen bleiben trotzdem getrennt, weil die Gliederung im Inhalt unabhängig von der Optik ist.
 
 **[offen]** Weitere Textrollen (z.B. `copy/caption` als eigene Rolle neben `copy/sm`) — Empfehlung: nur anlegen, wenn keine bestehende Rolle passt, weil jede zusätzliche Rolle den Satz schwerer überschaubar macht. Neue Rollen folgen dem Muster `copy/<name>` bzw. `title/<name>`.
 
@@ -58,7 +58,7 @@ Der Token-Generator verbindet diese drei über den gleichen Rollenpfad (Textstil
 
 **[verbindlich]** Überschriften brechen ausgeglichen um (Zeilen etwa gleich lang). Im Fließtext steht kein einzelnes Wort allein in der letzten Zeile, soweit der Browser das kann — so bleiben Überschriften als Ganzes lesbar und Absätze ruhig. Browser ohne diese Möglichkeit umbrechen normal.
 
-**[offen]** Silbentrennung — Empfehlung: im Fließtext automatisch an, in Überschriften aus, damit lange Wörter auf schmalen Bildschirmen umbrechen, Überschriften aber als Ganzes lesbar bleiben. Voraussetzung ist die ausgezeichnete Sprache (siehe Barrierefreiheit).
+**[offen]** Silbentrennung — Empfehlung: im Fließtext automatisch an, in Überschriften aus, weil lange Wörter so auf schmalen Bildschirmen umbrechen, Überschriften aber als Ganzes lesbar bleiben. Voraussetzung ist die ausgezeichnete Sprache (siehe Barrierefreiheit).
 
 **[offen]** Ausrichtung — Empfehlung: linksbündig (bzw. am Zeilenanfang der Sprache), kein Blocksatz, weil Blocksatz ungleiche Wortabstände erzeugt, die das Lesen stören.
 
@@ -87,14 +87,14 @@ Der Token-Generator verbindet diese drei über den gleichen Rollenpfad (Textstil
 ## Barrierefreiheit
 
 - **[verbindlich]** Kontrast: Text mindestens 4,5:1 gegen den Hintergrund, großer Text (ab 24 CSS-Pixel bzw. ab 18,66 CSS-Pixel fett) mindestens 3:1 (WCAG 1.4.3).
-- **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6).
+- **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6) — Empfehlung: für Fließtext umsetzen, weil er am meisten gelesen wird.
 - **[verbindlich]** Bei 200 % Textvergrößerung bleibt der Text vollständig lesbar, ohne Inhalt oder Funktion zu verlieren (WCAG 1.4.4).
 - **[verbindlich]** Bei 320 CSS-Pixel Breite umbricht der Text, statt seitlich zu scrollen oder abgeschnitten zu werden (WCAG 1.4.10).
 - **[verbindlich]** Bei vergrößerten Text-Abständen (Zeilenhöhe 1,5-fach, Absatzabstand 2-fach, Buchstabenabstand 0,12-fach, Wortabstand 0,16-fach der Schriftgröße) bleibt alles vollständig lesbar (WCAG 1.4.12).
 - **[verbindlich]** Text ist echter Text, kein Bild von Text (WCAG 1.4.5).
-- **[verbindlich]** Die Sprache des Inhalts ist ausgezeichnet, auch bei Abschnitten oder Wörtern in einer anderen Sprache — damit Vorlesesoftware richtig ausspricht und die Silbentrennung funktioniert (WCAG 3.1.1, 3.1.2).
-- **[offen]** AAA: Zeilen im Fließtext höchstens 80 Zeichen, Zeilenhöhe mindestens 1,5-fach, Absatzabstand mindestens 1,5-fach der Zeilenhöhe, kein Blocksatz (WCAG 1.4.8).
-- **[offen]** AAA: Längere Inhalte sind durch Überschriften gegliedert (WCAG 2.4.10).
+- **[verbindlich]** Die Sprache des Inhalts ist ausgezeichnet, auch bei Abschnitten oder Wörtern in einer anderen Sprache, weil Vorlesesoftware sonst falsch ausspricht und die Silbentrennung nicht funktioniert (WCAG 3.1.1, 3.1.2).
+- **[offen]** AAA: Zeilen im Fließtext höchstens 80 Zeichen, Zeilenhöhe mindestens 1,5-fach, Absatzabstand mindestens 1,5-fach der Zeilenhöhe, kein Blocksatz (WCAG 1.4.8) — Empfehlung: umsetzen, weil lange Zeilen und enger Satz das Lesen erschweren.
+- **[offen]** AAA: Längere Inhalte sind durch Überschriften gegliedert (WCAG 2.4.10) — Empfehlung: umsetzen, weil Nutzer Texte über Überschriften überfliegen und anspringen.
 
 ## Größen und Zeilenhöhe
 
@@ -108,11 +108,11 @@ Der Token-Generator verbindet diese drei über den gleichen Rollenpfad (Textstil
 
 **[verbindlich]** Die optischen Überschrift-Rollen werden von `title/h1` bis `title/h6` kleiner oder bleiben gleich, nie größer — sonst stimmt die Rangfolge nicht.
 
-**[verbindlich]** Die Zeilenhöhe ist konzeptionell ein Faktor der Schriftgröße (ohne Einheit), damit sie mit der Schrift mitwächst. Figma speichert sie als absolute Zahl; der Token-Generator rechnet sie in einen Faktor um (siehe README des `figma-token-generator`).
+**[verbindlich]** Die Zeilenhöhe ist konzeptionell ein Faktor der Schriftgröße (ohne Einheit), weil sie so mit der Schrift mitwächst. Figma speichert sie als absolute Zahl; der Token-Generator rechnet sie in einen Faktor um (siehe README des `figma-token-generator`).
 
 **[verbindlich]** Abstände zwischen Textteilen (Absatz, Liste, Überschrift) gehören zum Modul, das den Text enthält, nicht zum Textstil — denn sie hängen davon ab, was folgt. Für redaktionellen Text legt der [Textblock](../komponenten/textblock.md) sie fest (`size/map/article/copy/gap`, `size/map/article/section/gap`).
 
-**[offen]** Absatzabstand im Figma-Textstil — Empfehlung: an `size/map/article/copy/gap` binden oder 0 lassen, damit Figma und Code denselben Abstand zeigen.
+**[offen]** Absatzabstand im Figma-Textstil — Empfehlung: an `size/map/article/copy/gap` binden oder 0 lassen, weil Figma und Code sonst verschiedene Abstände zeigen.
 
 **[offen]** Zeilenhöhe pro Rolle — Empfehlung: Überschriften enger als Fließtext, weil große Schrift mit weiter Zeilenhöhe auseinanderfällt; Fließtext eher weit (AAA siehe Barrierefreiheit).
 

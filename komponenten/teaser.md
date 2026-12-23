@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Teaser
 description: Einzelne Karte, die auf ein Ziel verweist — Überschrift, optional Bild, Dachzeile, Text und Metaangaben; die Karte oder ihr Button bzw. Link führt zum Ziel. Markenneutrale BaseFramework-Baseline, Grundlage für Listen, Raster und den Slider.
 tags: [komponente, teaser, karte, link, bild, barrierefreiheit, baseframework]
-timestamp: 2026-12-14T00:00:00Z
+timestamp: 2026-12-22T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/teaser.md` bzw. `design-wiki/komponenten/teaser.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -25,7 +25,7 @@ timestamp: 2026-12-14T00:00:00Z
 - ein **Button** bzw. **Link** (z.B. „Mehr erfahren") — als `Fake` oder als echtes Bedienelement, siehe Klickfläche,
 - **weitere eigenständige Aktionen** (z.B. Merken, zweiter Link, ©- und KI-Zeichen auf dem Bild) — siehe Interaktionsmodell.
 
-**[offen]** Klickfläche — die **ganze Karte** (Button bzw. Link als `Fake`) oder **nur der Button bzw. Link** (echtes Bedienelement nach [Button](button.md) bzw. [Link](link.md)). Empfehlung: die ganze Karte, weil sie als ein Ganzes wahrgenommen wird (wie bei den normalen Teasern in allen drei Beispielprojekten).
+**[offen]** Klickfläche — die **ganze Karte** (Button bzw. Link als `Fake`) oder **nur der Button bzw. Link** (echtes Bedienelement nach [Button](button.md) bzw. [Link](link.md)). Empfehlung: die ganze Karte, weil sie als ein Ganzes wahrgenommen wird (Praxis: 3 von 3 Beispielprojekten).
 
 **[verbindlich]** Die Reihenfolge, in der assistive Technologien den Teaser lesen, entspricht der sichtbaren Reihenfolge (WCAG 1.3.2). Steht das Bild sichtbar über der Überschrift, steht es auch im Inhalt davor.
 
@@ -67,7 +67,7 @@ Zweck: Neugier wecken und mit einem Klick zum vollständigen Inhalt führen.
 
 Die Beschriftung des Buttons ist keine eigene Property: Die Button-Instanz im Teaser ist freigegeben, der Designer ändert den Text direkt dort.
 
-Urheberangabe (`Copyright`) und KI-Kennzeichnung (`AI label`) sind keine eigenen Teaser-Properties: Die Bild-Instanz im Teaser ist freigegeben, der Designer stellt beide dort ein (`Aus` / `Zu` / `Offen`).
+Urheberangabe (`Copyright`) und KI-Kennzeichnung (`AI label`) sind keine eigenen Teaser-Properties: Die Bild-Instanz im Teaser ist freigegeben, der Designer stellt beide dort ein (`Off` / `Closed` / `Open`).
 
 Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie hängt von der Seite ab, auf der der Teaser steht (siehe Barrierefreiheit).
 
@@ -79,28 +79,20 @@ Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie h�
 - **[verbindlich]** Falls die ganze Karte klickbar ist: Der Button bzw. Link ist `Fake`, hat kein eigenes Verhalten; ein Klick darauf wirkt wie ein Klick auf den Teaser (siehe [Button](button.md)).
 - **[verbindlich]** Falls nur der Button bzw. Link klickbar ist: Er ist vorhanden und ist das Hauptziel; der Rest der Karte (Bild, Überschrift, Text) ist nicht klickbar.
 - **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede ist ein eigenes Bedienelement nach [Button](button.md) bzw. [Link](link.md) (©- und KI-Zeichen nach [Bild](bild.md)) mit eigenem Tab-Halt; ein Klick darauf löst nur diese Aktion aus, nicht das Hauptziel.
-- **[verbindlich]** Der Fokus allein löst nichts aus (WCAG 3.2.1).
 
 ### Barrierefreiheit
 
-Diese Baseline beschreibt die *Anforderung*, nicht das Markup. Welches konkrete Muster sie erfüllt, entscheidet die Umsetzungsebene im jeweiligen Techstack (Achsenregel, siehe [Statusmarkierungen](../standards/statusmarkierungen.md)). Die zusätzlichen Anforderungen nach WCAG-Niveau AAA sind `[offen]` — ob ein Projekt sie umsetzt, entscheidet es selbst und hält es im `log.md` fest.
+Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 2.2 AA verbindlich, AAA `[offen]`). Hier steht nur, was für dieses Modul zusätzlich oder konkret gilt.
 
-- **[verbindlich]** Der zugängliche Name des Hauptziels enthält die Überschrift (z.B. nur die Überschrift oder „Mehr erfahren zu: …") — ein allgemeiner Text wie „Mehr erfahren" allein reicht nicht (WCAG 2.4.4, 2.5.3). Falls nur der Button bzw. Link klickbar ist: Sein Name enthält die sichtbare Beschriftung und die Überschrift (z.B. „Mehr erfahren: Rundweg über den Höhenrücken").
+- **[verbindlich]** Der zugängliche Name des Hauptziels enthält die Überschrift — ein allgemeiner Text wie „Mehr erfahren" allein reicht nicht (WCAG 2.4.4). Ist ein Fake-Button bzw. Fake-Link sichtbar, enthält der Name auch dessen Text (z.B. „Mehr erfahren: Rundweg über den Höhenrücken"), weil Nutzer von Sprachsteuerung die Karte sonst mit dem sichtbaren Text nicht treffen (WCAG 2.5.3). Falls nur der Button bzw. Link klickbar ist: Sein Name enthält die sichtbare Beschriftung und die Überschrift (z.B. „Mehr erfahren: Rundweg über den Höhenrücken").
 - **[verbindlich]** Die Überschrift ist für assistive Technologien als Überschrift erkennbar. Ihre Stufe richtet sich nach der Gliederung der Seite (eine Stufe unter der Überschrift des umgebenden Bereichs), unabhängig von ihrer Optik (WCAG 1.3.1; siehe [Typografie-Rollen](../standards/typografie.md)).
-- **[offen]** Teaser als abgeschlossener Inhalt — Empfehlung: Der Teaser ist für assistive Technologien als in sich abgeschlossener Inhalt erkennbar, weil Screenreader-Nutzer so von Teaser zu Teaser springen können.
-- **[offen]** Bild im Teaser — Empfehlung: als Gestaltung kennzeichnen, wenn es nur illustriert, was die Überschrift sagt, weil der Alternativtext sonst die Überschrift wiederholt; zeigt es mehr, gilt der Alternativtext nach [Bild](bild.md).
+- **[verbindlich]** Der Teaser ist für assistive Technologien als in sich abgeschlossener Inhalt erkennbar, weil Screenreader-Nutzer so von Teaser zu Teaser springen können.
+- **[verbindlich]** Das Bild im Teaser ist als Gestaltung gekennzeichnet, wenn es nur illustriert, was die Überschrift sagt, weil der Alternativtext sonst die Überschrift wiederholt; zeigt es mehr, gilt der Alternativtext nach [Bild](bild.md).
 - **[verbindlich]** Dachzeile, Metaangaben und Hinweise sind als Text vorhanden und nicht allein an Farbe oder einem Symbol erkennbar (WCAG 1.1.1, 1.4.1).
 - **[verbindlich]** Überschrift und Text werden bei Platzmangel umbrochen, nicht mitten im Wort oder ohne Kennzeichnung abgeschnitten; für das Kürzen auf eine feste Zeilenzahl siehe Aufbau / Funktion (WCAG 1.4.4, 1.4.10).
-- **[verbindlich]** Kontraste: alle Texte mindestens 4,5:1 gegen ihre Fläche, großer Text (siehe Typografie-Rollen) mindestens 3:1 — auch Hinweise auf dem Bild (WCAG 1.4.3).
-- **[offen]** AAA: Text mindestens 7:1, großer Text mindestens 4,5:1 (WCAG 1.4.6).
-- **[verbindlich]** Der Fokus-Indikator ist sichtbar (WCAG 2.4.7).
+- **[verbindlich]** Kontraste: alle Texte mindestens 4,5:1 gegen ihre Fläche, großer Text (siehe Standard) mindestens 3:1 — auch Hinweise auf dem Bild (WCAG 1.4.3).
 - **[offen]** Fokus bei ganz klickbarer Karte — Empfehlung: Der Fokus-Indikator umschließt den ganzen Teaser, weil so erkennbar ist, dass die ganze Karte das Ziel ist.
-- **[verbindlich]** Der Fokus-Indikator hat mindestens 3:1 Kontrast gegen die angrenzenden Farben (WCAG 1.4.11).
-- **[verbindlich]** Erhält der Teaser den Fokus, ist er nicht vollständig von anderen Inhalten verdeckt (z.B. fixierter Kopfbereich, Hinweisbanner) (WCAG 2.4.11).
-- **[offen]** AAA: Der Fokus-Indikator ist mindestens 2 CSS-Pixel stark, umschließt den Teaser und hat mindestens 3:1 Kontrast zwischen fokussiertem und unfokussiertem Zustand (WCAG 2.4.13).
-- **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8) und hat einen Namen, der sagt, worauf sie sich bezieht (z.B. „Wanderung am See merken") (WCAG 2.4.4, 4.1.2).
-- **[offen]** AAA: Weitere Aktionen messen mindestens 44 × 44 CSS-Pixel (WCAG 2.5.5).
-- **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleibt alles vollständig lesbar (WCAG 1.4.4, 1.4.10, 1.4.12).
+- **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede hat einen Namen, der sagt, worauf sie sich bezieht (z.B. „Wanderung am See merken") (WCAG 2.4.4, 4.1.2).
 
 ## Datenbedarf
 
