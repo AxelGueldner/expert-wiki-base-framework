@@ -115,8 +115,15 @@ Chronologisches Protokoll aller Änderungen an den hier abgelegten Baseline-Modu
 
 ## 2026-12-23
 
+* **Neues Modul [Hero](komponenten/hero.md)**: großer Einstieg am Anfang einer Seite, mit Bild, Video oder Slider.
+* **Neues Modul [Filter](komponenten/filter.md)**: eine Liste auf passende Einträge eingrenzen.
+* **Neues Modul [Zitat](komponenten/zitat.md)**: Aussage einer Person oder aus einer Quelle hervorheben.
+* **Neues Modul [Datumsfeld](komponenten/datumsfeld.md)**: ein Datum oder einen Zeitraum eintippen oder im Kalender wählen.
 * **Standards vereinfacht**: [Statusmarkierungen](standards/statusmarkierungen.md), [Barrierefreiheit](standards/barrierefreiheit.md), [Typografie-Rollen](standards/typografie.md) und die Farbregeln im [Token-Namensstandard](standards/token-naming-standard.md) sind kürzer und einfacher geschrieben.
-* **[Barrierefreiheit](standards/barrierefreiheit.md)**: Zwei Regeln der WCAG ergänzt, zu Inhalten beim Darüberfahren und zu Hoch- und Querformat.
-* **[Typografie-Rollen](standards/typografie.md)**: Die Rolle für Zitate ist entfallen, weil kein Modul sie nutzt. Der Token-Pfad für den Schriftschnitt ist korrigiert.
+* **[Barrierefreiheit](standards/barrierefreiheit.md)**: Zwei Regeln der WCAG ergänzt, zu Inhalten beim Darüberfahren und zu Hoch- und Querformat. Neu geregelt ist auch, wohin der Fokus geht, wenn ein Element verschwindet, und was Escape bei verschachtelten Bereichen zuerst schließt.
+* **[Typografie-Rollen](standards/typografie.md)**: Die eigene Rolle für Zitate ist entfallen, weil die vorhandenen Textrollen reichen. Der Token-Pfad für den Schriftschnitt ist korrigiert.
 * **[Reiter](komponenten/reiter.md)**: Die Seitensuche im Browser findet jetzt verbindlich auch Text in verborgenen Bereichen.
+* **[Dialog](komponenten/dialog.md), [Lightbox](komponenten/lightbox.md), [Video](komponenten/video.md)**: Der Fokus geht nicht mehr verloren, wenn ein Knopf verschwindet. Ein Video hält auch an, wenn sein Reiter oder Akkordeon geschlossen wird.
+* **[Slider](komponenten/slider.md)**: Blättert er von selbst weiter, wird das nicht angesagt. Angehalten bleibt er stehen, bei „Bewegung reduzieren“ startet er im Stillstand.
+* **[Kopfbereich](komponenten/kopfbereich.md)**: Eine Sprachwahl im geöffneten Menü schließt das Menü nicht.
 * **[Übersicht der Komponenten](komponenten/komponenten.md)**: Sie zeigt zu jedem Modul nur noch den Status.

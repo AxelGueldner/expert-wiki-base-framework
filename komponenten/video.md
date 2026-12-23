@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt ein einzelnes Video. Vorschaubild, Bildunterschrift und Urheberangabe folgen dem [Bild](bild.md). Mediengalerie, Slider, [Lightbox](lightbox.md) und Hero sind eigene Module, die das Video verwenden können. Dieses Modul regelt das Abspielen an Ort und Stelle; öffnet sich das Video groß über der Seite, regelt die [Lightbox](lightbox.md) das Fenster, das Video darin folgt weiter diesem Modul. Reine Tonaufnahmen (Audio, Podcast) sind kein Video.
+> **Abgrenzung:** Das Modul beschreibt ein einzelnes Video. Vorschaubild, Bildunterschrift und Urheberangabe folgen dem [Bild](bild.md). Mediengalerie, Slider, [Lightbox](lightbox.md) und [Hero](hero.md) sind eigene Module, die das Video verwenden können. Dieses Modul regelt das Abspielen an Ort und Stelle; öffnet sich das Video groß über der Seite, regelt die [Lightbox](lightbox.md) das Fenster, das Video darin folgt weiter diesem Modul. Reine Tonaufnahmen (Audio, Podcast) sind kein Video.
 
 ## Aufbau / Funktion
 
@@ -49,17 +49,17 @@ Das Vorschaubild wechselt der Designer über die Füllung in Figma. Die Bedienle
 
 ## Interaktionsmodell
 
-- **[verbindlich]** Ein Klick/Tap oder Enter auf den Abspiel-Knopf startet das Video; alle Bedienelemente sind auch per Tastatur bedienbar (WCAG 2.1.1).
+- **[verbindlich]** Ein Klick/Tap oder Enter auf den Abspiel-Knopf startet das Video; alle Bedienelemente sind auch per Tastatur bedienbar (WCAG 2.1.1). Verschwindet der Abspiel-Knopf oder der Knopf zur Einwilligung dabei, geht der Fokus auf die Bedienung des Videos (WCAG 2.4.3).
 - **[verbindlich]** Ein Video startet nie mit Ton von selbst, weil Ton ohne Vorwarnung stört und die Sprachausgabe von Screenreadern übertönt — Ton erst nach einem Klick (WCAG 1.4.2).
 - **[verbindlich]** Falls ein Video von selbst und ohne Ton startet (z.B. als bewegtes Bild): Läuft es länger als fünf Sekunden, gibt es ein sichtbares Bedienelement zum Anhalten (WCAG 2.2.2); bei der Systemeinstellung „Bewegung reduzieren" startet es nicht von selbst und zeigt stattdessen den Abspiel-Knopf, weil Bewegung Menschen mit Schwindel oder Konzentrationsproblemen stören kann.
 - **[offen]** Selbst startende Videos — Empfehlung: in Schleife und mit sichtbarem Knopf zum Anhalten (z.B. als bewegtes Bild in Hero oder Teaser), weil ein bewegtes Bild so ohne harten Schnitt weiterläuft und sich trotzdem jederzeit anhalten lässt.
 - **[verbindlich]** Bevor das Video geladen ist, ist sein Platz bereits reserviert — der Inhalt darum springt nicht; die Videodatei lädt erst, wenn sie gebraucht wird.
 - **[verbindlich]** Es spielt immer höchstens ein Video **mit Ton** gleichzeitig: Startet ein Video mit Ton, hält jedes andere Video mit Ton auf der Seite an, weil sich der Ton sonst überlagert. Videos ohne Ton dürfen gleichzeitig laufen.
-- **[verbindlich]** Wird ein laufendes Video weggeblättert (z.B. im Slider oder in der Lightbox), hält es an, weil Blättern zum nächsten Inhalt wechselt und das Video sonst unbemerkt weiterläuft. Für Wegscrollen auf der Seite gilt die Regel unten.
+- **[verbindlich]** Wird ein laufendes Video weggeblättert (z.B. im Slider oder in der Lightbox) oder verborgen (z.B. in einem Reiter oder Akkordeon), hält es an, weil es sonst unbemerkt weiterläuft und man es nicht mehr anhalten kann. Für Wegscrollen auf der Seite gilt die Regel unten.
 - **[verbindlich]** Verlässt ein selbst startendes Video den sichtbaren Bereich, hält es an, weil es sonst unbemerkt weiterläuft.
 - **[verbindlich]** Ein vom Nutzer gestartetes Video läuft beim Wegscrollen weiter, weil der Nutzer es bewusst gestartet hat und z.B. weiter zuhören will; anhalten kann er es jederzeit.
 - **[verbindlich]** Hat der Nutzer ein Video selbst angehalten, startet es nicht wieder von selbst — auch nicht beim Zurückscrollen oder Zurückblättern, weil sein Anhalten sonst wirkungslos wäre (WCAG 2.2.2).
-- **[verbindlich]** Ein selbst startendes Video, das nur wegen Scrollen oder Blättern angehalten wurde, läuft weiter, sobald es wieder sichtbar ist, weil der Nutzer es nicht selbst angehalten hat.
+- **[verbindlich]** Ein selbst startendes Video, das nur wegen Scrollen, Blättern oder Verbergen angehalten wurde, läuft weiter, sobald es wieder sichtbar ist, weil der Nutzer es nicht selbst angehalten hat.
 
 ### Barrierefreiheit
 

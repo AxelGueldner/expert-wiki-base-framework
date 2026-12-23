@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Diese Baseline beschreibt das Suchfeld, die Vorschläge und die Trefferseite. Der Knopf im [Kopfbereich](kopfbereich.md), der die Suche öffnet, gehört zum Kopfbereich. Filter (z.B. nach Kategorie oder Datum), die Darstellung einzelner Treffer (siehe [Teaser](teaser.md)) und die Reihenfolge der Treffer sind nicht Teil dieser Baseline.
+> **Abgrenzung:** Diese Baseline beschreibt das Suchfeld, die Vorschläge und die Trefferseite. Der Knopf im [Kopfbereich](kopfbereich.md), der die Suche öffnet, gehört zum Kopfbereich. Der [Filter](filter.md) (eigenes Modul), die Darstellung einzelner Treffer (siehe [Teaser](teaser.md)) und die Reihenfolge der Treffer sind nicht Teil dieser Baseline.
 
 ## Aufbau / Funktion
 

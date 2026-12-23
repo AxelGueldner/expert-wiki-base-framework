@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Eingabefeld nimmt **eine Zeile** freien Text auf (z.B. Name, E-Mail, Telefon). Mehrzeiliger Text ist das [Textfeld mehrzeilig](textarea.md), Auswahl aus festen Optionen [Select](select.md), [Radiobutton](radiobutton.md) oder [Checkbox](checkbox.md). Felder mit eigener Bedienlogik (Datum, Suche mit Vorschlägen, Passwort-Schalter, Zahl mit Plus/Minus) sind nicht Teil dieser Baseline.
+> **Abgrenzung:** Das Eingabefeld nimmt **eine Zeile** freien Text auf (z.B. Name, E-Mail, Telefon). Mehrzeiliger Text ist das [Textfeld mehrzeilig](textarea.md), Auswahl aus festen Optionen [Select](select.md), [Radiobutton](radiobutton.md) oder [Checkbox](checkbox.md), ein Datum das [Datumsfeld](datumsfeld.md). Felder mit eigener Bedienlogik (Suche mit Vorschlägen, Passwort-Schalter, Zahl mit Plus/Minus) sind nicht Teil dieser Baseline.
 
 ## Aufbau / Funktion
 

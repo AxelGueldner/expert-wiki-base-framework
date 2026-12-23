@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt ein einzelnes Bild. Galerie, Slider, Video, Vergrößern in einer Ansicht über der Seite ([Lightbox](lightbox.md)) und Text über dem Bild (z.B. Hero) sind eigene Module bzw. Projekt-Erweiterungen. Ist ein Bild Teil eines Links (z.B. im Teaser), gehört der Link zum umgebenden Modul. Module mit Bild (Teaser, Text-Bild, Galerie …) verweisen für das Bild auf diese Spezifikation.
+> **Abgrenzung:** Das Modul beschreibt ein einzelnes Bild. Galerie, Slider, Video, Vergrößern in einer Ansicht über der Seite ([Lightbox](lightbox.md)) und Text über dem Bild (z.B. [Hero](hero.md)) sind eigene Module bzw. Projekt-Erweiterungen. Ist ein Bild Teil eines Links (z.B. im Teaser), gehört der Link zum umgebenden Modul. Module mit Bild (Teaser, Text-Bild, Galerie …) verweisen für das Bild auf diese Spezifikation.
 
 ## Aufbau / Funktion
 

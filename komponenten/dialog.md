@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Der Dialog regelt nur das **Fenster**: Öffnen, Schließen und Fokus. Der Inhalt folgt seinen eigenen Modulen. Die Großansicht eines Mediums ist die [Lightbox](lightbox.md). Menüs, Tooltips, kurze Meldungen und die Cookie-Einwilligung sind keine Dialoge im Sinn dieser Baseline.
+> **Abgrenzung:** Der Dialog regelt nur das **Fenster**: Öffnen, Schließen und Fokus. Der Inhalt folgt seinen eigenen Modulen. Die Großansicht eines Mediums ist die [Lightbox](lightbox.md). Menüs, Tooltips, kurze Meldungen, der aufklappende Kalender eines [Datumsfelds](datumsfeld.md) und die Cookie-Einwilligung sind keine Dialoge im Sinn dieser Baseline.
 
 ## Aufbau / Funktion
 
@@ -48,7 +48,7 @@ Zweck: etwas zeigen oder abfragen, ohne dass Nutzer die Seite verlassen.
 - **[verbindlich]** Solange der Dialog offen ist, bleibt der Fokus in ihm; Tastatur und assistive Technologien erreichen die Seite dahinter nicht (WCAG 2.4.3, 1.3.1).
 - **[verbindlich]** Schließen geht per Schließen-Knopf (WCAG 2.1.1, 2.1.2) und per Escape-Taste, weil Tastaturnutzer das bei einem Fenster über der Seite erwarten.
 - **[verbindlich]** Ein Klick/Tap neben den Dialog schließt ihn, weil Nutzer das erwarten (wie in der [Lightbox](lightbox.md)). Er zählt nur, wenn er neben dem Dialog beginnt und endet, weil z.B. das Markieren von Text ihn sonst schließt.
-- **[verbindlich]** Falls der Dialog Eingaben enthält: Ein Klick/Tap daneben schließt ihn nicht, weil Eingaben sonst versehentlich verloren gehen. Als Eingabe zählt jedes Feld, in das man etwas eingeben oder auswählen kann, auch wenn es noch leer ist, weil sonst nicht vorhersehbar ist, ob ein Klick daneben schließt. Schließen-Knopf und Escape schließen ihn weiterhin; wurden Eingaben geändert, fragen sie im Dialog selbst zuerst nach (verwerfen oder weiter bearbeiten), weil Eingaben sonst versehentlich verloren gehen.
+- **[verbindlich]** Falls der Dialog Eingaben enthält: Ein Klick/Tap daneben schließt ihn nicht, weil Eingaben sonst versehentlich verloren gehen. Als Eingabe zählt jedes Feld, in das man etwas eingeben oder auswählen kann, auch wenn es noch leer ist, weil sonst nicht vorhersehbar ist, ob ein Klick daneben schließt. Schließen-Knopf und Escape schließen ihn weiterhin; wurden Eingaben geändert, fragen sie im Dialog selbst zuerst nach (verwerfen oder weiter bearbeiten), weil Eingaben sonst versehentlich verloren gehen. Der Fokus geht dabei auf „weiter bearbeiten" und nach dessen Wahl dorthin zurück, wo er vorher war (WCAG 2.4.3).
 - **[verbindlich]** Ist im Dialog selbst etwas aufgeklappt (z.B. eine [Auswahlliste](select.md)), schließt Escape zuerst dieses und erst beim nächsten Mal den Dialog, weil sonst beides auf einmal zugeht.
 - **[verbindlich]** Nach dem Schließen steht der Fokus wieder auf dem Knopf, der den Dialog geöffnet hat. Hat er sich von selbst geöffnet, steht der Fokus dort, wo er vorher war (WCAG 2.4.3). Wurde ein weiterer Dialog geöffnet, gilt der Knopf der Seite, der den ersten geöffnet hat.
 - **[verbindlich]** Der Dialog schließt sich nicht von selbst nach einer Zeit, weil nicht jeder gleich schnell liest (WCAG 2.2.1).

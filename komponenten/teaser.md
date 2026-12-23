@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt **einen** Teaser. Mehrere Teaser nebeneinander (Liste, Raster) sind kein eigenes Modul, sondern diese Teaser im Raster der Seite; im [Slider](slider.md) blättert ein eigenes Modul durch diese Teaser. Großer Teaser mit Text auf dem Bild (z.B. Hero, Bühne) ist ein eigenes Modul. Inhaltstyp-spezifische Angaben (z.B. Tourdaten, Bewertung, Öffnungsstatus, Preis) sind Projekt-Erweiterungen über die Metaangaben. Das Bild folgt der Spezifikation [Bild](bild.md), der „Mehr erfahren"-Button dem [Button](button.md) — bei klickbarer Karte in der Variante `Fake` (siehe Klickfläche).
+> **Abgrenzung:** Das Modul beschreibt **einen** Teaser. Mehrere Teaser nebeneinander (Liste, Raster) sind kein eigenes Modul, sondern diese Teaser im Raster der Seite; im [Slider](slider.md) blättert ein eigenes Modul durch diese Teaser. Großer Teaser mit Text auf dem Bild am Anfang einer Seite ist ein eigenes Modul, der [Hero](hero.md). Inhaltstyp-spezifische Angaben (z.B. Tourdaten, Bewertung, Öffnungsstatus, Preis) sind Projekt-Erweiterungen über die Metaangaben. Das Bild folgt der Spezifikation [Bild](bild.md), der „Mehr erfahren"-Button dem [Button](button.md) — bei klickbarer Karte in der Variante `Fake` (siehe Klickfläche).
 
 ## Aufbau / Funktion
 

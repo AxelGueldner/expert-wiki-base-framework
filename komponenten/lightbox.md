@@ -68,7 +68,7 @@ Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 
 - **[verbindlich]** Die Lightbox ist für assistive Technologien als Fenster (Dialog) erkennbar, das den Rest der Seite sperrt, und hat einen Namen (z.B. „Großansicht: Burgruine im Abendlicht") (WCAG 1.3.1, 4.1.2).
 - **[verbindlich]** Das Bild in der Lightbox hat denselben Alternativtext wie im öffnenden Modul (WCAG 1.1.1).
 - **[verbindlich]** Schließen, Vor und Zurück sind Bedienelemente mit Namen („Schließen", „Nächstes Medium", „Vorheriges Medium" — oder je nach Medium „Nächstes Bild" bzw. „Nächstes Video"), per Tastatur erreichbar; die Texte sind übersetzbar (WCAG 2.1.1, 4.1.2).
-- **[verbindlich]** Beim Blättern wird das neue Medium angesagt (z.B. sein Name und die Position „2 von 6"), ohne den Fokus zu verschieben (WCAG 4.1.3).
+- **[verbindlich]** Beim Blättern wird das neue Medium angesagt (z.B. sein Name und die Position „2 von 6"), ohne den Fokus zu verschieben (WCAG 4.1.3). Stand der Fokus auf dem bisherigen Medium (z.B. auf seinem ©-Zeichen), geht er auf ein Bedienelement der Lightbox, weil das Medium nicht mehr da ist (WCAG 2.4.3).
 - **[verbindlich]** Symbole der Bedienelemente und ihre Fläche haben mindestens 3:1 Kontrast gegen den Hintergrund (WCAG 1.4.11).
 - **[verbindlich]** Bildunterschrift, Urheberangabe und Positionsanzeige haben mindestens 4,5:1 Kontrast gegen ihre Fläche (WCAG 1.4.3).
 - **[verbindlich]** Bei 200 % Textvergrößerung, 320 CSS-Pixel Breite und vergrößerten Text-Abständen bleiben Bedienelemente erreichbar und Texte vollständig lesbar; das Medium verkleinert sich statt verdeckt zu werden (WCAG 1.4.4, 1.4.10, 1.4.12).

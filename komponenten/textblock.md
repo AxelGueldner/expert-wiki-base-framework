@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Der Textblock zeigt Text — keine Bilder, Medien oder Tabellen (eigene Module, z.B. [Tabelle](tabelle.md)). Alle Textrollen und die Regeln für Schrift, Umbruch und Größen kommen aus den [Typografie-Rollen](../standards/typografie.md); hier steht nur, wie der Textblock sie zusammensetzt. Ein Link unter dem Text ist ein [Link](link.md) bzw. [Button](button.md); ein Link mitten im Fließtext gehört zum Textblock.
+> **Abgrenzung:** Der Textblock zeigt Text — keine Bilder, Medien, Tabellen oder hervorgehobenen Zitate (eigene Module, z.B. [Tabelle](tabelle.md), [Zitat](zitat.md)). Alle Textrollen und die Regeln für Schrift, Umbruch und Größen kommen aus den [Typografie-Rollen](../standards/typografie.md); hier steht nur, wie der Textblock sie zusammensetzt. Ein Link unter dem Text ist ein [Link](link.md) bzw. [Button](button.md); ein Link mitten im Fließtext gehört zum Textblock.
 
 ## Aufbau / Funktion
 

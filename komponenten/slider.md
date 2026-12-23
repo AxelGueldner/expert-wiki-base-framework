@@ -10,7 +10,7 @@ timestamp: 2026-12-22T00:00:00Z
 
 > **Statusmarkierungen** — jede normative Aussage trägt `[verbindlich]`, `[offen]` oder `[optional]`. Bedeutung und Regeln siehe [Statusmarkierungen](../standards/statusmarkierungen.md).
 
-> **Abgrenzung:** Das Modul beschreibt die **Reihe und ihr Blättern**. Die Elemente darin folgen ihrem eigenen Modul, z.B. [Teaser](teaser.md). [Mediengalerie](mediengalerie.md) (mehrere Bilder und Videos zu einem Thema), [Lightbox](lightbox.md) (vergrößerte Ansicht über der Seite) und Hero/Bühne sind eigene Module; sie können den Slider und das [Bild](bild.md) verwenden, so wie der Slider den Teaser und der Teaser das Bild verwendet. Die Vor/Zurück-Steuerung folgt dem [Button](button.md) und darf nur aus einem Symbol bestehen (Name siehe Barrierefreiheit), der Link „Alle anzeigen" dem [Link](link.md).
+> **Abgrenzung:** Das Modul beschreibt die **Reihe und ihr Blättern**. Die Elemente darin folgen ihrem eigenen Modul, z.B. [Teaser](teaser.md). [Mediengalerie](mediengalerie.md) (mehrere Bilder und Videos zu einem Thema), [Lightbox](lightbox.md) (vergrößerte Ansicht über der Seite) und [Hero](hero.md) sind eigene Module; sie können den Slider und das [Bild](bild.md) verwenden, so wie der Slider den Teaser und der Teaser das Bild verwendet. Die Vor/Zurück-Steuerung folgt dem [Button](button.md) und darf nur aus einem Symbol bestehen (Name siehe Barrierefreiheit), der Link „Alle anzeigen" dem [Link](link.md).
 
 ## Aufbau / Funktion
 
@@ -71,7 +71,7 @@ Die Elemente sind keine Property: Sie sind Instanzen ihres eigenen Moduls (z.B. 
 - **[verbindlich]** Falls die Reihe endet: Wird ein Bedienelement deaktiviert, während es den Fokus hat, wandert der Fokus auf das andere Bedienelement (WCAG 2.4.3).
 - **[verbindlich]** Falls eine Positionsanzeige mit Punkten eingesetzt wird und die Punkte anklickbar sind: Jeder Punkt springt zu seinem Element und hat einen zugänglichen Namen, der das Element und seine Position nennt (WCAG 2.1.1, 4.1.2).
 - **[offen]** Bauart der anklickbaren Punkte — Empfehlung: je ein Bedienelement nach [Button](button.md), nur aus einem Symbol, oder die Punkte des Browsers, weil beide per Tastatur erreichbar und benannt sind.
-- **[verbindlich]** Falls automatisch weitergeblättert wird: Es gibt ein sichtbares Bedienelement zum Anhalten und wieder Starten (WCAG 2.2.2), und das Blättern hält an, solange Fokus oder Mauszeiger im Slider sind, weil man sonst nicht in Ruhe lesen oder bedienen kann.
+- **[verbindlich]** Falls automatisch weitergeblättert wird: Es gibt ein sichtbares Bedienelement zum Anhalten und wieder Starten (WCAG 2.2.2), und das Blättern hält an, solange Fokus oder Mauszeiger im Slider sind, weil man sonst nicht in Ruhe lesen oder bedienen kann. Hat der Nutzer ihn angehalten, startet er nicht wieder von selbst, weil sein Anhalten sonst wirkungslos wäre. Bei „Bewegung reduzieren" startet er im Stillstand.
 - **[verbindlich]** Bei „Bewegung reduzieren" springt der Slider ohne Animation zum Ziel (siehe Standard [Barrierefreiheit](../standards/barrierefreiheit.md)).
 
 ### Barrierefreiheit
@@ -81,7 +81,7 @@ Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 
 - **[verbindlich]** Der Slider ist für assistive Technologien als zusammengehöriger Bereich zum Blättern mit einem Namen erkennbar — seiner Überschrift oder, ohne sichtbare Überschrift, einem eigenen Namen (WCAG 1.3.1, 4.1.2).
 - **[verbindlich]** Jedes Element ist mit seiner Position in der Reihe erkennbar (z.B. „2 von 6"), weil man so hört, wie viele Elemente es gibt und wo man ist.
 - **[verbindlich]** Die Bedienelemente der Steuerung haben einen Namen, der Richtung und Inhalt nennt (z.B. „Nächste Teaser", „Vorherige Teaser") — nicht nur ein Pfeil-Symbol (WCAG 1.1.1, 2.4.6, 4.1.2).
-- **[verbindlich]** Nach dem Blättern wird die neue Position angesagt, ohne die Nutzer zu unterbrechen (WCAG 4.1.3) — auch nach Wischen oder Scrollen, aber erst wenn die Bewegung steht und nicht beim Laden der Seite, weil Ansagen sonst während des Wischens oder beim Seitenstart stören.
+- **[verbindlich]** Nach dem Blättern wird die neue Position angesagt, ohne die Nutzer zu unterbrechen (WCAG 4.1.3) — auch nach Wischen oder Scrollen, aber erst wenn die Bewegung steht und nicht beim Laden der Seite, weil Ansagen sonst während des Wischens oder beim Seitenstart stören. Automatisches Weiterblättern wird nicht angesagt, weil es Screenreader-Nutzer ständig unterbrechen würde.
 - **[verbindlich]** Bei der Positionsanzeige ist das aktive Element nicht allein an der Farbe erkennbar (z.B. zusätzlich Größe oder Form) (WCAG 1.4.1); ein Zähler ist als Text vorhanden.
 - **[verbindlich]** Jedes Bedienelement (Vor/Zurück, Punkte, Anhalten) misst mindestens **24 × 24 CSS-Pixel** (WCAG 2.5.8).
 - **[verbindlich]** Was ein Bedienelement erkennbar macht, hat mindestens 3:1 Kontrast gegen die angrenzenden Farben — z.B. der Pfeil, bei der Positionsanzeige die Punkte. Eine Fläche hinter dem Pfeil braucht das nicht, wenn der Pfeil das Bedienelement allein erkennbar macht (WCAG 1.4.11).
