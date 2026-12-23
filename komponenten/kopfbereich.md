@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Kopfbereich
 description: Bereich am Anfang jeder Seite mit Logo und Zugang zur Hauptnavigation, optional Suche, Sprachwahl und schnelle Wege (z.B. Buchen, Merkliste). Markenneutrale BaseFramework-Baseline.
 tags: [komponente, kopfbereich, header, logo, navigation, suche, sprachwahl, barrierefreiheit, baseframework]
-timestamp: 2026-12-22T00:00:00Z
+timestamp: 2026-12-23T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/kopfbereich.md` bzw. `design-wiki/komponenten/kopfbereich.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -60,6 +60,7 @@ Logo und Zugang zur Hauptnavigation haben keine Property zum Ausblenden, weil si
 - **[verbindlich]** Links verhalten sich nach [Link](link.md), Knöpfe nach [Button](button.md). Abweichend von deren Textpflicht dürfen Logo, Suche, Menü-Knopf, Sprachwahl und schnelle Wege nur aus einem Symbol bzw. Bild bestehen; der zugängliche Name ist dann Pflicht (siehe Barrierefreiheit).
 - **[verbindlich]** Elemente, die sich auf mehreren Seiten wiederholen, stehen überall in derselben Reihenfolge (WCAG 3.2.3) und sind einheitlich benannt (WCAG 3.2.4).
 - **[verbindlich]** Knöpfe, die einen Bereich öffnen (Menü, Suche, Sprachwahl), reagieren auf Klick/Tap, Enter und Leertaste und schließen ihn auf demselben Weg wieder (WCAG 2.1.1). Der Fokus allein öffnet nichts, weil sich sonst beim Durchgehen mit der Tastatur ungewollt etwas öffnet.
+- **[verbindlich]** Öffnet sich das Menü, bleibt der Fokus auf dem Menü-Knopf, weil man es so mit derselben Taste wieder schließen kann. Falls das Menü den Knopf verdeckt, springt der Fokus auf den Schließen-Knopf (WCAG 2.4.11).
 - **[verbindlich]** Escape schließt den offenen Bereich, und der Fokus kehrt zum Knopf zurück, weil man mit der Tastatur sonst die Stelle verliert. Im Menü schließt Escape zuerst nur die aktuelle Ebene (siehe [Hauptnavigation](hauptnavigation.md)); erst in der ersten Ebene schließt es das Menü.
 - **[verbindlich]** Ein Klick/Tap neben den offenen Bereich schließt ihn, weil Nutzer das erwarten. Er zählt nur, wenn er neben dem Bereich beginnt und endet, weil z.B. das Markieren von Text ihn sonst schließt. Ein eingegebener Suchtext bleibt dabei erhalten, weil beim Schließen sonst Eingaben verloren gehen.
 - **[verbindlich]** Es ist immer nur ein Bereich offen, weil sich mehrere gegenseitig verdecken. Eine Sprachwahl im geöffneten Menü gehört zum Menü und schließt es nicht.

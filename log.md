@@ -125,5 +125,7 @@ Chronologisches Protokoll aller Änderungen an den hier abgelegten Baseline-Modu
 * **[Reiter](komponenten/reiter.md)**: Die Seitensuche im Browser findet jetzt verbindlich auch Text in verborgenen Bereichen.
 * **[Dialog](komponenten/dialog.md), [Lightbox](komponenten/lightbox.md), [Video](komponenten/video.md)**: Der Fokus geht nicht mehr verloren, wenn ein Knopf verschwindet. Ein Video hält auch an, wenn sein Reiter oder Akkordeon geschlossen wird.
 * **[Slider](komponenten/slider.md)**: Blättert er von selbst weiter, wird das nicht angesagt. Angehalten bleibt er stehen, bei „Bewegung reduzieren“ startet er im Stillstand.
-* **[Kopfbereich](komponenten/kopfbereich.md)**: Eine Sprachwahl im geöffneten Menü schließt das Menü nicht.
+* **[Kopfbereich](komponenten/kopfbereich.md)**: Eine Sprachwahl im geöffneten Menü schließt das Menü nicht. Beim Öffnen des Menüs bleibt der Fokus auf dem Menü-Knopf.
+* **[Teaser](komponenten/teaser.md)**: Lädt eine Liste weitere Teaser nach, springt der Fokus auf den ersten neuen, und die neue Anzahl wird vorgelesen.
 * **[Übersicht der Komponenten](komponenten/komponenten.md)**: Sie zeigt zu jedem Modul nur noch den Status.
+* **Praxistest**: Mit dem Base Framework wurden Testseiten für vier echte Projekte gebaut: eine Themenseite, eine Landingpage, eine Liste mit Filter und ein Formular. Alle vier ließen sich umsetzen. Zwei fehlende Regeln fielen dabei auf und sind oben bei Kopfbereich und Teaser ergänzt.

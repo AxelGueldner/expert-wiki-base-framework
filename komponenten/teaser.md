@@ -3,7 +3,7 @@ type: Modulspezifikation
 title: Teaser
 description: Einzelne Karte, die auf ein Ziel verweist — Überschrift, optional Bild, Dachzeile, Text und Metaangaben; die Karte oder ihr Button bzw. Link führt zum Ziel. Markenneutrale BaseFramework-Baseline, Grundlage für Listen, Raster und den Slider.
 tags: [komponente, teaser, karte, link, bild, barrierefreiheit, baseframework]
-timestamp: 2026-12-22T00:00:00Z
+timestamp: 2026-12-23T00:00:00Z
 ---
 
 > **BaseFramework-Baseline** — keine Figma-Datei zugrunde, reine Spezifikation von Aufbau, Funktion, Interaktionsmodell und Datenbedarf. Eine gleichnamige Datei unter `<marke>/komponenten/teaser.md` bzw. `design-wiki/komponenten/teaser.md` (projektweit) überschreibt diesen Eintrag für das jeweilige Projekt vollständig (siehe Design Wiki `AGENTS.md`, Abschnitt „Override-Kette: Marke > Projektweit > BaseFramework").
@@ -79,6 +79,7 @@ Die Stufe der Überschrift in der Gliederung ist keine Figma-Property — sie h�
 - **[verbindlich]** Falls die ganze Karte klickbar ist: Der Button bzw. Link ist `Fake`, hat kein eigenes Verhalten; ein Klick darauf wirkt wie ein Klick auf den Teaser (siehe [Button](button.md)).
 - **[verbindlich]** Falls nur der Button bzw. Link klickbar ist: Er ist vorhanden und ist das Hauptziel; der Rest der Karte (Bild, Überschrift, Text) ist nicht klickbar.
 - **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede ist ein eigenes Bedienelement nach [Button](button.md) bzw. [Link](link.md) (©- und KI-Zeichen nach [Bild](bild.md)) mit eigenem Tab-Halt; ein Klick darauf löst nur diese Aktion aus, nicht das Hauptziel.
+- **[verbindlich]** Falls eine Liste von Teasern weitere per Knopf nachlädt (z.B. „Mehr anzeigen"): Nach dem Laden steht der Fokus auf dem ersten neuen Teaser, weil Tastaturnutzer sonst wieder oben anfangen müssen.
 
 ### Barrierefreiheit
 
@@ -93,6 +94,7 @@ Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 
 - **[verbindlich]** Kontraste: alle Texte mindestens 4,5:1 gegen ihre Fläche, großer Text (siehe Standard) mindestens 3:1 — auch Hinweise auf dem Bild (WCAG 1.4.3).
 - **[offen]** Fokus bei ganz klickbarer Karte — Empfehlung: Der Fokus-Indikator umschließt den ganzen Teaser, weil so erkennbar ist, dass die ganze Karte das Ziel ist.
 - **[verbindlich]** Falls weitere eigenständige Aktionen eingesetzt werden: Jede hat einen Namen, der sagt, worauf sie sich bezieht (z.B. „Wanderung am See merken") (WCAG 2.4.4, 4.1.2).
+- **[verbindlich]** Falls eine Liste von Teasern weitere per Knopf nachlädt: Die neue Anzahl wird assistiven Technologien als Statusmeldung mitgeteilt (WCAG 4.1.3).
 
 ## Datenbedarf
 
@@ -100,7 +102,7 @@ Es gilt der Standard [Barrierefreiheit](../standards/barrierefreiheit.md) (WCAG 
 
 **Pro Teaser:** Überschrift, Hauptziel (Adresse); optional Bild (mit den Angaben nach [Bild](bild.md)), Dachzeile, Text, Metaangaben, Hinweis, Button-Beschriftung, weitere Aktionen.
 
-**Übersetzbare Texte:** Kennzeichnung „Anzeige", Beschriftung von Button bzw. Link (z.B. „Mehr erfahren") und ihr zusätzlicher Kontext.
+**Übersetzbare Texte:** Kennzeichnung „Anzeige", Beschriftung von Button bzw. Link (z.B. „Mehr erfahren") und ihr zusätzlicher Kontext; falls nachgeladen wird: „Mehr anzeigen" und Statusmeldung zur neuen Anzahl.
 
 **Typografie-Rollen** (aus den [Typografie-Rollen](../standards/typografie.md)): entweder die allgemeinen Rollen (Dachzeile `title/roofline`, Überschrift `title/h…`, Text `copy/default` oder `copy/sm`, Metaangaben und Hinweis `copy/sm`) oder eigene Rollen der Modul-Familie `teaser/…` (z.B. `teaser/roofline`, `teaser/title`, `teaser/text`, `teaser/sm`), wenn der Teaser anders aussehen soll als der Fließtext.
 
